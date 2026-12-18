@@ -1,48 +1,31 @@
-.ns-t3ai-premium-strip {
-    margin-bottom: 1rem;
-    padding: 14px 18px;
-    border: 1px solid light-dark(#8eb6e8, #3d6ea5);
-    border-left: 4px solid light-dark(#2b6cb0, #7eb6ea);
-    border-radius: 6px;
-    background-color: light-dark(#e7f2fc, #16324a);
-    color: light-dark(#0d2c4a, #e7f1fb);
+/* Layout header: keep core callout readable with CTA aligned right. */
+.ns-t3ai-premium-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
 }
 
-.panel > .ns-t3ai-premium-strip {
-    margin: 16px 16px 0;
+.ns-t3ai-premium-callout .callout-content {
+    flex: 1 1 16rem;
+    min-width: 0;
 }
 
-.ns-t3ai-premium-strip-icon {
-    display: inline-flex;
-    flex-shrink: 0;
-    color: light-dark(#2b6cb0, #7eb6ea);
-}
-
-.ns-t3ai-premium-strip-headline {
-    font-size: 1.1em;
+.ns-t3ai-premium-callout .callout-title {
     font-weight: 600;
-    line-height: 1.4;
+    margin-bottom: 0.25rem;
 }
 
-.ns-t3ai-premium-strip-description {
-    margin-top: 2px;
-    line-height: 1.4;
-    color: light-dark(#3a5470, #c3d6ea);
+.ns-t3ai-premium-callout .callout-body {
+    opacity: 0.9;
 }
 
-.ns-t3ai-premium-strip .btn.btn-primary {
-    flex-shrink: 0;
-    padding: 6px 14px;
-    border-radius: 6px;
-    background-color: #007bff;
-    border-color: #007bff;
-    color: #fff;
-    white-space: nowrap;
+.ns-t3ai-premium-callout__action {
+    flex: 0 0 auto;
+    margin-left: auto;
 }
 
-.ns-t3ai-premium-strip .btn.btn-primary:hover,
-.ns-t3ai-premium-strip .btn.btn-primary:focus {
-    background-color: #0062cc;
-    border-color: #0062cc;
-    color: #fff;
+.panel > .ns-t3ai-premium-callout,
+.module-body > .ns-t3ai-premium-callout {
+    margin: 1rem 1rem 0;
 }

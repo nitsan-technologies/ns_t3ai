@@ -1,64 +1,123 @@
 {
     "name": "nitsan/ns-t3ai",
+    "version": "15.0.0",
     "type": "typo3-cms-extension",
-    "version": "14.0.4",
-    "description": "T3AI – TYPO3 AI Integration Extension",
-    "homepage": "https://t3planet.com/t3ai-typo3-extension",
+    "description": "First-ever AI (by T3AI) - Feature-rich content assistance in TYPO3 that automates content creation and optimization. The extension comes with numerous features like SEO optimization, Create AI-Page, Language Translation, Chat assistance, Ready-to-use helpful prompts, etc. Explore more https://t3planet.com/t3ai-typo3-extension",
+    "homepage": "https://t3planet.com",
     "authors": [
         {
             "name": "Team T3Planet",
-            "role": "Developer"
+            "role": "Developer",
+            "homepage": "https://t3planet.com",
+            "email": "support@t3planet.com"
         }
     ],
     "license": "GPL-2.0-or-later",
     "keywords": [
         "TYPO3",
         "T3AI",
+        "ChatGPT",
         "AI",
-        "TYPO3AI",
-        "openai",
-        "chatgpt",
-        "cloude",
-        "gemini",
-        "SEO",
-        "AIcontent",
-        "AIpages",
-        "AITranslations",
-        "AIchatbot",
-        "AIprompts",
-        "AIimages",
-        "AImedia",
-        "AIgeneration",
-        "AIAssistant",
-        "AIsuggestion",
-        "AIsidebar",
-        "T3AI",
-        "TYPO3KI",
-        "KI"
+        "OpenAI",
+        "Gemini",
+        "DeepL",
+        "Google Translate",
+        "Claude",
+        "DALL-E",
+        "Modelslab",
+        "Stability",
+        "MidJourney",
+        "Unsplash",
+        "Openverse",
+        "Pixabay",
+        "Pexels"
     ],
     "support": {
         "issues": "https://t3planet.com/support"
     },
     "require": {
-        "typo3/cms-core": " ^13 || ^14",
-        "nitsan/ns-license": "^14.5.4"
+        "php": ">=8.2 <8.6",
+        "league/html-to-markdown": "^5.1",
+        "masterminds/html5": "^2.9",
+        "nitsan/ns-license": ">=14.5.0",
+        "nitsan/ns-t3af": "^2.0",
+        "spatie/backtrace": "^1.2",
+        "symfony/http-client": "^7.1",
+        "typo3/cms-backend": "^13.4 || ^14.3",
+        "typo3/cms-core": "^13.4 || ^14.3",
+        "typo3/cms-dashboard": "^13.4 || ^14.3",
+        "typo3/cms-filelist": "^13.4 || ^14.3",
+        "typo3/cms-fluid": "^13.4 || ^14.3",
+        "typo3/cms-seo": "^13.4 || ^14.3"
     },
     "autoload": {
         "psr-4": {
             "NITSAN\\NsT3Ai\\": "Classes"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "NITSAN\\NsT3Ai\\Tests\\": "Tests/"
+        }
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.94",
+        "phpunit/phpunit": "^10.5 || ^11.5",
+        "typo3/testing-framework": "^8.2 || ^9.2"
+    },
+    "scripts": {
+        "cs:check": ".Build/bin/php-cs-fixer fix --dry-run --diff",
+        "cs:fix": ".Build/bin/php-cs-fixer fix",
+        "test": ".Build/bin/phpunit -c Build/phpunit/UnitTests.xml",
+        "test:unit": ".Build/bin/phpunit -c Build/phpunit/UnitTests.xml",
+        "test:functional": ".Build/bin/phpunit -c Build/phpunit/FunctionalTests.xml",
+        "test:all": [
+            "@composer test",
+            "@composer test:functional"
+        ],
+        "ci": [
+            "@composer test:unit",
+            "@composer test:functional",
+            "@composer cs:check"
+        ]
+    },
+    "scripts-descriptions": {
+        "cs:check": "Run PHP-CS-Fixer in dry-run mode",
+        "test": "Run unit tests (Build/phpunit/UnitTests.xml)",
+        "test:unit": "Run unit tests (Build/phpunit/UnitTests.xml)",
+        "test:functional": "Run TYPO3 functional tests with SQLite (Build/phpunit/FunctionalTests.xml)",
+        "test:all": "Run unit tests then functional tests"
+    },
     "replace": {
         "typo3-ter/ns-t3ai": "self.version"
     },
+
     "config": {
         "vendor-dir": ".Build/vendor",
-        "bin-dir": ".Build/bin"
+        "bin-dir": ".Build/bin",
+        "platform": {
+            "php": "8.2.0"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "composer/package-versions-deprecated": true,
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true,
+            "php-http/discovery": true
+        }
     },
     "extra": {
         "typo3/cms": {
             "web-dir": ".Build/public",
-            "extension-key": "ns_t3ai"
+            "extension-key": "ns_t3ai",
+            "version": "15.0.0",
+            "Package": {
+                "providesPackages": {
+                    "league/html-to-markdown": "",
+                    "spatie/backtrace": "",
+                    "symfony/http-client": ""
+                }
+            }
         }
     }
 }

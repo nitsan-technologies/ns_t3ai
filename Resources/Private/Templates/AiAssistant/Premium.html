@@ -1,0 +1,56 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module"/>
+<f:section name="content">
+    <div class="module t3ai-module">
+        <f:render partial="AiAssistant/ModuleTabs" arguments="{_all}" />
+        <div class="module-body t3js-module-body">
+            <div class="module-body-container t3js-module-body-container">
+                <div class="aiu-module-page">
+                    <div class="aiu-module-content">
+                        <div class="aiu-tab-page-header mb-3">
+                            <div class="aiu-tab-page-header__main min-w-0">
+                                <div class="aiu-providers__heading">
+                                    <h1 class="mb-0"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:premium.title" /></h1>
+                                    <p class="text-variant mb-0"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:premium.intro" /></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+                            <f:for each="{cards}" as="card">
+                                <div class="col d-flex">
+                                    <div class="card h-100 w-100 nst3ai-premium-card">
+                                        <div class="card-header">
+                                            <div class="card-icon">
+                                                <core:icon identifier="{card.icon}" size="medium" alternativeMarkupIdentifier="inline" />
+                                            </div>
+                                            <div class="card-header-body">
+                                                <h2 class="card-title">{card.title}</h2>
+                                            </div>
+                                            <span class="nst3ai-premium-card__lock">
+                                                <core:icon identifier="actions-lock" size="small" alternativeMarkupIdentifier="inline" />
+                                            </span>
+                                        </div>
+                                        <div class="card-body">
+                                            <p class="card-text mb-2"><f:format.raw>{card.description}</f:format.raw></p>
+                                            <p class="card-text mb-2"><strong>Benefit:</strong> {card.benefit}</p>
+                                            <p class="card-text mb-0">
+                                                <a class="nst3ai-premium-card__docs" href="{card.docUrl}" target="_blank" rel="noopener">
+                                                    <span><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:premium.docs.link" /></span>
+                                                    <core:icon identifier="actions-window-open" size="small" alternativeMarkupIdentifier="inline" />
+                                                </a>
+                                            </p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <a class="btn btn-primary" href="{upgradeProductUrl}">Upgrade to Premium</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </f:for>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</f:section>
+</html>

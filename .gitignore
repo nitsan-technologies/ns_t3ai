@@ -1,0 +1,17 @@
+# Local / IDE
+.DS_Store
+.cursor/
+.idea/
+.fleet/
+.vscode/
+
+# Composer and tooling output
+/.Build/
+.cache/
+.php-cs-fixer.cache
+/composer.lock
+/var/
+
+# Local checks and agent sync state
+/Build/
+/context/pro-sync.json

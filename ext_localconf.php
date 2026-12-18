@@ -1,15 +1,24 @@
 <?php
 
-$typo3VersionArray = \TYPO3\CMS\Core\Utility\VersionNumberUtility::convertVersionStringToArray(
-    \TYPO3\CMS\Core\Utility\VersionNumberUtility::getCurrentTypo3Version()
-);
+declare(strict_types=1);
 
-if (version_compare($typo3VersionArray['version_main'], 11, '<=')) {
-    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['cms/layout/db_layout.php']['drawHeaderHook'][] =
-        \NITSAN\NsT3Ai\Backend\PageLayoutHeader::class . '->render';
-    $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['nst3ai'] =
-        'EXT:ns_t3ai/Configuration/RTE/Plugin.yaml';
-} else {
-    $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['nst3ai'] =
-        'EXT:ns_t3ai/Configuration/RTE/Pluginv12.yaml';
+defined('TYPO3') or die();
+
+$GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['nst3ai'] =
+    'EXT:ns_t3ai/Configuration/RTE/Pluginv12.yaml';
+
+$GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['ns_t3ai']['edition'] = 'free';
+
+$GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['ns_t3af']['licenseDependentExtensions'] ??= [];
+if (!in_array('ns_t3ai', $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['ns_t3af']['licenseDependentExtensions'], true)) {
+    $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['ns_t3af']['licenseDependentExtensions'][] = 'ns_t3ai';
 }
+
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1737059101] = [
+    'nodeName' => 't3aiTcaFree',
+    'priority' => 40,
+    'class' => \NITSAN\NsT3Ai\FormEngine\FieldControl\T3AiTcaFree::class,
+];
+
+\NITSAN\NsT3Ai\Setup\FreeSiteSetGuard::dropCrawlersSet();
+

@@ -1,17 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace NITSAN\NsT3Ai\Domain\Repository;
 
-use Doctrine\DBAL\Driver\Exception;
+use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
-use TYPO3\CMS\Core\Database\Connection;
-use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
+/**
+ * Free slim page repository — SEO trio writes only (no OG/Twitter, no translation markers).
+ */
 class PageRepository
 {
     /**
-     * SEO fields the AI feature is allowed to write.
+     * Free SEO fields the AI feature is allowed to write.
      *
      * @var list<string>
      */
@@ -19,10 +22,6 @@ class PageRepository
         'seo_title',
         'description',
         'keywords',
-        'og_title',
-        'og_description',
-        'twitter_title',
-        'twitter_description',
     ];
 
     /**
@@ -51,53 +50,28 @@ class PageRepository
     }
 
     /**
-     * @param array{uid: int} $targetLanguage
+     * @return array<string, mixed>|false
      */
-    public function markPageAsTranslatedWithNsT3Ai(int $pageId, array $targetLanguage): void
+    public function getCurrentPageData(int $pageId, int $languageId = 0): array|false
     {
-        GeneralUtility::makeInstance(ConnectionPool::class)
-            ->getConnectionForTable('pages')
-            ->update(
-                'pages',
-                [
-                    'tx_nst3ai_content_not_checked' => 1,
-                    'tx_nst3ai_translated_time' => time(),
-                ],
-                [
-                    'l10n_parent' => $pageId,
-                    'sys_language_uid' => $targetLanguage['uid'],
-                ],
-                [
-                    Connection::PARAM_INT,
-                    Connection::PARAM_INT,
-                ]
-            );
-    }
-
-    /**
-     * @throws Exception
-     */
-    public function getCurrentPageData($pageId, $version)
-    {
-        $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable('pages');
-        if ($version < 11) {
-            return $connection->select(
-                ['uid', 'title', 'seo_title', 'description', 'keywords', 'og_title', 'og_description', 'twitter_title', 'twitter_description'],
-                'pages',
-                ['uid' => (int)$pageId],
-                [],
-                [],
-                1
-            )->fetch();
+        if ($pageId <= 0) {
+            return false;
+        }
+        $record = BackendUtility::getRecord(
+            'pages',
+            $pageId,
+            'uid,title,seo_title,description,keywords,abstract,nav_title,subtitle'
+        );
+        if (!is_array($record)) {
+            return false;
+        }
+        if ($languageId > 0) {
+            $overlay = BackendUtility::getRecordLocalization('pages', $pageId, $languageId);
+            if (is_array($overlay) && isset($overlay[0]) && is_array($overlay[0])) {
+                $record = array_replace($record, $overlay[0]);
+            }
         }
 
-        return $connection->select(
-            ['uid', 'title', 'seo_title', 'description', 'keywords', 'og_title', 'og_description', 'twitter_title', 'twitter_description'],
-            'pages',
-            ['uid' => (int)$pageId],
-            [],
-            [],
-            1
-        )->fetchAssociative();
+        return $record;
     }
 }

@@ -1,129 +1,940 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
-<xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="EXT:ns_t3ai/Resources/Private/Language/locallang_be" date="2023-03-12T06:46:21Z" product-name="ns_t3ai">
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf" date="2025-12-23T11:51:24Z" product-name="ns_t3ai">
 		<header/>
 		<body>
-			<trans-unit id="extmng.apiKey">
-				<source>API Key</source>
+			<trans-unit id="extmng.apiKey" resname="extmng.apiKey">
+				<source>ChatGPT API Key: Enter your OpenAI API key.</source>
 			</trans-unit>
-			<trans-unit id="extmng.model">
-				<source>Model</source>
+			<trans-unit id="extmng.adminApiKey" resname="extmng.adminApiKey">
+				<source>ChatGPT Admin API Key: Enter your OpenAI admin API key.</source>
+			</trans-unit>
+			<trans-unit id="extmng.model" resname="extmng.model">
+				<source>ChatGPT Model: Select the ChatGPT model you want to use as the default
+setting. You can still choose a different model while using AI Assistant&#039;s features.</source>
+			</trans-unit>
+			<trans-unit id="extmng.model.default" resname="extmng.model.default">
+				<source>Default AI-Model: Select default AI model</source>
+			</trans-unit>
+			<trans-unit id="extmng.model.defaultModelForTranslation" resname="extmng.model.defaultModelForTranslation">
+				<source>Default AI-Model for Auto-Translate, Re-Translate and Mass-Translate: Select the engine for auto-translate, re-translate and mass-translate. When Default AI provider is T3Planet Credits, LLM options here are ignored (Credits handles routing). DeepL and Google still apply if selected.</source>
+			</trans-unit>
+			<trans-unit id="extmng.temprature" resname="extmng.temprature">
+				<source>Temprature: Select a sampling temperature between 0 and 2. Higher values,
+such as 0.8, result in more random outputs, while lower values, such as 0.2,
+produce more focused and deterministic responses.</source>
+			</trans-unit>
+			<trans-unit id="extmng.temprature.title" resname="extmng.temprature.title">
+				<source>Temperature</source>
+			</trans-unit>
+			<trans-unit id="extmng.max_tokens" resname="extmng.max_tokens">
+				<source>Max Tokens: Maximum number of tokens to generate in the response (default: 1024).</source>
+			</trans-unit>
+			<trans-unit id="emptyPromptError" resname="emptyPromptError">
+				<source>No AI-Prompt Found!</source>
+			</trans-unit>
+			<trans-unit id="extmng.writing_style" resname="extmng.writing_style">
+				<source>Writing Style</source>
+			</trans-unit>
+			<trans-unit id="extmng.writing_tone" resname="extmng.writing_tone">
+				<source>Writing Tone</source>
+			</trans-unit>
+			<trans-unit id="useUrlForRequest" resname="useUrlForRequest">
+				<source>Always Use URL for Requests: With this option, you can use the page&#039;s URL
+for all analyses, which reduces the number of tokens needed. IMPORTANT: The page
+must be publicly accessible; hidden pages will not work, and pages in a local
+environment may yield poor results.</source>
+			</trans-unit>
+			<trans-unit id="blockAICrawling" resname="blockAICrawling">
+				<source>Block AI Scraping/Crawling: Enable this option to block AI scraping/crawling for all pages.</source>s
+			</trans-unit>
+			<trans-unit id="localizationSettings" resname="localizationSettings">
+				<source>Language Translation: Activate this option to enable language translation.</source>
+			</trans-unit>
+			<trans-unit id="numberOfImage" resname="numberOfImage">
+				<source>Number of Images: Specify how many images you want to generate when
+you submit the prompt.</source>
+			</trans-unit>
+			<trans-unit id="imageSize" resname="imageSize">
+				<source>Image Size: Specify the size of the image you want to generate.</source>
+			</trans-unit>
+			<trans-unit id="imageVarient" resname="imageVarient">
+				<source>Number of Image Variants: Specify the number of image variants you want to
+generate.</source>
+			</trans-unit>
+			<trans-unit id="varientSize" resname="varientSize">
+				<source>Size of Variants</source>
+			</trans-unit>
+			<trans-unit id="openAiPromptPrefixKeywords" resname="openAiPromptPrefixKeywords">
+				<source>Prompt Prefix for Keywords Generation: Enter your instructions for
+generating keywords.</source>
 			</trans-unit>
 			<trans-unit id="openAiPromptPrefixPageTitle" resname="openAiPromptPrefixPageTitle">
-				<source>Prompt-Prefix for page title suggestions generation: Enter your instruction for generating page title suggestions (IMPORTANT: response must be a bullet point list as the return is processed that way)</source>
+				<source>Prompt Prefix for Page Title Suggestions: Enter your instructions for
+generating page title suggestions. IMPORTANT: The response must be a bullet
+point list, as it will be processed in that format.</source>
 			</trans-unit>
-			<trans-unit id="showRawPageTitleSuggestions" resname="showRawPageTitleSuggestions">
-				<source>Show raw response content of page title suggestions: By default, the extension prepares the page title suggestions in such a way that they can be selected via radio button. If you change the prompt prefix and no bullet point list is returned as a result, display problems can occur here. With this option you can output the raw content and select your favorite page title via copy/paste.</source>
+			<trans-unit id="openAiPromptPrefixOgTitle" resname="openAiPromptPrefixOgTitle">
+				<source>Prompt Prefix for Open Graph Title Suggestions: Enter your instructions for
+generating Open Graph title suggestions. IMPORTANT: The response must be a
+bullet point list, as it will be processed in that format.</source>
 			</trans-unit>
-			<trans-unit id="openAiModel" resname="openAiModel">
-				<source>T3AI Model: The id of the model which will generate the completion. See https://platform.openai.com/docs/models/gpt-3-5 for an overview of available models.</source>
+			<trans-unit id="openAiPromptPrefixOgDescription" resname="openAiPromptPrefixOgDescription">
+				<source>Prompt Prefix for Open Graph Description Suggestions: Enter your
+instructions for generating Open Graph description suggestions. IMPORTANT: The
+response must be a bullet point list, as it will be processed in that format.</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.start" resname="NsT3Ai.notification.generation.start">
-				<source>Started</source>
+			<trans-unit id="NsT3Ai.tcaFieldGeneration" resname="NsT3Ai.tcaFieldGeneration">
+				<source>Generate AI</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.finish" resname="NsT3Ai.notification.generation.finish">
-				<source>Finished</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.copy" resname="NsT3Ai.notification.generation.copy">
-				<source>Copied</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.error" resname="NsT3Ai.notification.generation.error">
-				<source>Unexpected error</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.requestError" resname="NsT3Ai.notification.generation.requestError">
-				<source>Request error</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.start.keywords" resname="NsT3Ai.notification.generation.start.keywords">
-				<source>Keywords generation is in progress. Please wait...</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.finish.keywords" resname="NsT3Ai.notification.generation.finish.keywords">
-				<source>Keywords were generated successfully.</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.finish.metaDescription" resname="NsT3Ai.notification.generation.finish.metaDescription">
-				<source>Meta description was generated successfully.</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.start.suggestions" resname="NsT3Ai.notification.generation.start.suggestions">
-				<source>Suggestions generation is in progress. Please wait...</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.finish.suggestions" resname="NsT3Ai.notification.generation.finish.suggestions">
-				<source>Suggestions were generated successfully.</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.suggestions.missingSelection" resname="NsT3Ai.notification.generation.suggestions.missingSelection">
-				<source>Missing selection</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.suggestions.missingSelectionInfo" resname="NsT3Ai.notification.generation.suggestions.missingSelectionInfo">
-				<source>Please select a suggestion.</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.suggestions.ogTwitterTitlesUpdated" resname="NsT3Ai.notification.generation.suggestions.ogTwitterTitlesUpdated">
-				<source>Copied selected suggestion to fields for Open Graph and Twitter title.</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.notification.generation.suggestions.ogTwitterDescriptionsUpdated" resname="NsT3Ai.notification.generation.suggestions.ogTwitterDescriptionsUpdated">
-				<source>Copied selected suggestion to fields for Open Graph and Twitter description.</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.unableToLinkToPage" resname="NsT3Ai.unableToLinkToPage">
-				<source>Unable to link to page with ID %s and language ID %s</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.setSuggestion" resname="NsT3Ai.setSuggestion">
-				<source>Set selected suggestion</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.removeSuggestions" resname="NsT3Ai.removeSuggestions">
-				<source>Remove suggestions</source>
-			</trans-unit>
-			<trans-unit id="NsT3Ai.fetchContentFailed" resname="NsT3Ai.fetchContentFailed">
-				<source>Page content could not be loaded.</source>
+			<trans-unit id="NsT3Ai.enterPrompt" resname="NsT3Ai.enterPrompt">
+				<source>Type your prompt here</source>
 			</trans-unit>
 			<trans-unit id="NsT3Ai.apiNotReachable" resname="NsT3Ai.apiNotReachable">
-				<source>Unfortunately, the T3AI API is currently not available. Please try again later.</source>
+				<source>Unfortunately, the AI Assistant API is currently unavailable. Please try again
+later.</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.missingApiKey" resname="NsT3Ai.missingApiKey">
-				<source>T3AI verification failed. Maybe you haven't saved your API key in the extension configuration yet?</source>
+			<trans-unit id="pages.nst3ai.tab.label" resname="pages.nst3ai.tab.label">
+				<source>AI Assistant</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.exceededQuota" resname="NsT3Ai.exceededQuota">
-				<source>You exceeded your current quota, please check your plan and billing details.</source>
+			<trans-unit id="pages.nst3ai.tab.nst3ai_translate" resname="pages.nst3ai.tab.nst3ai_translate">
+				<source>AI Assistant Translate</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.pageNotAccessible" resname="NsT3Ai.pageNotAccessible">
-				<source>Page not found. If the page is hidden, please activate it (and possibly deactivate the option "Page in menus activated" within the page properties) so that the page is accessible.</source>
+			<trans-unit id="pages.nst3ai.tab.nst3ai_translate_recursive" resname="pages.nst3ai.tab.nst3ai_translate_recursive">
+				<source>AI Assistant Translate Recursive</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.invalidField" resname="NsT3Ai.invalidField">
-				<source>The selected field is not allowed to be updated by T3AI.</source>
+			<trans-unit id="pages.nst3ai.tab.nst3ai_mass_seo" resname="pages.nst3ai.tab.nst3ai_mass_seo">
+				<source>AI Assistant SEO Optimization</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.tx_aiseohelper_domain_model_customlanguage" resname="NsT3Ai.tx_aiseohelper_domain_model_customlanguage">
-				<source>Custom language</source>
+			<trans-unit id="pages.nst3ai.tab.nst3ai_crawlers" resname="pages.nst3ai.tab.nst3ai_crawlers">
+				<source>AI Crawlers</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.tx_aiseohelper_domain_model_customlanguage.iso_code" resname="NsT3Ai.tx_aiseohelper_domain_model_customlanguage.iso_code">
-				<source>ISO code</source>
+			<trans-unit id="pages.tx_nst3ai_crawlers_exclude" resname="pages.tx_nst3ai_crawlers_exclude">
+				<source>Exclude from AI Crawlers</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.tx_aiseohelper_domain_model_customlanguage.speech" resname="NsT3Ai.tx_aiseohelper_domain_model_customlanguage.speech">
-				<source>Speech</source>
+			<trans-unit id="pages.tx_nst3ai_crawlers_exclude.description" resname="pages.tx_nst3ai_crawlers_exclude.description">
+				<source>When enabled, this page is omitted from Markdown and llms.txt (reason: editor).</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.regenerate" resname="NsT3Ai.tx_aiseohelper_domain_model_customlanguage.speech">
-				<source>Re-Generate</source>
+			<trans-unit id="pages.tx_nst3ai_crawlers_summary" resname="pages.tx_nst3ai_crawlers_summary">
+				<source>Summary</source>
 			</trans-unit>
-			<trans-unit id="t3planetsupport">
-				<source>T3PlanetSupport</source>
+			<trans-unit id="pages.tx_nst3ai_crawlers_summary.description" resname="pages.tx_nst3ai_crawlers_summary.description">
+				<source>Short summary for llms.txt / front matter (max 2000 characters).</source>
 			</trans-unit>
-
-			<!-- JavaScript Module.js Localisation start -->
-			<trans-unit id="NsT3Ai.error">
-				<source>Sorry, an error occurred! Please attempt once more.</source>
+			<trans-unit id="pages.tx_nst3ai_crawlers_description" resname="pages.tx_nst3ai_crawlers_description">
+				<source>Description</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.request.send">
-				<source>Connecting with ChatGPT (by T3AI)</source>
+			<trans-unit id="pages.tx_nst3ai_crawlers_description.description" resname="pages.tx_nst3ai_crawlers_description.description">
+				<source>Optional description (max 500 characters).</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.request.send.message">
-				<source>Please wait a moment as we retrieve information from the ChatGPT API.</source>
+			<trans-unit id="pages.tx_nst3ai_crawlers_keywords" resname="pages.tx_nst3ai_crawlers_keywords">
+				<source>Keywords</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.generated.success">
-				<source>Received a reply from ChatGPT (by T3AI)</source>
+			<trans-unit id="pages.tx_nst3ai_crawlers_keywords.description" resname="pages.tx_nst3ai_crawlers_keywords.description">
+				<source>Comma-separated keywords (max 255 characters).</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.generated.success.message">
-				<source>Successfully retrieved the content from the ChatGPT API.</source>
+			<trans-unit id="pages.tx_nst3ai_crawlers_summary_draft" resname="pages.tx_nst3ai_crawlers_summary_draft">
+				<source>Summary (AI draft)</source>
 			</trans-unit>
-
-			<!-- JavaScript Module.js Localisation end -->
-
+			<trans-unit id="pages.tx_nst3ai_crawlers_summary_draft.description" resname="pages.tx_nst3ai_crawlers_summary_draft.description">
+				<source>Generated summary awaiting review. Not published until accepted.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_crawlers_description_draft" resname="pages.tx_nst3ai_crawlers_description_draft">
+				<source>Description (AI draft)</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_crawlers_description_draft.description" resname="pages.tx_nst3ai_crawlers_description_draft.description">
+				<source>Generated description awaiting review.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_crawlers_keywords_draft" resname="pages.tx_nst3ai_crawlers_keywords_draft">
+				<source>Keywords (AI draft)</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_crawlers_keywords_draft.description" resname="pages.tx_nst3ai_crawlers_keywords_draft.description">
+				<source>Generated keywords awaiting review.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_crawlers_ai_generate" resname="pages.tx_nst3ai_crawlers_ai_generate">
+				<source>Write with AI</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_crawlers_ai_accept" resname="pages.tx_nst3ai_crawlers_ai_accept">
+				<source>Accept AI draft</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_crawlers_sorting" resname="pages.tx_nst3ai_crawlers_sorting">
+				<source>Order</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_crawlers_sorting.description" resname="pages.tx_nst3ai_crawlers_sorting.description">
+				<source>Higher values sort earlier in llms.txt (0–100).</source>
+			</trans-unit>
+			<trans-unit id="t3ai.bulkSeo.tab" resname="t3ai.bulkSeo.tab">
+				<source>Mass SEO</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue" resname="manage.massSeoQueue">
+				<source>Manage Mass SEO Queue</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.subtitle" resname="manage.massSeoQueue.subtitle">
+				<source>Pages queued for Mass SEO Optimization. The scheduled job processes one page at a time and removes it from the queue once complete.</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.backToModule" resname="manage.massSeoQueue.backToModule">
+				<source>Back to Mass Optimize SEO</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.pageId" resname="manage.massSeoQueue.pageId">
+				<source>UID</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.page" resname="manage.massSeoQueue.page">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.pagePath" resname="manage.massSeoQueue.pagePath">
+				<source>Slug</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.action" resname="manage.massSeoQueue.action">
+				<source>Action</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.delete" resname="manage.massSeoQueue.delete">
+				<source>Remove from queue</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.delete.title" resname="manage.massSeoQueue.delete.title">
+				<source>Remove from Mass SEO queue?</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.delete.content" resname="manage.massSeoQueue.delete.content">
+				<source>The page will be removed from the Mass SEO queue. It will not be processed by the scheduled job. You can re-queue it any time.</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.deletePage.success" resname="manage.massSeoQueue.deletePage.success">
+				<source>Page removed from the Mass SEO queue.</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.deletePage.error" resname="manage.massSeoQueue.deletePage.error">
+				<source>Unable to remove page from queue. Missing page identifier.</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.noData" resname="manage.massSeoQueue.noData">
+				<source>The Mass SEO queue is empty.</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.selectAll" resname="manage.massSeoQueue.selectAll">
+				<source>Select all</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.deleteSelected" resname="manage.massSeoQueue.deleteSelected">
+				<source>Delete Selected (%s)</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.deleteMultiple.title" resname="manage.massSeoQueue.deleteMultiple.title">
+				<source>Remove selected pages from Mass SEO queue?</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.deleteMultiple.content" resname="manage.massSeoQueue.deleteMultiple.content">
+				<source>The selected pages will be removed from the Mass SEO queue. They will not be processed by the scheduled job. You can re-queue them any time.</source>
+			</trans-unit>
+			<trans-unit id="manage.massSeoQueue.deletePages.success" resname="manage.massSeoQueue.deletePages.success">
+				<source>%d pages removed from the Mass SEO queue.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_content_not_checked" resname="pages.tx_nst3ai_content_not_checked">
+				<source>AI Assistant Translated Content has not been checked.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_translated_time" resname="pages.tx_nst3ai_translated_time">
+				<source>Last AI Assistant Translated Date</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_bulk_translation" resname="pages.tx_nst3ai_allow_bulk_translation">
+				<source>Allow Mass-Translate?</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_bulk_translation.description" resname="pages.tx_nst3ai_allow_bulk_translation.description">
+				<source>Easily translate multiple pages and their content at once from the default language to all other languages.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_bulk_re_translation" resname="pages.tx_nst3ai_allow_bulk_re_translation">
+				<source>Auto Renew?</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_bulk_re_translation.description" resname="pages.tx_nst3ai_allow_bulk_re_translation.description">
+				<source>Easily translate multiple pages and their content at once from the default language to all other languages.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_bulk_translation_recursive" resname="pages.tx_nst3ai_allow_bulk_translation_recursive">
+				<source>Allow Recursive Mass-Translate?</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_bulk_translation_recursive.description" resname="pages.tx_nst3ai_allow_bulk_translation_recursive.description">
+				<source>Translate all pages from the default language into other languages with one action, simplifying the translation process</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_mass_seo" resname="pages.tx_nst3ai_allow_mass_seo">
+				<source>Allow Mass SEO Optimization?</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_mass_seo.description" resname="pages.tx_nst3ai_allow_mass_seo.description">
+				<source>Enable this page to be staged in the Mass SEO Optimization queue. Editors can queue the page from the page-tree context menu or the Mass SEO module, and a scheduled job processes the queue.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_mass_seo_recursive" resname="pages.tx_nst3ai_allow_mass_seo_recursive">
+				<source>Allow Recursive Mass SEO Optimization?</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_mass_seo_recursive.description" resname="pages.tx_nst3ai_allow_mass_seo_recursive.description">
+				<source>Allow queueing this page and all its descendants in one action from the page-tree context menu.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_auto_translation" resname="pages.tx_nst3ai_allow_auto_translation">
+				<source>Allow Auto-Translate?</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_auto_translation.description" resname="pages.tx_nst3ai_allow_auto_translation.description">
+				<source>Automatically translate records from the sites default language to all other languages, helping you keep your content consistent across languages.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_renew_translation" resname="pages.tx_nst3ai_allow_renew_translation">
+				<source>Allow Re-Translation?</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_allow_renew_translation.description" resname="pages.tx_nst3ai_allow_renew_translation.description">
+				<source>If you update content in the default language, it will re-translate it into other languages. This ensures that changes are reflected in all translations.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_active_all_content_element" resname="pages.tx_nst3ai_active_all_content_element">
+				<source>Activate All Content Elements?</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_active_all_content_element.description" resname="pages.tx_nst3ai_active_all_content_element.description">
+				<source>If checked, all hidden content elements will be activated. If unchecked, only content elements that are active in the main language will be activated.</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_schema_content" resname="pages.tx_nst3ai_schema_content">
+				<source>Editable AI Schema (JSON-LD)</source>
+			</trans-unit>
+			<trans-unit id="pages.tx_nst3ai_schema_content.description" resname="pages.tx_nst3ai_schema_content.description">
+				<source>Edit generated schema in Page Properties after saving from AI Schema Generation.</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.flag.label" resname="localize.educate.flag.label">
+				<source>
+					<![CDATA[Translate with <br/>T3AI<br/>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.nst3aitranslate" resname="localize.educate.nst3aitranslate">
+				<source>
+					<![CDATA[Creates a linked translation of this record into the language you pick next. Text fields are translated with your configured T3AI provider (for example Mistral or OpenAI). Original and translation stay connected so later edits can be re-translated.<br/><strong>Next: choose the target language, then confirm Translate Record.</strong>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.flag.label.t3aa" resname="localize.educate.flag.label.t3aa">
+				<source>
+					<![CDATA[Simplify Text <br/> with AI Accessibility<br/>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.nst3aatranslate" resname="localize.educate.nst3aatranslate">
+				<source>
+					<![CDATA[Make your content easier to understand using Simple and Plain Language. <strong>This feature improves accessibility by converting complex text into a simpler text. </strong> It will help users with cognitive challenges, reading difficulties, or language barriers.]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizedeepl.label" resname="localize.educate.localizedeepl.label">
+				<source>
+					<![CDATA[Translate with <br/>DeepL<br/>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizedeepl" resname="localize.educate.localizedeepl">
+				<source>
+					<![CDATA[DeepL translation converts content from the source to the target language with 99% accuracy, supporting English, French, German, Spanish, Italian, Dutch, and Polish. Other languages will use TYPO3's standard translation. <br/><strong>Use this for DeepL AI translation and automation in your workflow.</strong>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizegoogle.label" resname="localize.educate.localizegoogle.label">
+				<source>
+					<![CDATA[Translate with <br/>Google Translate<br/>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizegoogle" resname="localize.educate.localizegoogle">
+				<source>
+					<![CDATA[Google's service, offered free of charge, instantly translates words, phrases, and web pages between English and over 100 other languages. It supports a wide range of languages for text, documents, and websites.<br/><strong>Use this for Google translation and automation in your workflow.</strong>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizegemini.label" resname="localize.educate.localizegemini.label">
+				<source>
+					<![CDATA[Translate with <br/>Gemini<br/>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizegemini" resname="localize.educate.localizegemini">
+				<source>
+					<![CDATA[Google Gemini AI offers highly accurate translations for real-time, document, and website translation. Note that the translation is limited by AI capabilities.<br/><strong>Use this for Gemini AI translation and automation in your workflow.</strong>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizeclaudeai.label" resname="localize.educate.localizeclaudeai.label">
+				<source>
+					<![CDATA[Translate with <br/>Claude<br/>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizeclaudeai" resname="localize.educate.localizeclaudeai">
+				<source>
+					<![CDATA[Simply provide the text for Claude to translate into your target language. Note that the translation is limited by AI capabilities.<br/><strong>Use this for Claude AI translation and automation in your workflow.</strong>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizemistralai.label" resname="localize.educate.localizemistralai.label">
+				<source>
+					<![CDATA[Translate with <br/>Mistral<br/>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizemistralai" resname="localize.educate.localizemistralai">
+				<source>
+					<![CDATA[Simply provide the text for Mistral AI to translate into your target language. Note that the translation is limited by AI capabilities.<br/><strong>Use this for Mistral AI translation and automation in your workflow.</strong>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="backend.button.translate.nst3ai" resname="backend.button.translate.nst3ai">
+				<source>Translate with T3AI</source>
+			</trans-unit>
+			<trans-unit id="backend.button.translate.deepl" resname="backend.button.translate.deepl">
+				<source>Translate with DeepL</source>
+			</trans-unit>
+			<trans-unit id="backend.button.translate.geminiai" resname="backend.button.translate.geminiai">
+				<source>Translate with Gemini</source>
+			</trans-unit>
+			<trans-unit id="backend.button.translate.claudeai" resname="backend.button.translate.claudeai">
+				<source>Translate with Claude</source>
+			</trans-unit>
+			<trans-unit id="backend.button.translate.mistralai" resname="backend.button.translate.mistralai">
+				<source>Translate with Mistral</source>
+			</trans-unit>
+			<trans-unit id="backend.button.translate.google" resname="backend.button.translate.google">
+				<source>Translate with Google</source>
+			</trans-unit>
+			<trans-unit id="backend.button.translate.t3planetcredits" resname="backend.button.translate.t3planetcredits">
+				<source>Translate with T3Planet Credits</source>
+			</trans-unit>
+			<trans-unit id="localization.handler.nst3ai.description" resname="localization.handler.nst3ai.description">
+				<source>Creates a linked translation using ChatGPT / OpenAI.</source>
+			</trans-unit>
+			<trans-unit id="localization.handler.deepl.description" resname="localization.handler.deepl.description">
+				<source>Creates a linked translation using DeepL.</source>
+			</trans-unit>
+			<trans-unit id="localization.handler.geminiai.description" resname="localization.handler.geminiai.description">
+				<source>Creates a linked translation using Google Gemini.</source>
+			</trans-unit>
+			<trans-unit id="localization.handler.claudeai.description" resname="localization.handler.claudeai.description">
+				<source>Creates a linked translation using Claude AI.</source>
+			</trans-unit>
+			<trans-unit id="localization.handler.mistralai.description" resname="localization.handler.mistralai.description">
+				<source>Creates a linked translation using Mistral AI.</source>
+			</trans-unit>
+			<trans-unit id="localization.handler.google.description" resname="localization.handler.google.description">
+				<source>Creates a linked translation using Google Translate.</source>
+			</trans-unit>
+			<trans-unit id="localization.handler.t3planetcredits.description" resname="localization.handler.t3planetcredits.description">
+				<source>Creates a linked translation billed from your T3Planet Credits balance. The AI backend is selected automatically.</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.flag.label.t3planetcredits" resname="localize.educate.flag.label.t3planetcredits">
+				<source>
+					<![CDATA[Translate with <br/>T3Planet Credits<br/>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localize.educate.localizet3planetcredits" resname="localize.educate.localizet3planetcredits">
+				<source>
+					<![CDATA[Creates a linked translation billed from your shared T3Planet Credits pool. The AI backend is selected automatically.<br/><strong>Use this for AI translation paid with T3Planet Credits.</strong>]]>
+				</source>
+			</trans-unit>
+			<trans-unit id="localization.labels.t3planetCreditsSettingsFailure" resname="localization.labels.t3planetCreditsSettingsFailure">
+				<source>T3Planet Credits are not active. Enable credits in AI Foundation → Providers.</source>
+			</trans-unit>
+			<trans-unit id="helpfulprompt" resname="helpfulprompt">
+				<source>Chat Helpful Prompts</source>
+			</trans-unit>
+			<trans-unit id="helpfulpromptManager" resname="helpfulpromptManager">
+				<source>Manage Chat Helpful Prompts</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation" resname="manage.massTranslation">
+				<source>Manage Mass Translation</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.backToTranslation" resname="manage.massTranslation.backToTranslation">
+				<source>Back to Translation</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.pageId" resname="manage.massTranslation.pageId">
+				<source>Page ID</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.page" resname="manage.massTranslation.page">
+				<source>Page</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.pagePath" resname="manage.massTranslation.pagePath">
+				<source>Page Path</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.action" resname="manage.massTranslation.action">
+				<source>Action</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.delete" resname="manage.massTranslation.delete">
+				<source>Delete</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.deletePage.success" resname="manage.massTranslation.deletePage.success">
+				<source>Page removed from the translation queue.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.deletePage.error" resname="manage.massTranslation.deletePage.error">
+				<source>Unable to remove page from queue. Missing page identifier.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.delete.content" resname="manage.massTranslation.delete.content">
+				<source>Are you sure you want to remove this page from the translation queue?</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.delete.title" resname="manage.massTranslation.delete.title">
+				<source>Remove page from translation queue</source>
+			</trans-unit>
+			<trans-unit id="seoHelpfulprompt" resname="seoHelpfulprompt">
+				<source>SEO Prompts</source>
+			</trans-unit>
+			<trans-unit id="pagesHelpfulprompt" resname="pagesHelpfulprompt">
+				<source>Pages Prompts</source>
+			</trans-unit>
+			<trans-unit id="contentHelpfulprompt" resname="contentHelpfulprompt">
+				<source>Content Prompts</source>
+			</trans-unit>
+			<trans-unit id="translationHelpfulprompt" resname="translationHelpfulprompt">
+				<source>Translation Prompts</source>
+			</trans-unit>
+			<trans-unit id="mediaHelpfulprompt" resname="mediaHelpfulprompt">
+				<source>Media Prompts</source>
+			</trans-unit>
+			<trans-unit id="chatassistance" resname="chatassistance">
+				<source>Chat Assistance</source>
+			</trans-unit>
+			<trans-unit id="t3planetsupport" resname="t3planetsupport">
+				<source>Support</source>
+			</trans-unit>
+			<trans-unit id="sendmsg" resname="sendmsg">
+				<source>Message to AI</source>
+			</trans-unit>
+			<trans-unit id="chatgpttext" resname="chatgpttext">
+				<source>AI may generate inaccurate information about people, places, or facts.</source>
+			</trans-unit>
+			<trans-unit id="imageassistance" resname="imageassistance">
+				<source>Image Assistance</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.labelImageGeneration" resname="imageassistance.labelImageGeneration">
+				<source>Image generation</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.labelFilelist" resname="imageassistance.labelFilelist">
+				<source>Filelist / Variants</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.labelErrorCantBeFetched" resname="imageassistance.labelErrorCantBeFetched">
+				<source>Can not be fetched.</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.labelOriginalFile" resname="imageassistance.labelOriginalFile">
+				<source>Original File</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.mlang_label_variants_generated" resname="imageassistance.mlang_label_variants_generated">
+				<source>Variants Generated</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.noFileError" resname="imageassistance.noFileError">
+				<source>No Images Available.</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.saveFileRelation" resname="imageassistance.saveFileRelation">
+				<source>Save File and Relation</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.saveFile" resname="imageassistance.saveFile">
+				<source>Save File</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.generateImages" resname="imageassistance.generateImages">
+				<source>Generate Images</source>
+			</trans-unit>
+			<trans-unit id="imageGeneration.noSourceConfigured" resname="imageGeneration.noSourceConfigured">
+				<source>No image source is configured. Enable T3Planet Credits in AI Foundation → Providers, connect an OpenAI (DALL·E) provider, or add a stock API key (Unsplash, Pexels, Pixabay, Openverse) in T3AI settings.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.success" resname="NsT3Ai.success">
+				<source>Success!</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.error" resname="NsT3Ai.error">
+				<source>Sorry, an error occurred. Please try again.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.description.error" resname="NsT3Ai.description.error">
+				<source>Your description must not be empty!</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.default.ai-prompt.missing" resname="NsT3Ai.default.ai-prompt.missing">
+				<source>Default AI prompts are missing!</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.default.ai-prompt.missing.descrition" resname="NsT3Ai.default.ai-prompt.missing.descrition">
+				<source>Please navigate to AI Assistant &gt; Prompts Manager &gt; Synchronize AI Prompts.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.promptContainerror" resname="NsT3Ai.promptContainerror">
+				<source>The prompt does not contain &#039;[content]&#039;.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tcaField.notSelect.error" resname="NsT3Ai.tcaField.notSelect.error">
+				<source>Please select a suggestion.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tcaField.emptyValue.error" resname="NsT3Ai.tcaField.emptyValue.error">
+				<source>Selected option has empty value.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tcaField.generate.success" resname="NsT3Ai.tcaField.generate.success">
+				<source>Suggestion generated successfully.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success" resname="NsT3Ai.generated.success">
+				<source>Received a response from AI</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.image" resname="NsT3Ai.generated.success.image">
+				<source>Success</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.save.success.image.message" resname="NsT3Ai.save.success.image.message">
+				<source>AI images saved successfully.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.message" resname="NsT3Ai.generated.success.message">
+				<source>Successfully retrieved {fieldName} from the AI API.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.api.error.message" resname="NsT3Ai.api.error.message">
+				<source>API key is missing or invalid. Please enter a valid key to continue!</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.feature.disable.warning" resname="NsT3Ai.feature.disable.warning">
+				<source>To enable this option, please contact your administrator</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.noSiteFound" resname="manage.massTranslation.noSiteFound">
+				<source>No site configuration found for this page</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.languageConfig" resname="manage.massTranslation.languageConfig">
+				<source>Manage Mass Translation Language Config</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.languageConfig.title" resname="manage.massTranslation.languageConfig.title">
+				<source>Please select the languages you want to allow for mass translation.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.languageConfig.description" resname="manage.massTranslation.languageConfig.description">
+				<source>If the selected language page is not available, that language page will be created automatically.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.allowedLanguages" resname="manage.massTranslation.allowedLanguages">
+				<source>Allowed Languages</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.baseLanguage" resname="manage.massTranslation.baseLanguage">
+				<source>Base Language</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.yes" resname="NsT3Ai.confirm.yes">
+				<source>Yes</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.cancel" resname="NsT3Ai.confirm.cancel">
+				<source>Cancel</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.noData" resname="manage.massTranslation.noData">
+				<source>No data available in the translation queue.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.subtitle" resname="manage.massTranslation.subtitle">
+				<source>Queue pages for scheduled bulk translation. Add many pages at once from this module — per-page "Allow Mass-Translate" flags are not required here.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.status" resname="manage.massTranslation.status">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.status.pending" resname="manage.massTranslation.status.pending">
+				<source>Pending</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.status.processing" resname="manage.massTranslation.status.processing">
+				<source>Processing</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.status.completed" resname="manage.massTranslation.status.completed">
+				<source>Completed</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.status.failed" resname="manage.massTranslation.status.failed">
+				<source>Failed</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.status.unknown" resname="manage.massTranslation.status.unknown">
+				<source>Unknown</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.filter.all" resname="manage.massTranslation.filter.all">
+				<source>All</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.summary.pending" resname="manage.massTranslation.summary.pending">
+				<source>Pending</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.summary.processing" resname="manage.massTranslation.summary.processing">
+				<source>Processing</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.summary.completed" resname="manage.massTranslation.summary.completed">
+				<source>Completed</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.summary.failed" resname="manage.massTranslation.summary.failed">
+				<source>Failed</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.queueMode" resname="manage.massTranslation.queueMode">
+				<source>Mode</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.queueMode.translate" resname="manage.massTranslation.queueMode.translate">
+				<source>Translate</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.queueMode.retranslate" resname="manage.massTranslation.queueMode.retranslate">
+				<source>Re-translate</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.processedTstamp" resname="manage.massTranslation.processedTstamp">
+				<source>Last processed</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.isRenew" resname="manage.massTranslation.isRenew">
+				<source>Re-translate queue</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.errorMessage" resname="manage.massTranslation.errorMessage">
+				<source>Error</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.attemptCount" resname="manage.massTranslation.attemptCount">
+				<source>Attempts</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.selectAll" resname="manage.massTranslation.selectAll">
+				<source>Select all</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.deleteSelected" resname="manage.massTranslation.deleteSelected">
+				<source>Delete selected (%d)</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.deleteMultiple.title" resname="manage.massTranslation.deleteMultiple.title">
+				<source>Remove selected pages from queue</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.deleteMultiple.content" resname="manage.massTranslation.deleteMultiple.content">
+				<source>Are you sure you want to remove the selected pages from the translation queue?</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.deletePages.success" resname="manage.massTranslation.deletePages.success">
+				<source>%d pages removed from the translation queue.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.clearCompleted" resname="manage.massTranslation.clearCompleted">
+				<source>Clear completed</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.clearCompleted.title" resname="manage.massTranslation.clearCompleted.title">
+				<source>Clear completed entries</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.clearCompleted.content" resname="manage.massTranslation.clearCompleted.content">
+				<source>Remove all completed queue rows? Pending and failed entries are kept.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.clearCompleted.success" resname="manage.massTranslation.clearCompleted.success">
+				<source>%d completed entries removed.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.requeueFailed" resname="manage.massTranslation.requeueFailed">
+				<source>Re-queue failed</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.requeueFailed.title" resname="manage.massTranslation.requeueFailed.title">
+				<source>Re-queue failed entries</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.requeueFailed.content" resname="manage.massTranslation.requeueFailed.content">
+				<source>Reset failed entries back to Pending? Selected rows are re-queued when checked; otherwise all failed rows are re-queued.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.requeueFailed.success" resname="manage.massTranslation.requeueFailed.success">
+				<source>%d failed entries re-queued.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.requeueSelected" resname="manage.massTranslation.requeueSelected">
+				<source>Re-queue Selected (%s)</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.requeueSelected.title" resname="manage.massTranslation.requeueSelected.title">
+				<source>Re-queue selected entries</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.requeueSelected.content" resname="manage.massTranslation.requeueSelected.content">
+				<source>Reset selected Completed, Failed, or Processing rows to Pending? The next bulk-translate scheduler/CLI run will process them again.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.requeueSelected.success" resname="manage.massTranslation.requeueSelected.success">
+				<source>%d entries re-queued to Pending.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.requeueSelected.empty" resname="manage.massTranslation.requeueSelected.empty">
+				<source>Select at least one queue row to re-queue.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.title" resname="manage.massTranslation.addWizard.title">
+				<source>Add pages to queue</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.description" resname="manage.massTranslation.addWizard.description">
+				<source>Select pages from the tree and target languages. Selected pages (and subpages when enabled for a single page) are queued — no per-page mass-translate flags required.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.selectPages" resname="manage.massTranslation.addWizard.selectPages">
+				<source>Select pages</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.selectedCount" resname="manage.massTranslation.addWizard.selectedCount">
+				<source>%d pages selected</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.selectAllPages" resname="manage.massTranslation.addWizard.selectAllPages">
+				<source>Select all</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.clearSelection" resname="manage.massTranslation.addWizard.clearSelection">
+				<source>Clear selection</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.noPagesInSite" resname="manage.massTranslation.addWizard.noPagesInSite">
+				<source>No pages are available for this site root.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.selectAllLanguages" resname="manage.massTranslation.addWizard.selectAllLanguages">
+				<source>Select all languages</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.recursive" resname="manage.massTranslation.addWizard.recursive">
+				<source>Include all subpages</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.isRenew" resname="manage.massTranslation.addWizard.isRenew">
+				<source>Re-translate mode (re-translate queue)</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.continue" resname="manage.massTranslation.addWizard.continue">
+				<source>Continue</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.loadingPages" resname="manage.massTranslation.addWizard.loadingPages">
+				<source>Loading pages…</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.error.noSiteSelected" resname="manage.massTranslation.addWizard.error.noSiteSelected">
+				<source>Please select a site root before continuing.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.step1Hint" resname="manage.massTranslation.addWizard.step1Hint">
+				<source>Choose a site, then click Continue to load its page tree.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.addWizard.submit" resname="manage.massTranslation.addWizard.submit">
+				<source>Add to queue</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.add.added" resname="manage.massTranslation.add.added">
+				<source>Page "%s" added to the translation queue.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.add.alreadyQueued" resname="manage.massTranslation.add.alreadyQueued">
+				<source>Page "%s" is already in the translation queue.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.add.addedBulk" resname="manage.massTranslation.add.addedBulk">
+				<source>%d pages added, %d already queued.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.add.error.missingPage" resname="manage.massTranslation.add.error.missingPage">
+				<source>Please provide a valid root page ID.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.add.error.noPagesSelected" resname="manage.massTranslation.add.error.noPagesSelected">
+				<source>Select at least one page to add to the queue.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.add.error.missingLanguages" resname="manage.massTranslation.add.error.missingLanguages">
+				<source>Please select at least one target language.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.pageAndPath" resname="manage.massTranslation.pageAndPath">
+				<source>Page / Path</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.site" resname="manage.massTranslation.site">
+				<source>Site</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.language" resname="manage.massTranslation.language">
+				<source>Language</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.rootFilter.label" resname="manage.massTranslation.rootFilter.label">
+				<source>Site root</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.rootFilter.all" resname="manage.massTranslation.rootFilter.all">
+				<source>All sites</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.languageConfig.edit" resname="manage.massTranslation.languageConfig.edit">
+				<source>Edit target languages</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.languageConfig.saved.title" resname="manage.massTranslation.languageConfig.saved.title">
+				<source>Language configuration saved</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.languageConfig.saved.message" resname="manage.massTranslation.languageConfig.saved.message">
+				<source>Target languages for this queue entry were updated.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.languageConfig.error.title" resname="manage.massTranslation.languageConfig.error.title">
+				<source>Language configuration failed</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.languageConfig.error.noLanguage" resname="manage.massTranslation.languageConfig.error.noLanguage">
+				<source>Please select at least one target language.</source>
+			</trans-unit>
+			<trans-unit id="manage.massTranslation.add.success.title" resname="manage.massTranslation.add.success.title">
+				<source>Pages added to queue</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.currentPage.modal.header" resname="NsT3Ai.confirm.currentPage.modal.header">
+				<source>Current Page</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.currentPage.modal.message" resname="NsT3Ai.confirm.currentPage.modal.message">
+				<source>Are you sure you want to create elements on the current page?</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.newPage.modal.header" resname="NsT3Ai.confirm.newPage.modal.header">
+				<source>New Page</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirmModal.yes" resname="NsT3Ai.confirmModal.yes">
+				<source>Yes, discard my changes.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirmModal.cancel" resname="NsT3Ai.confirmModal.cancel">
+				<source>No, I will continue editing.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirmModal.newPage.modal.header" resname="NsT3Ai.confirmModal.newPage.modal.header">
+				<source>Do you want to close without saving?</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.newPage.modal.message" resname="NsT3Ai.confirm.newPage.modal.message">
+				<source>Are you sure you want to create elements on the new page?</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.newsPage.modal.header" resname="NsT3Ai.confirm.newsPage.modal.header">
+				<source>AI News (Advance)</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.newsPage.modal.message" resname="NsT3Ai.confirm.newsPage.modal.message">
+				<source>Are you sure you want to create elements in the news record?</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.save" resname="NsT3Ai.save">
+				<source>Save</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.save.message" resname="NsT3Ai.save.message">
+				<source>Your selected changes have been applied successfully.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.search" resname="NsT3Ai.search">
+				<source>Search Prompt</source>
+			</trans-unit>
+			<trans-unit id="numberOfResult" resname="numberOfResult">
+				<source>Number of results to retrieve.</source>
+			</trans-unit>
+			<trans-unit id="openAiPromptPrefixPageTitleNumberOfResult" resname="openAiPromptPrefixPageTitleNumberOfResult">
+				<source>Page Title Number Of Results: Enter the default number of results for the page title.</source>
+			</trans-unit>
+			<trans-unit id="openAiPromptPrefixDescriptionNumberOfResult" resname="openAiPromptPrefixDescriptionNumberOfResult">
+				<source>Page Description Number Of Results: Enter the default number of results for the page description.</source>
+			</trans-unit>
+			<trans-unit id="openAiPromptPrefixKeywordsNumberOfResult" resname="openAiPromptPrefixKeywordsNumberOfResult">
+				<source>Keywords Number Of Results: Enter the default number of results for the keywords.</source>
+			</trans-unit>
+			<trans-unit id="openAiPromptPrefixOgTitleNumberOfResult" resname="openAiPromptPrefixOgTitleNumberOfResult">
+				<source>Og Title Number Of Results: Enter the default number of results for the og title.</source>
+			</trans-unit>
+			<trans-unit id="openAiPromptPrefixOgDescriptionNumberOfResult" resname="openAiPromptPrefixOgDescriptionNumberOfResult">
+				<source>Og Description Number Of Results: Enter the default number of results for the og description.</source>
+			</trans-unit>
+			<trans-unit id="extmng.enableSchema" resname="extmng.enableSchema">
+				<source>Enable Schema: Check to enable schema.</source>
+			</trans-unit>
+			<trans-unit id="extmng.schemaNewsDetailId" resname="extmng.schemaNewsDetailId">
+				<source>Schema news detail id: Enter the page ID where the news detail plugin is added, used for schema generation.</source>
+			</trans-unit>
+			<trans-unit id="openAiPromptPrefixTopicNumberOfResult" resname="openAiPromptPrefixTopicNumberOfResult">
+				<source>Topic Number Of Results: Enter the default number of results for the topic.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.aiImage" resname="NsT3Ai.generated.success.aiImage">
+				<source>AI Image Created</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.seo_title" resname="NsT3Ai.generated.success.seo_title">
+				<source>&quot;Title for Search Engines&quot;</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.description" resname="NsT3Ai.generated.success.description">
+				<source>&quot;Description&quot;</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.keywords" resname="NsT3Ai.generated.success.keywords">
+				<source>&quot;Keywords&quot;</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.news" resname="NsT3Ai.generated.success.news">
+				<source>&quot;News&quot;</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.topic" resname="NsT3Ai.generated.success.topic">
+				<source>&quot;Topic&quot;</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.topic_outline" resname="NsT3Ai.generated.success.topic_outline">
+				<source>&quot;Topic Outline&quot;</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.og_title" resname="NsT3Ai.generated.success.og_title">
+				<source>&quot;OG Title&quot;</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.og_description" resname="NsT3Ai.generated.success.og_description">
+				<source>&quot;OG Description&quot;</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_glossary" resname="NsT3Ai.tx_nst3ai_domain_model_glossary">
+				<source>Glossary</source>
+			</trans-unit>
+			<trans-unit id="prompt.seo" resname="prompt.seo">
+				<source>SEO</source>
+			</trans-unit>
+			<trans-unit id="page.content.blog_creation" resname="page.content.blog_creation">
+				<source>Create Blog</source>
+			</trans-unit>
+			<trans-unit id="page.content.articles_creation" resname="page.content.articles_creation">
+				<source>Create Articles</source>
+			</trans-unit>
+			<trans-unit id="page.content.productpage_creation" resname="page.content.productpage_creation">
+				<source>Create Product Page</source>
+			</trans-unit>
+			<trans-unit id="page.content.servicepage_creation" resname="page.content.servicepage_creation">
+				<source>Create Service Page</source>
+			</trans-unit>
+			<trans-unit id="page.content.contactus_creation" resname="page.content.contactus_creation">
+				<source>Create Contact page</source>
+			</trans-unit>
+			<trans-unit id="page.content.aboutus_creation" resname="page.content.aboutus_creation">
+				<source>Create About Page</source>
+			</trans-unit>
+			<trans-unit id="page.content.faq_creation" resname="page.content.faq_creation">
+				<source>Create FAQ Page</source>
+			</trans-unit>
+			<trans-unit id="page.content.landingpage_creation" resname="page.content.landingpage_creation">
+				<source>Create Landing Page</source>
+			</trans-unit>
+			<trans-unit id="page.content.casestudies_creation" resname="page.content.casestudies_creation">
+				<source>Create Case-Studies Page</source>
+			</trans-unit>
+			<trans-unit id="page.content.eventpage_creation" resname="page.content.eventpage_creation">
+				<source>Create Event Page</source>
+			</trans-unit>
+			<trans-unit id="page.seo.placeholder.title" resname="page.seo.placeholder.title">
+				<source>SEO Meta Title</source>
+			</trans-unit>
+			<trans-unit id="page.seo.placeholder.desc" resname="page.seo.placeholder.desc">
+				<source>SEO Meta Description</source>
+			</trans-unit>
+			<trans-unit id="label.global.button" resname="label.global.button">
+				<source>AI Assistant</source>
+			</trans-unit>
+			<trans-unit id="page.seo.meta.performing.keywords" resname="page.seo.meta.performing.keywords">
+				<source>Provide a List of Top-Performing Keywords</source>
+			</trans-unit>
 			<trans-unit id="NsT3Ai.rte.heading" resname="NsT3Ai.rte.heading">
-				<source>T3AI Content Assistance</source>
+				<source>AI Assistant Content Assistance</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.copilot.title" resname="NsT3Ai.rte.copilot.title">
+				<source>AI Assistant Copilot</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.copilot.help" resname="NsT3Ai.rte.copilot.help">
+				<source>Select text in the editor, describe how to change it, then Insert or Replace. Generation needs a selection so Copilot knows what to rewrite.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.copilot.selectionRequired.title" resname="NsT3Ai.rte.copilot.selectionRequired.title">
+				<source>Selection required</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.copilot.selectionRequired" resname="NsT3Ai.rte.copilot.selectionRequired">
+				<source>Select text in the editor first, then run Copilot. Nothing is generated until a selection is present.</source>
 			</trans-unit>
 			<trans-unit id="NsT3Ai.rte.tab.general" resname="NsT3Ai.rte.tab.general">
 				<source>General</source>
@@ -143,12 +954,11 @@
 			<trans-unit id="NsT3Ai.rte.advanced.tone" resname="NsT3Ai.rte.advanced.tone">
 				<source>Please select the tone you want to use.</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.rte.advanced.temperature"
-			resname="NsT3Ai.rte.advanced.temperature">
-				<source>Temperature ranges from 0 to 2. Smaller values produce more consistent results.</source>
+			<trans-unit id="NsT3Ai.rte.advanced.temperature" resname="NsT3Ai.rte.advanced.temperature">
+				<source>Temperature ranges from 0 to 2. Smaller values produce more consistent
+results.</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.rte.advanced.resultAmount"
-			resname="NsT3Ai.rte.advanced.resultAmount">
+			<trans-unit id="NsT3Ai.rte.advanced.resultAmount" resname="NsT3Ai.rte.advanced.resultAmount">
 				<source>Number of results</source>
 			</trans-unit>
 			<trans-unit id="NsT3Ai.rte.addContent" resname="NsT3Ai.rte.addContent">
@@ -157,15 +967,1867 @@
 			<trans-unit id="NsT3Ai.rte.cancel" resname="NsT3Ai.rte.cancel">
 				<source>Cancel</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_customlanguage" xml:space="preserve">
-				<source>T3ai</source>
+			<trans-unit id="NsT3Ai.rte.clear" resname="NsT3Ai.rte.clear">
+				<source>Clear</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.api">
-   				 <source>API key is required. Please enter your API key.</source>
+			<trans-unit id="NsT3Ai.image_source" resname="NsT3Ai.image_source">
+				<source>DALL·E</source>
 			</trans-unit>
-			<trans-unit id="NsT3Ai.apiInvalid">
-				<source>Invalid API key. Please enter a valid API key.</source>
+			<trans-unit id="NsT3Ai.dalle" resname="NsT3Ai.dalle">
+				<source>DALL·E</source>
 			</trans-unit>
+			<trans-unit id="NsT3Ai.t3planet_credits" resname="NsT3Ai.t3planet_credits">
+				<source>T3Planet Credits</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.gpt-image-1" resname="NsT3Ai.gpt-image-1">
+				<source>GPT Image 1</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.unsplash" resname="NsT3Ai.unsplash">
+				<source>Unsplash</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.openverse" resname="NsT3Ai.openverse">
+				<source>Openverse</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.pixabay" resname="NsT3Ai.pixabay">
+				<source>Pixabay</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.pexels" resname="NsT3Ai.pexels">
+				<source>Pexels</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.stabilityAI" resname="NsT3Ai.stabilityAI">
+				<source>Stability</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.stabilityai" resname="NsT3Ai.stabilityai">
+				<source>Stability</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.midjourneyai" resname="NsT3Ai.midjourneyai">
+				<source>Midjourney</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.modelslabAI" resname="NsT3Ai.modelslabAI">
+				<source>Modelslab</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.midjourneyAI" resname="NsT3Ai.midjourneyAI">
+				<source>Midjourney</source>
+			</trans-unit>
+			<trans-unit id="unsplashAccessKey" resname="unsplashAccessKey">
+				<source>Unsplash Access Key</source>
+			</trans-unit>
+			<trans-unit id="pixabayAccessKey" resname="pixabayAccessKey">
+				<source>Pixabay Access Key: Enter your Pixabay Access Key.</source>
+			</trans-unit>
+			<trans-unit id="pexelsAccessKey" resname="pexelsAccessKey">
+				<source>Pexels Access Key: Enter your Pexels Access Key.</source>
+			</trans-unit>
+			<trans-unit id="itemPerPage" resname="itemPerPage">
+				<source>Item Per Page for Unsplash, Openverse, Pixabay and Pexels</source>
+			</trans-unit>
+			<trans-unit id="imageassistance.loadMore" resname="imageassistance.loadMore">
+				<source>Generate More</source>
+			</trans-unit>
+			<trans-unit id="openverse_clientId" resname="openverse_clientId">
+				<source>Openverse Client ID: Enter your Openverse Client ID.</source>
+			</trans-unit>
+			<trans-unit id="opeverse_clientsecret" resname="opeverse_clientsecret">
+				<source>Openverse Client Secret: Enter your Openverse Client Secret.</source>
+			</trans-unit>
+			<trans-unit id="localization.finish.missingOverlay" resname="localization.finish.missingOverlay">
+				<source>Translation was not created. If this element is inside a container, translate the parent container first, then retry.</source>
+			</trans-unit>
+			<trans-unit id="localization.labels.deeplSettingsFailure" resname="localization.labels.deeplSettingsFailure">
+				<source>Please Add DeepL API key in Settings.</source>
+			</trans-unit>
+			<trans-unit id="localization.labels.googleSettingsFailure" resname="localization.labels.googleSettingsFailure">
+				<source>Please Add Google Translate API key in Settings.</source>
+			</trans-unit>
+			<trans-unit id="localization.labels.openaiSettingsFailure" resname="localization.labels.openaiSettingsFailure">
+				<source>No connected OpenAI provider. Open AI Foundation → Providers, configure the matching provider (e.g. t3ai.openai), and run Test connection.</source>
+			</trans-unit>
+			<trans-unit id="localization.labels.geminiSettingsFailure" resname="localization.labels.geminiSettingsFailure">
+				<source>No connected Gemini provider. Open AI Foundation → Providers, configure the matching provider (e.g. t3ai.gemini), and run Test connection.</source>
+			</trans-unit>
+			<trans-unit id="localization.labels.claudeSettingsFailure" resname="localization.labels.claudeSettingsFailure">
+				<source>No connected Claude provider. Open AI Foundation → Providers, configure the matching provider (e.g. t3ai.claude), and run Test connection.</source>
+			</trans-unit>
+			<trans-unit id="localization.labels.mistralSettingsFailure" resname="localization.labels.mistralSettingsFailure">
+				<source>No connected Mistral provider. Open AI Foundation → Providers, configure the matching provider (e.g. t3ai.mistral), and run Test connection.</source>
+			</trans-unit>
+			<trans-unit id="extmng.deeplKey" resname="extmng.deeplKey">
+				<source>DeepL API URL: Enter your DeepL API URL.</source>
+			</trans-unit>
+			<trans-unit id="extmng.googleUrl" resname="extmng.googleUrl">
+				<source>Google Translate API URL: Enter your Google Translate API URL.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.informative" resname="NsT3Ai.rte.advanced.style.informative">
+				<source>Informative</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.academic" resname="NsT3Ai.rte.advanced.style.academic">
+				<source>Academic</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.analytical" resname="NsT3Ai.rte.advanced.style.analytical">
+				<source>Analytical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.anecdotal" resname="NsT3Ai.rte.advanced.style.anecdotal">
+				<source>Anecdotal</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.argumentative" resname="NsT3Ai.rte.advanced.style.argumentative">
+				<source>Argumentative</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.articulate" resname="NsT3Ai.rte.advanced.style.articulate">
+				<source>Articulate</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.biographical" resname="NsT3Ai.rte.advanced.style.biographical">
+				<source>Biographical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.blog" resname="NsT3Ai.rte.advanced.style.blog">
+				<source>Blog</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.casual" resname="NsT3Ai.rte.advanced.style.casual">
+				<source>Casual</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.colloquial" resname="NsT3Ai.rte.advanced.style.colloquial">
+				<source>Colloquial</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.comparative" resname="NsT3Ai.rte.advanced.style.comparative">
+				<source>Comparative</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.concise" resname="NsT3Ai.rte.advanced.style.concise">
+				<source>Concise</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.creative" resname="NsT3Ai.rte.advanced.style.creative">
+				<source>Creative</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.critical" resname="NsT3Ai.rte.advanced.style.critical">
+				<source>Critical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.descriptive" resname="NsT3Ai.rte.advanced.style.descriptive">
+				<source>Descriptive</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.detailed" resname="NsT3Ai.rte.advanced.style.detailed">
+				<source>Detailed</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.dialogue" resname="NsT3Ai.rte.advanced.style.dialogue">
+				<source>Dialogue</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.direct" resname="NsT3Ai.rte.advanced.style.direct">
+				<source>Direct</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.dramatic" resname="NsT3Ai.rte.advanced.style.dramatic">
+				<source>Dramatic</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.emotional" resname="NsT3Ai.rte.advanced.style.emotional">
+				<source>Evaluative</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.evaluative" resname="NsT3Ai.rte.advanced.style.evaluative">
+				<source>Emotional</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.expository" resname="NsT3Ai.rte.advanced.style.expository">
+				<source>Expository</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.fiction" resname="NsT3Ai.rte.advanced.style.fiction">
+				<source>Fiction</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.historical" resname="NsT3Ai.rte.advanced.style.historical">
+				<source>Historical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.journalistic" resname="NsT3Ai.rte.advanced.style.journalistic">
+				<source>Journalistic</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.letter" resname="NsT3Ai.rte.advanced.style.letter">
+				<source>Letter</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.lyrical" resname="NsT3Ai.rte.advanced.style.lyrical">
+				<source>Lyrical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.metaphorical" resname="NsT3Ai.rte.advanced.style.metaphorical">
+				<source>Metaphorical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.monologue" resname="NsT3Ai.rte.advanced.style.monologue">
+				<source>Monologue</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.narrative" resname="NsT3Ai.rte.advanced.style.narrative">
+				<source>Narrative</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.news" resname="NsT3Ai.rte.advanced.style.news">
+				<source>News</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.objective" resname="NsT3Ai.rte.advanced.style.objective">
+				<source>Objective</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.pastoral" resname="NsT3Ai.rte.advanced.style.pastoral">
+				<source>Pastoral</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.personal" resname="NsT3Ai.rte.advanced.style.personal">
+				<source>Personal</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.persuasive" resname="NsT3Ai.rte.advanced.style.persuasive">
+				<source>Persuasive</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.poetic" resname="NsT3Ai.rte.advanced.style.poetic">
+				<source>Poetic</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.reflective" resname="NsT3Ai.rte.advanced.style.reflective">
+				<source>Reflective</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.rhetorical" resname="NsT3Ai.rte.advanced.style.rhetorical">
+				<source>Rhetorical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.satirical" resname="NsT3Ai.rte.advanced.style.satirical">
+				<source>Satirical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.sensory" resname="NsT3Ai.rte.advanced.style.sensory">
+				<source>Sensory</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.simple" resname="NsT3Ai.rte.advanced.style.simple">
+				<source>Simple</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.technical" resname="NsT3Ai.rte.advanced.style.technical">
+				<source>Technical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.theoretical" resname="NsT3Ai.rte.advanced.style.theoretical">
+				<source>Theoretical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.style.vivid" resname="NsT3Ai.rte.advanced.style.vivid">
+				<source>Vivid</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.formal" resname="NsT3Ai.rte.advanced.tone.formal">
+				<source>Formal</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.assertive" resname="NsT3Ai.rte.advanced.tone.assertive">
+				<source>Assertive</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.authoritative" resname="NsT3Ai.rte.advanced.tone.authoritative">
+				<source>Authoritative</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.cheerful" resname="NsT3Ai.rte.advanced.tone.cheerful">
+				<source>Cheerful</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.confident" resname="NsT3Ai.rte.advanced.tone.confident">
+				<source>Confident</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.conversational" resname="NsT3Ai.rte.advanced.tone.conversational">
+				<source>Conversational</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.factual" resname="NsT3Ai.rte.advanced.tone.factual">
+				<source>Factual</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.friendly" resname="NsT3Ai.rte.advanced.tone.friendly">
+				<source>Friendly</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.humorous" resname="NsT3Ai.rte.advanced.tone.humorous">
+				<source>Humorous</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.informal" resname="NsT3Ai.rte.advanced.tone.informal">
+				<source>Informal</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.inspirational" resname="NsT3Ai.rte.advanced.tone.inspirational">
+				<source>Inspirational</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.neutral" resname="NsT3Ai.rte.advanced.tone.neutral">
+				<source>Neutral</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.nostalgic" resname="NsT3Ai.rte.advanced.tone.nostalgic">
+				<source>Nostalgic</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.polite" resname="NsT3Ai.rte.advanced.tone.polite">
+				<source>Polite</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.professional" resname="NsT3Ai.rte.advanced.tone.professional">
+				<source>Professional</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.romantic" resname="NsT3Ai.rte.advanced.tone.romantic">
+				<source>Romantic</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.sarcastic" resname="NsT3Ai.rte.advanced.tone.sarcastic">
+				<source>Sarcastic</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.scientific" resname="NsT3Ai.rte.advanced.tone.scientific">
+				<source>Scientific</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.sensitive" resname="NsT3Ai.rte.advanced.tone.sensitive">
+				<source>Sensitive</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.serious" resname="NsT3Ai.rte.advanced.tone.serious">
+				<source>Serious</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.sincere" resname="NsT3Ai.rte.advanced.tone.sincere">
+				<source>Sincere</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.skeptical" resname="NsT3Ai.rte.advanced.tone.skeptical">
+				<source>Skeptical</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.suspenseful" resname="NsT3Ai.rte.advanced.tone.suspenseful">
+				<source>Suspenseful</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.rte.advanced.tone.sympathetic" resname="NsT3Ai.rte.advanced.tone.sympathetic">
+				<source>Sympathetic</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.active_content_element" resname="NsT3Ai.active_content_element">
+				<source>Activate Translated Content</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.re_translate" resname="NsT3Ai.re_translate">
+				<source>Re-Translate</source>
+			</trans-unit>
+			<trans-unit id="page.seo" resname="page.seo">
+				<source>Optimize AI-SEO</source>
+			</trans-unit>
+			<trans-unit id="page.optimizeSEO" resname="page.optimizeSEO">
+				<source>Optimize SEO</source>
+			</trans-unit>
+			<trans-unit id="page.optimizeSEO.og" resname="page.optimizeSEO.og">
+				<source>Social Media Meta</source>
+			</trans-unit>
+			<trans-unit id="page.optimizeSEO.keywords" resname="page.optimizeSEO.keywords">
+				<source>Keywords</source>
+			</trans-unit>
+			<trans-unit id="page.optimizeSEO.meta" resname="page.optimizeSEO.meta">
+				<source>Meta Description</source>
+			</trans-unit>
+			<trans-unit id="page.seo.metadata" resname="page.seo.metadata">
+				<source>SEO Meta Data</source>
+			</trans-unit>
+			<trans-unit id="page.seo.socialmedia" resname="page.seo.socialmedia">
+				<source>Social Media Meta</source>
+			</trans-unit>
+			<trans-unit id="create.seo" resname="create.seo">
+				<source>Create AI-SEO</source>
+			</trans-unit>
+			<trans-unit id="page.topics.simple" resname="page.topics.simple">
+				<source>Create AI-Page (Simple)</source>
+			</trans-unit>
+			<trans-unit id="page.topics.advance" resname="page.topics.advance">
+				<source>Create AI-Page (Advance)</source>
+			</trans-unit>
+			<trans-unit id="record.news.simple" resname="record.news.simple">
+				<source>Create AI-News (Simple)</source>
+			</trans-unit>
+			<trans-unit id="record.news.advance" resname="record.news.advance">
+				<source>Create AI-News (Advance)</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_prompttypes" resname="NsT3Ai.tx_nst3ai_domain_model_prompttypes">
+				<source>Prompt Type</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_helpfulprompts" resname="NsT3Ai.tx_nst3ai_domain_model_helpfulprompts">
+				<source>Chat Helpful Prompts</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.ai_page_title" resname="prompt_seo.ai_page_title">
+				<source>Meta title</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.ai_meta_description" resname="prompt_seo.ai_meta_description">
+				<source>Meta Description</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.ai_keywords" resname="prompt_seo.ai_keywords">
+				<source>SEO Keywords</source>
+			</trans-unit>
+			<trans-unit id="prompt_crawlers.page_summary" resname="prompt_crawlers.page_summary">
+				<source>AI Crawlers page summary</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.ai_og_title" resname="prompt_seo.ai_og_title">
+				<source>Open Graph Title</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.ai_og_description" resname="prompt_seo.ai_og_description">
+				<source>Open Graph Description</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.topic_title" resname="prompt_seo.topic_title">
+				<source>Topic Title</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.topic_outline" resname="prompt_seo.topic_outline">
+				<source>Topic Outline</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.ai_schema" resname="prompt_seo.ai_schema">
+				<source>AI Schema</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.ai_page" resname="prompt_pages.ai_page">
+				<source>Create AI-Page</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.ai_news" resname="prompt_pages.ai_news">
+				<source>Create AI-News</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.ai_blog" resname="prompt_pages.ai_blog">
+				<source>Create AI-Blog</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.blog_title" resname="prompt_pages.blog_title">
+				<source>Generate Blog Page Title</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.page_title" resname="prompt_pages.page_title">
+				<source>Generate Default Page Title</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.page_outline" resname="prompt_pages.page_outline">
+				<source>Generate Default Page Outline</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.blog_content" resname="prompt_pages.blog_content">
+				<source>Generate Blog Page Content</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.blog_outline" resname="prompt_pages.blog_outline">
+				<source>Generate Blog Page Outline</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.service_outline" resname="prompt_pages.service_outline">
+				<source>Generate Service Page Outline</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.service_content" resname="prompt_pages.service_content">
+				<source>Generate Service Page Content</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.product_outline" resname="prompt_pages.product_outline">
+				<source>Generate Product Page Outline</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.product_content" resname="prompt_pages.product_content">
+				<source>Generate Product Page Content</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.page_content" resname="prompt_pages.page_content">
+				<source>Generate Default Page Content</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.ai_page_tree" resname="prompt_pages.ai_page_tree">
+				<source>Generate AI-Page Tree</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_content_element" resname="prompt_content.ai_content_element">
+				<source>AI Content Elements</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_rte_assistant" resname="prompt_content.ai_rte_assistant">
+				<source>RTE AI Copilot</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_meet" resname="prompt_content.ai_meet">
+				<source>AI Meet EXT:content_blocks</source>
+			</trans-unit>
+			<trans-unit id="prompt_translation.content_translate" resname="prompt_translation.content_translate">
+				<source>Content AI Translate</source>
+			</trans-unit>
+			<trans-unit id="prompt_translation.translate" resname="prompt_translation.translate">
+				<source>AI Translate Pages</source>
+			</trans-unit>
+			<trans-unit id="prompt_translation.retranslate" resname="prompt_translation.retranslate">
+				<source>Bulk Pages Re-Translate</source>
+			</trans-unit>
+			<trans-unit id="prompt_translation.meta_files" resname="prompt_translation.meta_files">
+				<source>Meta Files Translate</source>
+			</trans-unit>
+			<trans-unit id="prompt_translation.re_meta_files" resname="prompt_translation.re_meta_files">
+				<source>Bulk Meta Files Re-Translate</source>
+			</trans-unit>
+			<trans-unit id="prompt_translation.data" resname="prompt_translation.data">
+				<source>Records (TCA) Translation</source>
+			</trans-unit>
+			<trans-unit id="prompt_translation.language_glossary" resname="prompt_translation.language_glossary">
+				<source>Language Glossary Manager</source>
+			</trans-unit>
+			<trans-unit id="prompt_translation.ai_meet_crowdin" resname="prompt_translation.ai_meet_crowdin">
+				<source>AI Meet Crowdin</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.dallEImag" resname="prompt_media.dallEImag">
+				<source>DALL-E</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.soraVideos" resname="prompt_media.soraVideos">
+				<source>Sora AI Videos</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.geminiImages" resname="prompt_media.geminiImages">
+				<source>Gemini Images</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.geminiVideos" resname="prompt_media.geminiVideos">
+				<source>Gemini</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.audio" resname="prompt_media.audio">
+				<source>Create AI-Audio</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.stability" resname="prompt_media.stability">
+				<source>Stability AI-Media</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.unsplash" resname="prompt_media.unsplash">
+				<source>Unsplash</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.openverse" resname="prompt_media.openverse">
+				<source>Openverse</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.pixabay" resname="prompt_media.pixabay">
+				<source>Pixabay</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.pexels" resname="prompt_media.pexels">
+				<source>Pexels</source>
+			</trans-unit>
+			<trans-unit id="globalPrompts" resname="globalPrompts">
+				<source>Global Prompts</source>
+			</trans-unit>
+			<trans-unit id="no_prompts_availble" resname="no_prompts_availble">
+				<source>No Prompts Available.</source>
+			</trans-unit>
+			<trans-unit id="prompt.labels.delete.title" resname="prompt.labels.delete.title">
+				<source>Delete Prompt</source>
+			</trans-unit>
+			<trans-unit id="log.labels.delete.title" resname="log.labels.delete.title">
+				<source>Delete Log</source>
+			</trans-unit>
+			<trans-unit id="log.labels.delete.message" resname="log.labels.delete.message">
+				<source>Are you sure you want to delete all selected logs?</source>
+			</trans-unit>
+			<trans-unit id="prompt.labels.delete.message" resname="prompt.labels.delete.message">
+				<source>Are you sure you want to delete all selected prompts?</source>
+			</trans-unit>
+			<trans-unit id="prompt_create" resname="prompt_create">
+				<source>Create New Prompt</source>
+			</trans-unit>
+			<trans-unit id="filter.sendButton" resname="filter.sendButton">
+				<source>Filter</source>
+			</trans-unit>
+			<trans-unit id="filter.resetButton" resname="filter.resetButton">
+				<source>Reset</source>
+			</trans-unit>
+			<trans-unit id="prompt.search" resname="prompt.search">
+				<source>Search Text</source>
+			</trans-unit>
+			<trans-unit id="prompt.page_title" resname="prompt.page_title">
+				<source>Page Title</source>
+			</trans-unit>
+			<trans-unit id="prompt.meta-description" resname="prompt.meta-description">
+				<source>Meta Description</source>
+			</trans-unit>
+			<trans-unit id="prompt.keywords" resname="prompt.keywords">
+				<source>Keywords</source>
+			</trans-unit>
+			<trans-unit id="prompt.og-title" resname="prompt.og-title">
+				<source>Open Graph Title</source>
+			</trans-unit>
+			<trans-unit id="prompt.og-description" resname="prompt.og-description">
+				<source>Open Graph Description</source>
+			</trans-unit>
+			<trans-unit id="prompt.topic-title" resname="prompt.topic-title">
+				<source>Topic Title</source>
+			</trans-unit>
+			<trans-unit id="prompt.topic-outline" resname="prompt.topic-outline">
+				<source>Topic Outline</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.ReTranslate.success" resname="NsT3Ai.ReTranslate.success">
+				<source>Re-translation completed successfully.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.allLanguage.message" resname="NsT3Ai.allLanguage.message">
+				<source>Please choose your language to use with AI Assistant.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.ReTranslate.modal.header" resname="NsT3Ai.confirm.ReTranslate.modal.header">
+				<source>Re-Translate All Elements</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.ReTranslate.modal.message" resname="NsT3Ai.confirm.ReTranslate.modal.message">
+				<source>Re-translate all elements on this page? Existing translations will be replaced.</source>
+			</trans-unit>
+			<trans-unit id="stabilityAI.apikey" resname="stabilityAI.apikey">
+				<source>Stability AI Provider: Configure a connected Stability AI provider in AI Foundation → AI Providers (adapter ns_t3ai.stability_ai). Legacy extension setting is ignored at runtime.</source>
+			</trans-unit>
+			<trans-unit id="stabilityAI.generateMode" resname="stabilityAI.generateMode">
+				<source>Image Generate Mode (Stability AI): Select the image generate mode for Stability AI.</source>
+			</trans-unit>
+			<trans-unit id="stabilityAI.imageFormat" resname="stabilityAI.imageFormat">
+				<source>Image Format (Stability AI): Select the image format for Stability AI.</source>
+			</trans-unit>
+			<trans-unit id="midjourneyApiKey" resname="midjourneyApiKey">
+				<source>MidJourney Provider: Configure a connected MidJourney provider in AI Foundation → AI Providers (adapter ns_t3ai.midjourney; API from https://platform.imaginepro.ai/). Legacy extension setting is ignored at runtime.</source>
+			</trans-unit>
+			<trans-unit id="select.default_value" resname="select.default_value">
+				<source>Select Value</source>
+			</trans-unit>
+			<trans-unit id="settings.sidebar" resname="settings.sidebar">
+				<source>AI Sidebar: Activate this option to enable the AI sidebar.</source>
+			</trans-unit>
+			<trans-unit id="settings.optimizeSeo" resname="settings.optimizeSeo">
+				<source>Optimize AI-SEO: Check this option to activate AI-SEO optimization.</source>
+			</trans-unit>
+			<trans-unit id="settings.aIPageCreation" resname="settings.aIPageCreation">
+				<source>Create AI-Page: Check this option to activate AI-Page creation.</source>
+			</trans-unit>
+			<trans-unit id="settings.aIExceptionHandling" resname="settings.aIExceptionHandling">
+				<source>Exception Handling by OpenAI</source>
+			</trans-unit>
+			<trans-unit id="settings.aILogSolution" resname="settings.aILogSolution">
+				<source>Enable System Log Solution</source>
+			</trans-unit>
+			<trans-unit id="settings.aiTcaRecord" resname="settings.aiTcaRecord">
+				<source>TCA Records - Generate AI Fields: Check this option to activate AI TCA Records generation.</source>
+			</trans-unit>
+			<trans-unit id="settings.rteHistoryCount" resname="settings.rteHistoryCount">
+				<source>Maximum Count for RTE History: Specify the maximum number of RTE history entries to store.</source>
+			</trans-unit>
+			<trans-unit id="prompt_techies.tcaSuggestion" resname="prompt_techies.tcaSuggestion">
+				<source>TCA Field Suggestions</source>
+			</trans-unit>
+			<trans-unit id="prompt.scope_techies" resname="prompt.scope_techies">
+				<source>Techies/Developers</source>
+			</trans-unit>
+			<trans-unit id="prompt.scope_slug" resname="prompt.scope_slug">
+				<source>Slug Suggestion</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.newRecord.modal.header" resname="NsT3Ai.confirm.newRecord.modal.header">
+				<source>AI Record</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.confirm.newRecord.modal.message" resname="NsT3Ai.confirm.newRecord.modal.message">
+				<source>Are you sure you want to create a record?</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_contentrewrite_internal" resname="prompt_content.ai_contentrewrite_internal">
+				<source>Rewrite Using Page Content</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_contentrewrite_external" resname="prompt_content.ai_contentrewrite_external">
+				<source>Rewrite Using External Links</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_contentrewrite_text" resname="prompt_content.ai_contentrewrite_text">
+				<source>Rewrite Using Text</source>
+			</trans-unit>
+			<trans-unit id="prompt.prompt_description" resname="prompt.prompt_description">
+				<source>Ensure that all required tags in [] are included in your prompt. Please
+check the example prompt for guidance.</source>
+			</trans-unit>
+			<trans-unit id="elevenlabsApiKey" resname="elevenlabsApiKey">
+				<source>Obtain your ElevenLabs API Key from: [https://elevenlabs.io/](https://elevenlabs.io/).</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.storagefolder" resname="NsT3Ai.storagefolder">
+				<source>Please select a storage folder.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.provide.Prompt" resname="NsT3Ai.provide.Prompt">
+				<source>Please provide a prompt.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.provide.Text" resname="NsT3Ai.provide.Text">
+				<source>Please provide a text.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.missing.aimodel" resname="NsT3Ai.missing.aimodel">
+				<source>Please select an AI model.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.error.description" resname="NsT3Ai.error.description">
+				<source>An error occurred while processing the request.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.ai.image" resname="NsT3Ai.ai.image">
+				<source>AI Image</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.ai.suggestions" resname="NsT3Ai.ai.suggestions">
+				<source>AI Suggestions</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.no.storagefolder" resname="NsT3Ai.no.storagefolder">
+				<source>No page selected</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.no.storagefolder.error" resname="NsT3Ai.no.storagefolder.error">
+				<source>You haven&#039;t selected a page. Please choose one.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.prompt.length.error" resname="NsT3Ai.prompt.length.error">
+				<source>The prompt is too short.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.prompt.length.error.description" resname="NsT3Ai.prompt.length.error.description">
+				<source>Please enter a prompt with at least five characters.</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.ai_content_analysis" resname="prompt_seo.ai_content_analysis">
+				<source>Content Analysis</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_contentrewrite_regenerate" resname="prompt_content.ai_contentrewrite_regenerate">
+				<source>Content Re-Generate</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.ai_page_score" resname="prompt_seo.ai_page_score">
+				<source>Page Score</source>
+			</trans-unit>
+			<trans-unit id="prompt_seo.slug_suggestion" resname="prompt_seo.slug_suggestion">
+				<source>Slug Suggestions</source>
+			</trans-unit>
+			<trans-unit id="includePageData" resname="includePageData">
+				<source>Include Page Meta Data</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.selectfolder" resname="NsT3Ai.selectfolder">
+				<source>Please Select Storage Folder</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.promptfield" resname="NsT3Ai.promptfield">
+				<source>Please Enter Text to generate</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.provide.pagetitle" resname="NsT3Ai.provide.pagetitle">
+				<source>Please Provide Page Title</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.store.outlined" resname="NsT3Ai.store.outlined">
+				<source>Store the selected outlined</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.store.outlined.message" resname="NsT3Ai.store.outlined.message">
+				<source>The selected outlined has been stored successfully.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.select.aimodel" resname="NsT3Ai.select.aimodel">
+				<source>Please Select Ai Model</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.page.alreadyTranslated" resname="NsT3Ai.page.alreadyTranslated">
+				<source>This page is already translated into the selected language.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.page.noLanguage" resname="NsT3Ai.page.noLanguage">
+				<source>No site language is available for this page.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.addcontent" resname="NsT3Ai.addcontent">
+				<source>Here, the selected page has no content. Please add content to the page.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.addcontent.error" resname="NsT3Ai.addcontent.error">
+				<source>Here, the content is empty. Please add content.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.selectfield" resname="NsT3Ai.selectfield">
+				<source>Please Select Field</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.errormsg" resname="NsT3Ai.errormsg">
+				<source>something went wrong</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.download.success" resname="NsT3Ai.download.success">
+				<source>File download successfully prepared</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.img.prepare.error" resname="NsT3Ai.img.prepare.error">
+				<source>Could not prepare files for download</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.select.outline" resname="NsT3Ai.select.outline">
+				<source>Please Select Outline</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.create.content" resname="NsT3Ai.create.content">
+				<source>Creation of content elements</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.enter.prompt" resname="NsT3Ai.enter.prompt">
+				<source>Please Enter Prompt</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.provide.prompt" resname="NsT3Ai.provide.prompt">
+				<source>Please Provide Prompt.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.newrecord" resname="NsT3Ai.newrecord">
+				<source>Creation of news record</source>
+			</trans-unit>
+			<trans-unit id="defaultCreateAiPromptForMetaTitle" resname="defaultCreateAiPromptForMetaTitle">
+				<source>Default Create AI prompt for meta title</source>
+			</trans-unit>
+			<trans-unit id="defaultCreateAiPromptForMetaDescription" resname="defaultCreateAiPromptForMetaDescription">
+				<source>Default Create AI prompt for meta description</source>
+			</trans-unit>
+			<trans-unit id="defaultCreateAiPromptForKeyword" resname="defaultCreateAiPromptForKeyword">
+				<source>Default Create AI prompt for keyword</source>
+			</trans-unit>
+			<trans-unit id="defaultCreateAiPromptForOpenGraphTitle" resname="defaultCreateAiPromptForOpenGraphTitle">
+				<source>Default Create AI prompt for open graph title</source>
+			</trans-unit>
+			<trans-unit id="defaultCreateAiPromptForOpenGraphDescription" resname="defaultCreateAiPromptForOpenGraphDescription">
+				<source>Default Create AI prompt for open graph description</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptForMetaTitle" resname="defaultAiPromptForMetaTitle">
+				<source>Default AI prompt for meta title</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptForMetaDescription" resname="defaultAiPromptForMetaDescription">
+				<source>Default AI prompt for meta description</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptForKeyword" resname="defaultAiPromptForKeyword">
+				<source>Default AI prompt for keyword</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptForOpenGraphTitle" resname="defaultAiPromptForOpenGraphTitle">
+				<source>Default AI prompt for open graph title</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptForOpenGraphDescription" resname="defaultAiPromptForOpenGraphDescription">
+				<source>Default AI prompt for open graph description</source>
+			</trans-unit>
+			<trans-unit id="withPageContent" resname="withPageContent">
+				<source>Default check &quot;With Page Content?&quot;</source>
+			</trans-unit>
+			<trans-unit id="defaultSERPView" resname="defaultSERPView">
+				<source>Default view of SERP Snippet: Select the view of the SERP snippet.</source>
+			</trans-unit>
+			<trans-unit id="defaultContentType" resname="defaultContentType">
+				<source>Default content type for Content Analysis: Select the content type for the content analysis.</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptForGeneral" resname="defaultAiPromptForGeneral">
+				<source>Default AI prompt for creating General Page</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptForBlog" resname="defaultAiPromptForBlog">
+				<source>Default AI prompt for creating Blog</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptForProduct" resname="defaultAiPromptForProduct">
+				<source>Default AI prompt for creating Product Page</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptService" resname="defaultAiPromptService">
+				<source>Default AI prompt for creating Service Page</source>
+			</trans-unit>
+			<trans-unit id="defaultAiPromptForNews" resname="defaultAiPromptForNews">
+				<source>Default AI prompt for creating News</source>
+			</trans-unit>
+			<trans-unit id="defaultElementType" resname="defaultElementType">
+				<source>Default element type for creating Content Elements</source>
+			</trans-unit>
+			<trans-unit id="numberOfResultForPage" resname="numberOfResultForPage">
+				<source>Number of AI results for General Page</source>
+			</trans-unit>
+			<trans-unit id="numberOfResultForBlogPage" resname="numberOfResultForBlogPage">
+				<source>Number of AI results for Blog Page</source>
+			</trans-unit>
+			<trans-unit id="numberOfResultForProduct" resname="numberOfResultForProduct">
+				<source>Number of AI results for Product Page</source>
+			</trans-unit>
+			<trans-unit id="numberOfResultForService" resname="numberOfResultForService">
+				<source>Number of AI results for Service Page</source>
+			</trans-unit>
+			<trans-unit id="numberOfResultForNews" resname="numberOfResultForNews">
+				<source>Number of AI results for News</source>
+			</trans-unit>
+			<trans-unit id="numberOfResultForBlog" resname="numberOfResultForBlog">
+				<source>Number of AI results for Blog</source>
+			</trans-unit>
+			<trans-unit id="defaultTypeForContentRewriter" resname="defaultTypeForContentRewriter">
+				<source>Default type of Rewriter AI for Page Content Rewriter</source>
+			</trans-unit>
+			<trans-unit id="defaultWritingStyleForContenRewriter" resname="defaultWritingStyleForContenRewriter">
+				<source>Default writing style for Page Content Rewriter</source>
+			</trans-unit>
+			<trans-unit id="defaultTypeForNewsRewriter" resname="defaultTypeForNewsRewriter">
+				<source>Default type of Rewriter AI for News Rewriter</source>
+			</trans-unit>
+			<trans-unit id="defaultWritingStyleForNews" resname="defaultWritingStyleForNews">
+				<source>Default writing style for News Rewriter</source>
+			</trans-unit>
+			<trans-unit id="defaultTypeForBlogRewriter" resname="defaultTypeForBlogRewriter">
+				<source>Default type of Rewriter AI for Blog Rewriter</source>
+			</trans-unit>
+			<trans-unit id="defaultWritingStyleForBlog" resname="defaultWritingStyleForBlog">
+				<source>Default writing style for Blog Rewriter</source>
+			</trans-unit>
+			<trans-unit id="defaultAvailableFieldForContentElement" resname="defaultAvailableFieldForContentElement">
+				<source>Default set Available Text Fields (comma separated) for creating Content
+Element</source>
+			</trans-unit>
+			<trans-unit id="wordCountForContentRewriter" resname="wordCountForContentRewriter">
+				<source>Default word count for Page Content Rewriter</source>
+			</trans-unit>
+			<trans-unit id="wordCountForNewsRewriter" resname="wordCountForNewsRewriter">
+				<source>Default word count for News Rewriter</source>
+			</trans-unit>
+			<trans-unit id="wordCountForBlogRewriter" resname="wordCountForBlogRewriter">
+				<source>Default word count for Blog Rewriter</source>
+			</trans-unit>
+			<trans-unit id="defaultStorageFolder" resname="defaultStorageFolder">
+				<source>Default storage folder (at filelist tree)</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_contentrewrite_regenerate_title" resname="prompt_content.ai_contentrewrite_regenerate_title">
+				<source>Regenerate Title</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_contentrewrite_regenerate_content" resname="prompt_content.ai_contentrewrite_regenerate_content">
+				<source>Regenerate Content</source>
+			</trans-unit>
+			<trans-unit id="settings.seoFeature" resname="settings.seoFeature">
+				<source>Enable/Disable SEO features</source>
+			</trans-unit>
+			<trans-unit id="settings.pageFeature" resname="settings.pageFeature">
+				<source>Enable/Disable Page features</source>
+			</trans-unit>
+			<trans-unit id="settings.contentFeature" resname="settings.contentFeature">
+				<source>Enable/Disable Content features</source>
+			</trans-unit>
+			<trans-unit id="settings.translationFeature" resname="settings.translationFeature">
+				<source>Enable/Disable Translation features</source>
+			</trans-unit>
+			<trans-unit id="settings.mediaFeature" resname="settings.mediaFeature">
+				<source>Enable/Disable Media features</source>
+			</trans-unit>
+			<trans-unit id="settings.promptFeature" resname="settings.promptFeature">
+				<source>Enable/Disable Prompt features</source>
+			</trans-unit>
+			<trans-unit id="settings.techiesFeature" resname="settings.techiesFeature">
+				<source>Enable/Disable Techies features</source>
+			</trans-unit>
+			<trans-unit id="settings.autoSeoTitleForNewAiPage" resname="settings.autoSeoTitleForNewAiPage">
+				<source>Automatic SEO title for new AI pages</source>
+			</trans-unit>
+			<trans-unit id="settings.autoSeoDescriptionForNewAiPage" resname="settings.autoSeoDescriptionForNewAiPage">
+				<source>Automatic SEO description for new AI pages</source>
+			</trans-unit>
+			<trans-unit id="settings.autoSeoKeywordsForNewAiPage" resname="settings.autoSeoKeywordsForNewAiPage">
+				<source>Automatic SEO keywords for new AI pages</source>
+			</trans-unit>
+			<trans-unit id="settings.autoSeoOgTitleForNewAiPage" resname="settings.autoSeoOgTitleForNewAiPage">
+				<source>Automatic OG/Twitter title for new AI pages</source>
+			</trans-unit>
+			<trans-unit id="settings.autoSeoOgDescriptionForNewAiPage" resname="settings.autoSeoOgDescriptionForNewAiPage">
+				<source>Automatic OG/Twitter description for new AI pages</source>
+			</trans-unit>
+			<trans-unit id="settings.autoSeoOgImageForNewAiPage" resname="settings.autoSeoOgImageForNewAiPage">
+				<source>Automatic OG/Twitter image for new AI pages</source>
+			</trans-unit>
+			<trans-unit id="extmng.defaultOpenAIModel" resname="extmng.defaultOpenAIModel">
+				<source>Default ChatGPT model: Select the OpenAI model.</source>
+			</trans-unit>
+			<trans-unit id="extmng.openai_oss_api_url" resname="extmng.openai_oss_api_url">
+				<source>OpenAI OSS API URL: Enter your OpenAI OSS API URL.</source>
+			</trans-unit>
+			<trans-unit id="extmng.openai_oss_api_key" resname="extmng.openai_oss_api_key">
+				<source>OpenAI OSS API Key: Enter your OpenAI OSS API key.</source>
+			</trans-unit>
+			<trans-unit id="extmng.openai_oss_api_model" resname="extmng.openai_oss_api_model">
+				<source>OpenAI OSS API Model: Enter your OpenAI OSS API model name.</source>
+			</trans-unit>
+			<trans-unit id="extmng.defaultGeminiModel" resname="extmng.defaultGeminiModel">
+				<source>Default Gemini model: Select the Gemini model.</source>
+			</trans-unit>
+			<trans-unit id="extmng.defaultAzureModel" resname="extmng.defaultAzureModel">
+				<source>Default Azure Model</source>
+			</trans-unit>
+			<trans-unit id="extmng.defaultClaudeModel" resname="extmng.defaultClaudeModel">
+				<source>Default Claude Model: Select the Claude model.</source>
+			</trans-unit>
+			<trans-unit id="extmng.defaultDeepseekModel" resname="extmng.defaultDeepseekModel">
+				<source>Default Deepseek Model: Select the Deepseek model.</source>
+			</trans-unit>
+			<trans-unit id="extmng.defaultXaiModel" resname="extmng.defaultXaiModel">
+				<source>Default XAI Model</source>
+			</trans-unit>
+			<trans-unit id="extmng.defaultMistralModel" resname="extmng.defaultMistralModel">
+				<source>Default Mistral Model: Select the Mistral model.</source>
+			</trans-unit>
+			<trans-unit id="extmng.mistral_api_key" resname="extmng.mistral_api_key">
+				<source>Mistral API Key: Enter your Mistral API key.</source>
+			</trans-unit>
+			<trans-unit id="extmng.mistral_model" resname="extmng.mistral_model">
+				<source>Model</source>
+			</trans-unit>
+			<trans-unit id="extmng.mistral_temperature" resname="extmng.mistral_temperature">
+				<source>Temperature</source>
+			</trans-unit>
+			<trans-unit id="extmng.mistral_max_tokens" resname="extmng.mistral_max_tokens">
+				<source>Max Tokens</source>
+			</trans-unit>
+			<trans-unit id="extmng.deepl_api_key" resname="extmng.deepl_api_key">
+				<source>DeepL Provider: Configure a connected DeepL provider in AI Foundation → AI Providers.</source>
+			</trans-unit>
+			<trans-unit id="extmng.google_api_key" resname="extmng.google_api_key">
+				<source>Google Provider: Configure a connected Google Translate provider in AI Foundation → AI Providers.</source>
+			</trans-unit>
+			<trans-unit id="extmng.gemini_api_key" resname="extmng.gemini_api_key">
+				<source>Gemini API Key: Enter your Gemini API key.</source>
+			</trans-unit>
+			<trans-unit id="extmng.gemini_api_model" resname="extmng.gemini_api_model">
+				<source>Gemini API Model: Select the Gemini API model.</source>
+			</trans-unit>
+			<trans-unit id="extmng.claude_api_key" resname="extmng.claude_api_key">
+				<source>Claude API Key: Enter your Claude API key.</source>
+			</trans-unit>
+			<trans-unit id="extmng.claude_api_model" resname="extmng.claude_api_model">
+				<source>Claude API Model: Select the Claude API model.</source>
+			</trans-unit>
+			<trans-unit id="extmng.azure_api_key" resname="extmng.azure_api_key">
+				<source>Azure API Key: Enter your Azure API key.</source>
+			</trans-unit>
+			<trans-unit id="extmng.azure_api_endpoint" resname="extmng.azure_api_endpoint">
+				<source>API Endpoint: Enter your Azure API endpoint.</source>
+			</trans-unit>
+			<trans-unit id="extmng.azure_api_model" resname="extmng.azure_api_model">
+				<source>Your deployment name for GPT models: Enter your deployment name for GPT models.</source>
+			</trans-unit>
+			<trans-unit id="extmng.azure_api_version" resname="extmng.azure_api_version">
+				<source>API version: Enter your API version.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.label" resname="featureProvider.label">
+				<source>Default AI provider</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.runtimeLabel" resname="featureProvider.runtimeLabel">
+				<source>AI Provider</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.inheritGlobal" resname="featureProvider.inheritGlobal">
+				<source>Default (inherit global provider)</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.inheritGlobalNamed" resname="featureProvider.inheritGlobalNamed">
+				<source>Default: %s</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.inheritGlobalNone" resname="featureProvider.inheritGlobalNone">
+				<source>Default (no global provider configured)</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.inheritGlobalDisabled" resname="featureProvider.inheritGlobalDisabled">
+				<source>Default: %s (disabled)</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.hint.seo" resname="featureProvider.hint.seo">
+				<source>AI SEO features use this provider when no engine is selected in the backend UI. Choose "Default" to inherit the global provider from AI Providers.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.hint.page" resname="featureProvider.hint.page">
+				<source>AI Pages features use this provider when no engine is selected in the backend UI. Choose "Default" to inherit the global provider from AI Providers.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.hint.content" resname="featureProvider.hint.content">
+				<source>AI Content features use this provider when no engine is selected in the backend UI. Choose "Default" to inherit the global provider from AI Providers.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.hint.translation" resname="featureProvider.hint.translation">
+				<source>LLM-based translation (nst3ai, Gemini, Claude, Mistral) uses this provider when no engine is selected. DeepL and Google are unaffected. Choose "Default" to inherit the global provider.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.hint.generic" resname="featureProvider.hint.generic">
+				<source>Choose a provider row from AI Providers or "Default" to inherit the global default.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.adapterUnavailable" resname="featureProvider.adapterUnavailable">
+				<source>This provider adapter is not installed. Install the matching Symfony AI platform package first.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.invalidProvider" resname="featureProvider.invalidProvider">
+				<source>The selected provider is not available. Choose a connected, enabled provider from AI Providers.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.notConfiguredForSite" resname="featureProvider.notConfiguredForSite">
+				<source>No AI provider is configured for this site. Open AI Foundation → Providers on the current site, add a connected provider, and run Test connection.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.notFoundForSite" resname="featureProvider.notFoundForSite">
+				<source>No AI provider is configured for this site. Open AI Foundation → Providers on the current site, add a connected provider, and run Test connection.</source>
+			</trans-unit>
+			<trans-unit id="featureProvider.noDefaultForSite" resname="featureProvider.noDefaultForSite">
+				<source>No default AI provider is configured for this site. Open AI Foundation → Providers on the current site and add a provider.</source>
+			</trans-unit>
+			<trans-unit id="extmng.seo" resname="extmng.seo">
+				<source>Select Default SEO feature</source>
+			</trans-unit>
+			<trans-unit id="extmng.page" resname="extmng.page">
+				<source> Select Default Pages feature</source>
+			</trans-unit>
+			<trans-unit id="extmng.content" resname="extmng.content">
+				<source> Select Default Content feature</source>
+			</trans-unit>
+			<trans-unit id="extmng.translation" resname="extmng.translation">
+				<source> Select Default Translation feature</source>
+			</trans-unit>
+			<trans-unit id="extmng.autoPageTranslate" resname="extmng.autoPageTranslate">
+				<source>Auto Page Translate: Check to enable Auto Page Translate</source>
+			</trans-unit>
+			<trans-unit id="extmng.useDeeplOfficialGlossary" resname="extmng.useDeeplOfficialGlossary">
+				<source>Use DeepL Official Glossary: Apply mapped DeepL glossaries during DeepL translation (per site root).</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.back" resname="deeplGlossary.manage.back">
+				<source>Translation</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.manage.title" resname="languageGlossary.manage.title">
+				<source>Language Glossary</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.manage.description" resname="languageGlossary.manage.description">
+				<source>Manage AI glossary terms (AI / Credits translation) and DeepL Official Glossary mappings. These are separate systems and do not sync.</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.tab.ai" resname="languageGlossary.tab.ai">
+				<source>AI Glossary</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.tab.deepl" resname="languageGlossary.tab.deepl">
+				<source>DeepL Official Glossary</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.introTitle" resname="languageGlossary.ai.introTitle">
+				<source>AI / Credits glossary terms</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.introBody" resname="languageGlossary.ai.introBody">
+				<source>These terms are injected into AI translation prompts. They do not apply to DeepL Official Glossary translations.</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.addTerm" resname="languageGlossary.ai.addTerm">
+				<source>Add or edit term</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.terms" resname="languageGlossary.ai.terms">
+				<source>Glossary terms</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.sourceTerm" resname="languageGlossary.ai.sourceTerm">
+				<source>Source term</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.targetLanguage" resname="languageGlossary.ai.targetLanguage">
+				<source>Target language</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.targetTerm" resname="languageGlossary.ai.targetTerm">
+				<source>Target term</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.save" resname="languageGlossary.ai.save">
+				<source>Save</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.edit" resname="languageGlossary.ai.edit">
+				<source>Edit</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.delete" resname="languageGlossary.ai.delete">
+				<source>Delete</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.actions" resname="languageGlossary.ai.actions">
+				<source>Actions</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.empty" resname="languageGlossary.ai.empty">
+				<source>No glossary terms yet. Add a source term and its translation above.</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.editingHint" resname="languageGlossary.ai.editingHint">
+				<source>Editing an existing term.</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.cancelEdit" resname="languageGlossary.ai.cancelEdit">
+				<source>Cancel</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.confirmDelete" resname="languageGlossary.ai.confirmDelete">
+				<source>Remove glossary term “%1$s” → “%2$s”?</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.saveSuccess" resname="languageGlossary.ai.saveSuccess">
+				<source>Glossary term saved.</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.saveError" resname="languageGlossary.ai.saveError">
+				<source>Could not save glossary term.</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.deleteSuccess" resname="languageGlossary.ai.deleteSuccess">
+				<source>Glossary term removed.</source>
+			</trans-unit>
+			<trans-unit id="languageGlossary.ai.deleteError" resname="languageGlossary.ai.deleteError">
+				<source>Could not remove glossary term.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.title" resname="deeplGlossary.manage.title">
+				<source>DeepL Official Glossary</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.description" resname="deeplGlossary.manage.description">
+				<source>Map DeepL glossaries to language pairs for this site.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.featureDisabled" resname="deeplGlossary.manage.featureDisabled">
+				<source>DeepL Official Glossary is disabled. Enable it under AI Foundation → AI Features → AI Translation.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.openAiFeatures" resname="deeplGlossary.manage.openAiFeatures">
+				<source>Open AI Features</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.openProviders" resname="deeplGlossary.manage.openProviders">
+				<source>Open AI Providers</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.addMapping" resname="deeplGlossary.manage.addMapping">
+				<source>Add mapping</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.emptyMappings" resname="deeplGlossary.manage.emptyMappings">
+				<source>No mappings yet.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.sourceLang" resname="deeplGlossary.manage.sourceLang">
+				<source>Source language</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.targetLang" resname="deeplGlossary.manage.targetLang">
+				<source>Target language</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.glossary" resname="deeplGlossary.manage.glossary">
+				<source>DeepL glossary</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.mappings" resname="deeplGlossary.manage.mappings">
+				<source>Saved mappings</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.save" resname="deeplGlossary.manage.save">
+				<source>Save mapping</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.show" resname="deeplGlossary.manage.show">
+				<source>Show</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.actions" resname="deeplGlossary.manage.actions">
+				<source>Mapping actions</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.confirmDelete" resname="deeplGlossary.manage.confirmDelete">
+				<source>Remove the mapping for %1$s → %2$s?</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.edit" resname="deeplGlossary.manage.edit">
+				<source>Edit</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.sync" resname="deeplGlossary.manage.sync">
+				<source>Sync</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.delete" resname="deeplGlossary.manage.delete">
+				<source>Remove</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.noPage" resname="deeplGlossary.manage.noPage">
+				<source>Select a page in the page tree to configure DeepL glossary mappings for that site.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.noProvider" resname="deeplGlossary.manage.noProvider">
+				<source>No connected DeepL Translate provider. Add a provider with the DeepL Translate adapter under AI Foundation → AI Providers.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.saveSuccess" resname="deeplGlossary.manage.saveSuccess">
+				<source>DeepL glossary mapping saved.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.deleteSuccess" resname="deeplGlossary.manage.deleteSuccess">
+				<source>DeepL glossary mapping removed.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.deleteError" resname="deeplGlossary.manage.deleteError">
+				<source>Could not remove DeepL glossary mapping.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.saveError" resname="deeplGlossary.manage.saveError">
+				<source>Could not save DeepL glossary mapping.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.sameLangError" resname="deeplGlossary.manage.sameLangError">
+				<source>Source and target language must differ.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.syncSuccess" resname="deeplGlossary.manage.syncSuccess">
+				<source>DeepL glossary metadata synced.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.syncError" resname="deeplGlossary.manage.syncError">
+				<source>Could not sync DeepL glossary mapping.</source>
+			</trans-unit>
+			<trans-unit id="deeplGlossary.manage.syncNotFound" resname="deeplGlossary.manage.syncNotFound">
+				<source>Glossary no longer exists in DeepL.</source>
+			</trans-unit>
+			<trans-unit id="extmng.media" resname="extmng.media">
+				<source> Select Default Media feature</source>
+			</trans-unit>
+			<trans-unit id="extmng.imageStyle" resname="extmng.imageStyle">
+				<source>Default image style for creating DALL-E AI Image: Select the default image style for creating DALL-E AI Image.</source>
+			</trans-unit>
+			<trans-unit id="extmng.opeverseImageStyle" resname="extmng.opeverseImageStyle">
+				<source>Default image style for creating Openverse AI Image: Select the default image style for creating Openverse AI Image.</source>
+			</trans-unit>
+			<trans-unit id="news.content_rewritter" resname="news.content_rewritter">
+				<source>News Rewritter</source>
+			</trans-unit>
+			<trans-unit id="page.blog.advance" resname="page.blog.advance">
+				<source>Blog (Advance)</source>
+			</trans-unit>
+			<trans-unit id="page.blog.simple" resname="page.blog.simple">
+				<source>Blog (Simple)</source>
+			</trans-unit>
+			<trans-unit id="t3ai.word.count" resname="t3ai.word.count">
+				<source>Word Count</source>
+			</trans-unit>
+			<trans-unit id="t3ai.word.count.validation.number.error" resname="t3ai.word.count.validation.number.error">
+				<source>Please enter a number</source>
+			</trans-unit>
+			<trans-unit id="t3ai.word.count.validation.invalid.input" resname="t3ai.word.count.validation.invalid.input">
+				<source>Invalid input. Please enter a number</source>
+			</trans-unit>
+			<trans-unit id="t3ai.word.count.validation.outOfRange" resname="t3ai.word.count.validation.outOfRange">
+				<source>Number out of range. Please enter a number between 20 and 1200.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.save.success.log.message" resname="NsT3Ai.save.success.log.message">
+				<source>AI log removed successfully.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.ailog.info" resname="NsT3Ai.ailog.info">
+				<source>Log Information</source>
+			</trans-unit>
+			<trans-unit id="log.userid" resname="log.userid">
+				<source>Log UserId</source>
+			</trans-unit>
+			<trans-unit id="log.details" resname="log.details">
+				<source>Log Details</source>
+			</trans-unit>
+			<trans-unit id="log.level" resname="log.level">
+				<source>Log Level</source>
+			</trans-unit>
+			<trans-unit id="log.scope" resname="log.scope">
+				<source>Log Scope</source>
+			</trans-unit>
+			<trans-unit id="log.engine" resname="log.engine">
+				<source>Log Engine</source>
+			</trans-unit>
+			<trans-unit id="log.model" resname="log.model">
+				<source>Log Model</source>
+			</trans-unit>
+			<trans-unit id="unsplash" resname="unsplash">
+				<source>Unsplash</source>
+			</trans-unit>
+			<trans-unit id="openverse" resname="openverse">
+				<source>Openverse</source>
+			</trans-unit>
+			<trans-unit id="pixabay" resname="pixabay">
+				<source>Pixabay</source>
+			</trans-unit>
+			<trans-unit id="pexels" resname="pexels">
+				<source>Pexels</source>
+			</trans-unit>
+			<trans-unit id="stabilityai" resname="stabilityai">
+				<source>StabilityAi</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.midjourneyai" resname="prompt_media.midjourneyai">
+				<source>MidjourneyAi</source>
+			</trans-unit>
+			<trans-unit id="content_translate" resname="content_translate">
+				<source>Content Translate</source>
+			</trans-unit>
+			<trans-unit id="regenerate_content" resname="regenerate_content">
+				<source>Regenerate Content</source>
+			</trans-unit>
+			<trans-unit id="ai_news" resname="ai_news">
+				<source>Ai News</source>
+			</trans-unit>
+			<trans-unit id="blog_content" resname="blog_content">
+				<source>Blog Content</source>
+			</trans-unit>
+			<trans-unit id="ai_meta_description" resname="ai_meta_description">
+				<source>Meta Description</source>
+			</trans-unit>
+			<trans-unit id="chat_response" resname="chat_response">
+				<source>Chat Response</source>
+			</trans-unit>
+			<trans-unit id="topic_outline" resname="topic_outline">
+				<source>Topic Suggestions</source>
+			</trans-unit>
+			<trans-unit id="rte_content" resname="rte_content">
+				<source>RTE Content</source>
+			</trans-unit>
+			<trans-unit id="tcaFieldSuggestion" resname="tcaFieldSuggestion">
+				<source>TCA Fields Suggestions</source>
+			</trans-unit>
+			<trans-unit id="dalle" resname="dalle">
+				<source>DALL-E</source>
+			</trans-unit>
+			<trans-unit id="ai_record" resname="ai_record">
+				<source>Ai-Records</source>
+			</trans-unit>
+			<trans-unit id="translate_content" resname="translate_content">
+				<source>Translate Content</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.save.confirm.log.message" resname="NsT3Ai.save.confirm.log.message">
+				<source>Are you sure you want to delete?</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.improveWriting" resname="t3ai.rte.command.improveWriting">
+				<source>Improve writing</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.makeShorter" resname="t3ai.rte.command.makeShorter">
+				<source>Make shorter</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.makeLonger" resname="t3ai.rte.command.makeLonger">
+				<source>Make longer</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.simplifyLanguage" resname="t3ai.rte.command.simplifyLanguage">
+				<source>Simplify language</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.summarize" resname="t3ai.rte.command.summarize">
+				<source>Summarize</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.continue" resname="t3ai.rte.command.continue">
+				<source>Continue</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.professional" resname="t3ai.rte.command.professional">
+				<source>Professional</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.casual" resname="t3ai.rte.command.casual">
+				<source>Casual</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.direct" resname="t3ai.rte.command.direct">
+				<source>Direct</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.confident" resname="t3ai.rte.command.confident">
+				<source>Confident</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.friendly" resname="t3ai.rte.command.friendly">
+				<source>Friendly</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.business" resname="t3ai.rte.command.business">
+				<source>Business</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.legal" resname="t3ai.rte.command.legal">
+				<source>Legal</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.journalism" resname="t3ai.rte.command.journalism">
+				<source>Journalism</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.poetic" resname="t3ai.rte.command.poetic">
+				<source>Poetic</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.translateToEnglish" resname="t3ai.rte.command.translateToEnglish">
+				<source>Translate to English</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.translateToSpanish" resname="t3ai.rte.command.translateToSpanish">
+				<source>Translate to Spanish</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.translateToPortuguese" resname="t3ai.rte.command.translateToPortuguese">
+				<source>Translate to Portuguese</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.translateToGerman" resname="t3ai.rte.command.translateToGerman">
+				<source>Translate to German</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.translateToFrench" resname="t3ai.rte.command.translateToFrench">
+				<source>Translate to French</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.translateToSimplifiedChinese" resname="t3ai.rte.command.translateToSimplifiedChinese">
+				<source>Translate to Simplified Chinese</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.translateToHindi" resname="t3ai.rte.command.translateToHindi">
+				<source>Translate to Hindi</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.command.translateToArabic" resname="t3ai.rte.command.translateToArabic">
+				<source>Translate to Arabic</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.assistence.writing" resname="t3ai.rte.assistence.writing">
+				<source>Please hold on while AI Assistant generates amazing results!</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.assistence.replace" resname="t3ai.rte.assistence.replace">
+				<source>Replace</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.assistence.insertBelow" resname="t3ai.rte.assistence.insertBelow">
+				<source>Insert Below</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.assistence.copy" resname="t3ai.rte.assistence.copy">
+				<source>Copy</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.assistence.askAi" resname="t3ai.rte.assistence.askAi">
+				<source>Enter your custom AI prompt</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.assistence.emptyHistory" resname="t3ai.rte.assistence.emptyHistory">
+				<source>Your prompt history is empty.</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.assistence.askAiPrompt" resname="t3ai.rte.assistence.askAiPrompt">
+				<source>Start by asking AI Assistant, and your AI prompts will appear here for future use.</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.assistence.promptHistory" resname="t3ai.rte.assistence.promptHistory">
+				<source>AI Assistant prompts history</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.translator.label.1" resname="t3ai.rte.translator.label.1">
+				<source>Content Translate (default)</source>
+			</trans-unit>
+			<trans-unit id="t3ai.rte.translator.label.2" resname="t3ai.rte.translator.label.2">
+				<source>Content Translate (custom)</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtegroup" resname="tx_nst3ai_domain_model_rtegroup">
+				<source>AI RTE Group &amp; Command</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtegroup.title" resname="tx_nst3ai_domain_model_rtegroup.title">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtegroup.title.description" resname="tx_nst3ai_domain_model_rtegroup.title.description">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtegroup.rte_command" resname="tx_nst3ai_domain_model_rtegroup.rte_command">
+				<source>AI RTE Commands</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtegroup.rte_command.description" resname="tx_nst3ai_domain_model_rtegroup.rte_command.description">
+				<source>AI RTE Commands</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtecommand" resname="tx_nst3ai_domain_model_rtecommand">
+				<source>AI RTE Commands</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtecommand.title" resname="tx_nst3ai_domain_model_rtecommand.title">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtecommand.title.description" resname="tx_nst3ai_domain_model_rtecommand.title.description">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtegroup.is_language_command" resname="tx_nst3ai_domain_model_rtegroup.is_language_command">
+				<source>Would you like to use this as a language command?</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtecommand.prompt" resname="tx_nst3ai_domain_model_rtecommand.prompt">
+				<source>Prompt</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_rtecommand.prompt.description" resname="tx_nst3ai_domain_model_rtecommand.prompt.description">
+				<source>[Ensure that all required tags in [] are included in your prompt. Please check the example prompt for guidance.
+                              Please translate the following content into German: [Content]. ]</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generated.success.LogRemoved" resname="NsT3Ai.generated.success.LogRemoved">
+				<source>Remove Success</source>
+			</trans-unit>
+			<trans-unit id="log.module" resname="log.module">
+				<source>Module</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_tca_fields_suggetion" resname="prompt_content.ai_tca_fields_suggetion">
+				<source>TCA Fields Suggestion</source>
+			</trans-unit>
+			<trans-unit id="prompt_content.ai_rte_suggetion" resname="prompt_content.ai_rte_suggetion">
+				<source>RTE Content Suggestion</source>
+			</trans-unit>
+			<trans-unit id="t3ai.dashboard.information.title" resname="t3ai.dashboard.information.title">
+				<source>Synchronize AI Prompts</source>
+			</trans-unit>
+			<trans-unit id="t3ai.dashboard.information.detail" resname="t3ai.dashboard.information.detail">
+				<source>To ensure all features of the new AI Assistant version work properly, we highly recommend synchronizing AI prompts after an update. Please follow these steps:</source>
+			</trans-unit>
+			<trans-unit id="t3ailog.pageTitle" resname="t3ailog.pageTitle">
+				<source>AI Assistant Logs</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.title" resname="synchronize.modal.title">
+				<source>What is Synchronize AI Prompt?</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.description" resname="synchronize.modal.description">
+				<source>We are constantly researching AI-prompt engineering, and each new version comes with updates that refine existing prompts or introduce new ones. To ensure everything functions smoothly, it&#039;s important to synchronize AI prompts by following the steps below.</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.warning.title" resname="synchronize.modal.warning.title">
+				<source>Warning</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.warning.description" resname="synchronize.modal.warning.description">
+				<source>Please note that any custom prompts you&#039;ve created will be overwritten during synchronization. After completing the process, you&#039;ll need to manually recreate your custom AI prompts. We apologize for any inconvenience this may cause.</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.documentation.title" resname="synchronize.modal.documentation.title">
+				<source>Documentation</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.documentation.description" resname="synchronize.modal.documentation.description">
+				<source>For detailed instructions, visit our in-depth documentation at </source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.support.title" resname="synchronize.modal.support.title">
+				<source>Support</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.support.description" resname="synchronize.modal.support.description">
+				<source>If you encounter any issues or need further assistance, please create a support ticket at </source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.list1.title" resname="synchronize.modal.list1.title">
+				<source>Backup Your Database</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.list1.description" resname="synchronize.modal.list1.description">
+				<source>Before starting the update, make a backup of your database to ensure safety.</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.list2.title" resname="synchronize.modal.list2.title">
+				<source>Access the Extension</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.list2.description" resname="synchronize.modal.list2.description">
+				<source>Navigate to Admin Tools &gt; Extensions, and locate the &quot;ns_t3ai&quot; extension.</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.list3.title" resname="synchronize.modal.list3.title">
+				<source>Perform a DB Dump</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.list3.description" resname="synchronize.modal.list3.description">
+				<source>Click on &quot;DB Dump&quot; in the Actions section.</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.list4.title" resname="synchronize.modal.list4.title">
+				<source>Test AI Assistant Features</source>
+			</trans-unit>
+			<trans-unit id="synchronize.modal.list4.description" resname="synchronize.modal.list4.description">
+				<source>Take a test-drive of the updated AI Assistant features to verify everything is functioning correctly.</source>
+			</trans-unit>
+			<trans-unit id="be_groups.custom_options" resname="be_groups.custom_options">
+				<source>T3Ai</source>
+			</trans-unit>
+			<trans-unit id="be_groups.custom_options.desc" resname="be_groups.custom_options.desc">
+				<source>Please allow access to the module first to grant permission for the following access.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.permission.message" resname="NsT3Ai.permission.message">
+				<source>You don&#039;t have permission to access it. Please get in touch with the Administrator.</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.page_create" resname="prompt_pages.page_create">
+				<source>Generate AI-Page</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.stabilityai" resname="prompt_media.stabilityai">
+				<source>StabilityAi</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulktranslation" resname="tx_nst3ai_domain_model_bulktranslation">
+				<source>Bulk Translation</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulktranslation.page_id" resname="tx_nst3ai_domain_model_bulktranslation.page_id">
+				<source>Page Id</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulktranslation.page_id.description" resname="tx_nst3ai_domain_model_bulktranslation.page_id.description">
+				<source>Page Id</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulktranslation.status" resname="tx_nst3ai_domain_model_bulktranslation.status">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulktranslation.status.description" resname="tx_nst3ai_domain_model_bulktranslation.status.description">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulkseo" resname="tx_nst3ai_domain_model_bulkseo">
+				<source>Mass SEO Queue</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulkseo.page_id" resname="tx_nst3ai_domain_model_bulkseo.page_id">
+				<source>Page Id</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulkseo.page_id.description" resname="tx_nst3ai_domain_model_bulkseo.page_id.description">
+				<source>Page Id</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulkseo.status" resname="tx_nst3ai_domain_model_bulkseo.status">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulkseo.status.description" resname="tx_nst3ai_domain_model_bulkseo.status.description">
+				<source>Status</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_bulktranslation.translated_time" resname="tx_nst3ai_domain_model_bulktranslation.translated_time">
+				<source>Last Translated Time</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema" resname="tx_nst3ai_domain_model_schema">
+				<source>Schema</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.record_id" resname="tx_nst3ai_domain_model_schema.record_id">
+				<source>Schema Record ID</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.record_type" resname="tx_nst3ai_domain_model_schema.record_type">
+				<source>Schema Record Type</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.schema_type" resname="tx_nst3ai_domain_model_schema.schema_type">
+				<source>Schema Type</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.schema_content" resname="tx_nst3ai_domain_model_schema.schema_content">
+				<source>Schema Content</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.Organization" resname="tx_nst3ai_domain_model_schema.Organization">
+				<source>Organization Schema</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.Person" resname="tx_nst3ai_domain_model_schema.Person">
+				<source>Person Schema</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.LocalBusiness" resname="tx_nst3ai_domain_model_schema.LocalBusiness">
+				<source>Local Business Schema</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.ProductOffer" resname="tx_nst3ai_domain_model_schema.ProductOffer">
+				<source>Product &amp;  Offer Schema</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.Breadcrumbs" resname="tx_nst3ai_domain_model_schema.Breadcrumbs">
+				<source>Breadcrumbs Schema</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.Article" resname="tx_nst3ai_domain_model_schema.Article">
+				<source>Article Schema</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.NewsArticle" resname="tx_nst3ai_domain_model_schema.NewsArticle">
+				<source>News Article Schema</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.Event" resname="tx_nst3ai_domain_model_schema.Event">
+				<source>Event Schema</source>
+			</trans-unit>
+			<trans-unit id="tx_nst3ai_domain_model_schema.Recipe" resname="tx_nst3ai_domain_model_schema.Recipe">
+				<source>Recipe Schema</source>
+			</trans-unit>
+			<trans-unit id="t3ai.bulk.translation.header" resname="t3ai.bulk.translation.header">
+				<source>Bulk Translation</source>
+			</trans-unit>
+			<trans-unit id="t3ai.bulk.translation.description" resname="t3ai.bulk.translation.description">
+				<source>Page added to the queue</source>
+			</trans-unit>
+			<trans-unit id="seo.pageSpeed.invalid-url" resname="seo.pageSpeed.invalid-url">
+				<source>Please enter proper site URL!</source>
+			</trans-unit>
+			<trans-unit id="content.blog-content-rewriter" resname="content.blog-content-rewriter">
+				<source>Blog Content Rewriter</source>
+			</trans-unit>
+			<trans-unit id="site_route.staticText.anthropicAi" resname="site_route.staticText.anthropicAi">
+				<source>Anthropic-ai</source>
+			</trans-unit>
+			<trans-unit id="site_route.staticText.claudeWeb" resname="site_route.staticText.claudeWeb">
+				<source>Claude-Web</source>
+			</trans-unit>
+			<trans-unit id="site_route.staticText.ccBot" resname="site_route.staticText.ccBot">
+				<source>CCbot</source>
+			</trans-unit>
+			<trans-unit id="site_route.staticText.facebookBot" resname="site_route.staticText.facebookBot">
+				<source>FacebookBot</source>
+			</trans-unit>
+			<trans-unit id="site_route.staticText.googleExtended" resname="site_route.staticText.googleExtended">
+				<source>Google-Extended</source>
+			</trans-unit>
+			<trans-unit id="site_route.staticText.gptBot" resname="site_route.staticText.gptBot">
+				<source>GPTBot</source>
+			</trans-unit>
+			<trans-unit id="site_route.staticText.piplBot" resname="site_route.staticText.piplBot">
+				<source>PiplBot</source>
+			</trans-unit>
+			<trans-unit id="site_route.staticText.all" resname="site_route.staticText.all">
+				<source>Add All</source>
+			</trans-unit>
+			<trans-unit id="t3ai.tone" resname="t3ai.tone">
+				<source>Tone</source>
+			</trans-unit>
+			<trans-unit id="t3ai.typeofcontent" resname="t3ai.typeofcontent">
+				<source>Type of Content: Enter content type (e.g., Landing Pages, News, Blog)</source>
+			</trans-unit>
+			<trans-unit id="media.title" resname="media.title">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="media.description" resname="media.description">
+				<source>Description</source>
+			</trans-unit>
+			<trans-unit id="media.altText" resname="media.altText">
+				<source>Alter Text</source>
+			</trans-unit>
+			<trans-unit id="t3ai.action.regenerate-meta" resname="t3ai.action.regenerate-meta">
+				<source>Regenerate Ai-Filemeta</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.save.success.meta.message" resname="NsT3Ai.save.success.meta.message">
+				<source>AI file meta generated successfully. Kindly reload the page.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.generateMeta" resname="NsT3Ai.generateMeta">
+				<source>Generate AI-FileMeta</source>
+			</trans-unit>
+			<trans-unit id="t3ai.bulk.metaGenerate.header" resname="t3ai.bulk.metaGenerate.header">
+				<source>Bulk Metadata Generate</source>
+			</trans-unit>
+			<trans-unit id="t3ai.bulk.metaGenerate.description" resname="t3ai.bulk.metaGenerate.description">
+				<source>The folder has been added to the queue. Please create and execute the console command from the scheduler to generate metadata for the files in bulk.</source>
+			</trans-unit>
+			<trans-unit id="prompt_media.metadata" resname="prompt_media.metadata">
+				<source>Metadata</source>
+			</trans-unit>
+			<trans-unit id="contentRewriter.header" resname="contentRewriter.header">
+				<source>Relevant header is missing!</source>
+			</trans-unit>
+			<trans-unit id="deepseek.apiKey" resname="deepseek.apiKey">
+				<source>Deepseek API Key: Enter your Deepseek API key.</source>
+			</trans-unit>
+			<trans-unit id="deepseek.model" resname="deepseek.model">
+				<source>Deepseek Model: Select the Deepseek model.</source>
+			</trans-unit>
+			<trans-unit id="extmng.response_format" resname="extmng.response_format">
+				<source>Response Format: Select the response format.</source>
+			</trans-unit>
+			<trans-unit id="extmng.deepseek_top_logprobs" resname="extmng.deepseek_top_logprobs">
+				<source>Top logprobs: A value between 0 and 20.</source>
+			</trans-unit>
+			<trans-unit id="extmng.deepseek_stop" resname="extmng.deepseek_stop">
+				<source>Stop: Enter the stop sequence.</source>
+			</trans-unit>
+			<trans-unit id="extmng.deepseek_stream" resname="extmng.deepseek_stream">
+				<source>Stream: Check to enable stream.</source>
+			</trans-unit>
+			<trans-unit id="extmng.deepseek_stream_options" resname="extmng.deepseek_stream_options">
+				<source>Stream Options: Options for streaming response. Only set this when you set stream: true.</source>
+			</trans-unit>
+			<trans-unit id="extmng.deepseek_tools" resname="extmng.deepseek_tools">
+				<source>Tools: Enter tools.</source>
+			</trans-unit>
+			<trans-unit id="extmng.deepseek_tool_choice" resname="extmng.deepseek_tool_choice">
+				<source>Tool choice: Enter tool choice.</source>
+			</trans-unit>
+			<trans-unit id="extmng.deepseek_logprobs" resname="extmng.deepseek_logprobs">
+				<source>Logprobs: Check to enable logprobs.</source>
+			</trans-unit>
+			<trans-unit id="xai.apiKey" resname="xai.apiKey">
+				<source>XAi API Key: Enter your XAi API key.</source>
+			</trans-unit>
+			<trans-unit id="xai.model" resname="xai.model">
+				<source>XAi Model: Select the XAI model.</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.form.generate.warning" resname="NsT3Ai.form.generate.warning">
+				<source>We recommend using OpenAI o3-mini and gpt-3.5-turbo model&#039;s for results.</source>
+			</trans-unit>
+			<trans-unit id="extmng.image_model" resname="extmng.image_model">
+				<source>OpenAI Image Model: Select the OpenAI image model.</source>
+			</trans-unit>
+			<trans-unit id="extmng.image_model.dall-e-3" resname="extmng.image_model.dall-e-3">
+				<source>DALL-E 3 (retired — use GPT Image)</source>
+			</trans-unit>
+			<trans-unit id="extmng.image_model.gpt-image-1" resname="extmng.image_model.gpt-image-1">
+				<source>GPT Image 1</source>
+			</trans-unit>
+			<trans-unit id="extmng.image_model.gpt-image-1-mini" resname="extmng.image_model.gpt-image-1-mini">
+				<source>GPT Image 1 Mini</source>
+			</trans-unit>
+			<trans-unit id="t3ai.copyright" resname="t3ai.copyright">
+				<source>©2025 by T3Planet. All Right Reserved</source>
+			</trans-unit>
+			<trans-unit id="extConfiguration.basicAuthEnabled" resname="extConfiguration.basicAuthEnabled">
+				<source>Is basic authentication enabled?: If basic authentication is enabled in your website, with this option ns_t3ai can access website.</source>
+			</trans-unit>
+			<trans-unit id="extConfiguration.basicAuthUsername" resname="extConfiguration.basicAuthUsername">
+				<source>Username: username for basic authentication.</source>
+			</trans-unit>
+			<trans-unit id="extConfiguration.basicAuthPassword" resname="extConfiguration.basicAuthPassword">
+				<source>Password: password for basic authentication.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.bulkTranslate.name" resname="scheduler.bulkTranslate.name">
+				<source>T3AF: Bulk Translate (queue)</source>
+			</trans-unit>
+			<trans-unit id="scheduler.bulkTranslate.description" resname="scheduler.bulkTranslate.description">
+				<source>Drain the bulk translation queue.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.bulkRetranslate.name" resname="scheduler.bulkRetranslate.name">
+				<source>T3AF: Bulk Re-translate (queue)</source>
+			</trans-unit>
+			<trans-unit id="scheduler.bulkRetranslate.description" resname="scheduler.bulkRetranslate.description">
+				<source>Drain the bulk re-translation queue.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.bulkTranslate.batchSize" resname="scheduler.bulkTranslate.batchSize">
+				<source>Batch size</source>
+			</trans-unit>
+			<trans-unit id="scheduler.bulkTranslate.batchSize.description" resname="scheduler.bulkTranslate.batchSize.description">
+				<source>Number of queued pages processed per run batch. Default is 10.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.bulkTranslate.limit" resname="scheduler.bulkTranslate.limit">
+				<source>Pages per run</source>
+			</trans-unit>
+			<trans-unit id="scheduler.bulkTranslate.limit.description" resname="scheduler.bulkTranslate.limit.description">
+				<source>Maximum pending pages processed per scheduler tick. 0 = unlimited (drain entire queue in one run).</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.name" resname="scheduler.massSeo.name">
+				<source>T3AF: Mass SEO Optimization (queue)</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.description" resname="scheduler.massSeo.description">
+				<source>Drain the Mass SEO Optimization queue (tx_nst3ai_domain_model_bulkseo). Configure SEO fields, limit, provider, and dry-run with native editable Scheduler fields.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.fields" resname="scheduler.massSeo.fields">
+				<source>SEO fields to generate</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.fields.description" resname="scheduler.massSeo.fields.description">
+				<source>Select which SEO metadata fields AI should generate for each queued page.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.fields.metaTitle" resname="scheduler.massSeo.fields.metaTitle">
+				<source>Meta title</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.fields.metaDescription" resname="scheduler.massSeo.fields.metaDescription">
+				<source>Meta description</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.fields.keywords" resname="scheduler.massSeo.fields.keywords">
+				<source>Keywords</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.fields.ogTitle" resname="scheduler.massSeo.fields.ogTitle">
+				<source>Open Graph title</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.fields.ogDescription" resname="scheduler.massSeo.fields.ogDescription">
+				<source>Open Graph description</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.limit" resname="scheduler.massSeo.limit">
+				<source>Page limit per run</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.limit.description" resname="scheduler.massSeo.limit.description">
+				<source>Cap one run at N pages; remaining queue entries wait for the next tick. 0 = unlimited.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.dryRun" resname="scheduler.massSeo.dryRun">
+				<source>Dry run</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.dryRun.description" resname="scheduler.massSeo.dryRun.description">
+				<source>Preview only: do not call AI, do not write to the database, and do not drain the queue.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.provider" resname="scheduler.massSeo.provider">
+				<source>AI provider override</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.provider.description" resname="scheduler.massSeo.provider.description">
+				<source>Optional. Override the extension default provider (e.g. openai, claude, gemini, mistral). Leave empty to use defaultModel.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.model" resname="scheduler.massSeo.model">
+				<source>Model override</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.model.description" resname="scheduler.massSeo.model.description">
+				<source>Optional. Override the resolved model identifier (e.g. gpt-4o-mini). Leave empty for the per-provider default.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.page" resname="scheduler.massSeo.page">
+				<source>Page UID filter</source>
+			</trans-unit>
+			<trans-unit id="scheduler.massSeo.page.description" resname="scheduler.massSeo.page.description">
+				<source>Process only this queued page UID. 0 = process all queued pages (subject to the limit).</source>
+			</trans-unit>
+			<trans-unit id="scheduler.siteScan.name" resname="scheduler.siteScan.name">
+				<source>T3AI: Site scan (SEO, readability, AI answer report)</source>
+			</trans-unit>
+			<trans-unit id="scheduler.siteScan.description" resname="scheduler.siteScan.description">
+				<source>Scan this site's pages and store the report's scores and check results.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.siteScan.root" resname="scheduler.siteScan.root">
+				<source>Site root page</source>
+			</trans-unit>
+			<trans-unit id="scheduler.siteScan.root.description" resname="scheduler.siteScan.root.description">
+				<source>Page UID of the site root to scan.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.siteScan.pages" resname="scheduler.siteScan.pages">
+				<source>Pages (optional)</source>
+			</trans-unit>
+			<trans-unit id="scheduler.siteScan.pages.description" resname="scheduler.siteScan.pages.description">
+				<source>Comma-separated page UIDs to scan instead of the whole site. Leave empty to scan everything under the site root.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersMaintain.name" resname="scheduler.crawlersMaintain.name">
+				<source>T3AI Crawlers maintenance</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersMaintain.description" resname="scheduler.crawlersMaintain.description">
+				<source>Purge old crawler log rows and rebuild Activity aggregates (optional AI summary fill).</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersMaintain.site" resname="scheduler.crawlersMaintain.site">
+				<source>Site identifier (optional)</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersMaintain.site.description" resname="scheduler.crawlersMaintain.site.description">
+				<source>Limit maintenance to one site. Leave empty to process all sites.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersMaintain.summaries" resname="scheduler.crawlersMaintain.summaries">
+				<source>Also fill AI summaries</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersMaintain.summaries.description" resname="scheduler.crawlersMaintain.summaries.description">
+				<source>Run t3ai:crawlers:summaries after purge and aggregate when crawlers.summarySource allows AI.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersMaintain.summaries.item" resname="scheduler.crawlersMaintain.summaries.item">
+				<source>Fill missing summary drafts</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersPurge.name" resname="scheduler.crawlersPurge.name">
+				<source>T3AI Crawlers: Purge logs</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersPurge.description" resname="scheduler.crawlersPurge.description">
+				<source>Delete crawler request-log rows older than crawlers.log.retentionDays.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersAggregate.name" resname="scheduler.crawlersAggregate.name">
+				<source>T3AI Crawlers: Rebuild activity</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersAggregate.description" resname="scheduler.crawlersAggregate.description">
+				<source>Rebuild daily Activity aggregates from the raw crawler request log.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersSummaries.name" resname="scheduler.crawlersSummaries.name">
+				<source>T3AI Crawlers: Fill summaries</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersSummaries.description" resname="scheduler.crawlersSummaries.description">
+				<source>Fill missing AI crawler summary, description and keyword drafts. Editors still Accept before publish.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersSummaries.language" resname="scheduler.crawlersSummaries.language">
+				<source>Language UID</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersSummaries.language.description" resname="scheduler.crawlersSummaries.language.description">
+				<source>Language overlay to fill. 0 is the default language.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersBuild.name" resname="scheduler.crawlersBuild.name">
+				<source>T3AI Crawlers: Rebuild llms.txt cache</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersBuild.description" resname="scheduler.crawlersBuild.description">
+				<source>Drop cached llms.txt and llms-full.txt. Files rebuild on the next public request.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersRefreshOperators.name" resname="scheduler.crawlersRefreshOperators.name">
+				<source>T3AI Crawlers: Refresh operators</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersRefreshOperators.description" resname="scheduler.crawlersRefreshOperators.description">
+				<source>Fetch the crawler operator list. Empty URL uses crawlers.operatorListUrl; skips when that is empty too.</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersRefreshOperators.url" resname="scheduler.crawlersRefreshOperators.url">
+				<source>Operator list URL (optional)</source>
+			</trans-unit>
+			<trans-unit id="scheduler.crawlersRefreshOperators.url.description" resname="scheduler.crawlersRefreshOperators.url.description">
+				<source>Override URL for this run. Leave empty to use the first non-empty crawlers.operatorListUrl site setting.</source>
+			</trans-unit>
+					<trans-unit id="openAiPromptPrefixDescription"><source>Default prompt for meta description</source></trans-unit>
+					<trans-unit id="seo.saved.keywords"><source>Keywords saved.</source></trans-unit>
+					<trans-unit id="seo.saved.title"><source>SEO title saved.</source></trans-unit>
+					<trans-unit id="seo.saved.description"><source>Meta description saved.</source></trans-unit>
 		</body>
 	</file>
 </xliff>

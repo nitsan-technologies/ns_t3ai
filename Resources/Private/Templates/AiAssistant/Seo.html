@@ -1,0 +1,212 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module"/>
+<f:section name="content">
+    <div class="module t3ai-module">
+        <f:render partial="AiAssistant/ModuleTabs" arguments="{_all}" />
+        <div class="module-body t3js-module-body"
+             data-nst3ai-scan-report="1"
+             data-nst3ai-free-seo-report="1"
+             data-page-id="{pageId}">
+            <div class="module-body-container t3js-module-body-container">
+                <div class="aiu-module-page">
+                    <div class="aiu-module-content">
+                        <div class="aiu-tab-page-header mb-3">
+                            <div class="aiu-tab-page-header__main min-w-0">
+                                <div class="aiu-providers__heading">
+                                    <h1 class="mb-0"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:seo.title" /></h1>
+                                    <p class="text-variant mb-0"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:seo.intro" arguments="{0: pageModulePath}" /></p>
+                                </div>
+                            </div>
+                            <div class="aiu-tab-page-header__aside">
+                                <f:if condition="{pageId} > 0">
+                                    <div class="aiu-page-breadcrumb d-flex flex-column justify-content-center">
+                                        <span class="typo3-docheader-pagePath">Path: {pagePathLabel}</span>
+                                        <strong>{pageTitle} [{pageId}]</strong>
+                                    </div>
+                                </f:if>
+                            </div>
+                        </div>
+
+                        <f:if condition="{platformState} == 'no_page'">
+                            <div class="callout callout-notice mb-3">
+                                <div class="callout-icon">
+                                    <core:icon identifier="actions-info-circle" size="medium" />
+                                </div>
+                                <div class="callout-content flex-grow-1">
+                                    <div class="callout-title"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:seo.selectPage.title" /></div>
+                                    <div class="callout-body">
+                                        <p class="mb-0"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:seo.selectPage.body" /></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </f:if>
+
+                        <f:if condition="{platformState} == 'forbidden'">
+                            <div class="callout callout-warning mb-3">
+                                <div class="callout-icon">
+                                    <core:icon identifier="actions-exclamation-triangle" size="medium" />
+                                </div>
+                                <div class="callout-content flex-grow-1">
+                                    <div class="callout-title"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:seo.forbidden.title" /></div>
+                                    <div class="callout-body">
+                                        <p class="mb-0"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:seo.forbidden.body" /></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </f:if>
+
+                        <f:if condition="{platformState} == 'ready'">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-3" role="toolbar" aria-label="Report actions">
+                                <button type="button"
+                                        class="btn btn-default"
+                                        data-nst3ai-ask-agent="1"
+                                        data-page-id="{pageId}"
+                                        data-field-keys="{allFixableFieldKeys}"
+                                        data-fixable="{allFixableJson}">
+                                    <core:icon identifier="actions-rocket" size="small" alternativeMarkupIdentifier="inline" />
+                                    <f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:seo.askAgent" />
+                                </button>
+                                <f:if condition="{totalFixableCount} > 0">
+                                    <button type="button"
+                                            class="btn btn-primary ms-auto"
+                                            data-nst3ai-free-fix-row="1"
+                                            data-page-id="{pageId}"
+                                            data-field-keys="{allFixableFieldKeys}"
+                                            data-fixable="{allFixableJson}">
+                                        <f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:seo.fixAll" arguments="{0: totalFixableCount}" />
+                                    </button>
+                                </f:if>
+                            </div>
+
+                            <div class="row g-3 mb-3 align-items-stretch nst3ai-scan-cards">
+                                <f:for each="{scorePanels}" as="panel">
+                                    <div class="col-12 col-lg-4 d-flex">
+                                        <div class="card aiu-checklist h-100 d-flex flex-column w-100{f:if(condition: panel.locked, then: ' aiu-checklist--locked')}">
+                                            <div class="card-header">
+                                                <div class="card-header-body px-3 py-2 pt-3">
+                                                    <div class="mb-0 d-inline-flex align-items-center flex-wrap gap-1">
+                                                        <strong class="h4 mb-0 fw-bold">{panel.label}</strong>
+                                                        <span class="text-variant" aria-hidden="true">
+                                                            <core:icon identifier="actions-dot" size="small" alternativeMarkupIdentifier="inline" />
+                                                        </span>
+                                                        <span class="text-variant">{panel.sectionSubtitle}</span>
+                                                        <f:if condition="{panel.locked}">
+                                                            <f:then>
+                                                                <span class="badge badge-default">Premium</span>
+                                                            </f:then>
+                                                            <f:else>
+                                                                <span class="badge badge-warning">{panel.needsAttentionCount} to fix</span>
+                                                            </f:else>
+                                                        </f:if>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body border-bottom flex-grow-0 pt-0 nst3ai-scan-panel__summary">
+                                                <f:if condition="{panel.locked}">
+                                                    <p class="nst3ai-scan-panel__lead">{panel.lockedLead}</p>
+                                                    <div class="nst3ai-scan-panel__sizer" aria-hidden="true">
+                                                        <p class="mb-1">
+                                                            <strong class="h2">100/100</strong>
+                                                        </p>
+                                                        <div class="progress mb-2" style="height: 6px;"></div>
+                                                        <p class="mb-0 d-inline-flex align-items-center flex-wrap gap-1">
+                                                            3 of 3 checks passed
+                                                            <span class="text-variant">
+                                                                <core:icon identifier="actions-dot" size="small" alternativeMarkupIdentifier="inline" />
+                                                            </span>
+                                                            target 80+
+                                                        </p>
+                                                    </div>
+                                                </f:if>
+                                                <f:if condition="!{panel.locked}">
+                                                    <p class="mb-1">
+                                                        <strong class="h2 {panel.colorClass}">{panel.scoreLabel}</strong>
+                                                    </p>
+                                                    <div class="progress mb-2" style="height: 6px;">
+                                                        <div class="progress-bar {panel.barClass}" style="width: {panel.barWidth}%;" role="progressbar"></div>
+                                                    </div>
+                                                    <p class="mb-0 mt-auto d-inline-flex align-items-center flex-wrap gap-1">
+                                                        {panel.passCount} of {panel.totalCount} checks passed
+                                                        <span class="text-variant" aria-hidden="true">
+                                                            <core:icon identifier="actions-dot" size="small" alternativeMarkupIdentifier="inline" />
+                                                        </span>
+                                                        target 80+
+                                                    </p>
+                                                </f:if>
+                                            </div>
+                                            <ul class="list-group list-group-flush flex-grow-1">
+                                                <f:for each="{panel.checklistItems}" as="item">
+                                                    <li class="list-group-item d-flex align-items-center gap-3 py-3 aiu-checklist__item">
+                                                        <span class="aiu-checklist__ico badge {item.badgeClass}">
+                                                            <core:icon identifier="{item.iconIdentifier}" size="small" alternativeMarkupIdentifier="inline" />
+                                                        </span>
+                                                        <div class="aiu-checklist__item-text min-w-0 flex-grow-1">
+                                                            <div class="aiu-checklist__item-title h4 mb-0">{item.label}</div>
+                                                            <div class="aiu-checklist__item-desc text-variant mt-1 mb-0">{item.note}</div>
+                                                        </div>
+                                                        <f:if condition="{item.fixable}">
+                                                            <button type="button"
+                                                                    class="btn btn-success btn-sm aiu-checklist__cta flex-shrink-0"
+                                                                    title="Fix with AI Agent"
+                                                                    data-nst3ai-free-fix-check="1"
+                                                                    data-label="{item.label}"
+                                                                    data-note="{item.note}"
+                                                                    data-field-key="{item.fieldKey}"
+                                                                    data-page-id="{pageId}">
+                                                                Fix
+                                                            </button>
+                                                        </f:if>
+                                                        <f:if condition="{item.locked}">
+                                                            <a class="btn btn-default btn-sm aiu-checklist__cta flex-shrink-0" href="{upgradeProductUrl}">
+                                                                Upgrade to Premium
+                                                            </a>
+                                                        </f:if>
+                                                    </li>
+                                                </f:for>
+                                            </ul>
+                                            <div class="card-body mt-auto flex-grow-0 nst3ai-scan-panel__footer">
+                                                <f:if condition="{panel.locked}">
+                                                    <f:then>
+                                                        <f:if condition="{panel.footerHref}">
+                                                            <a class="btn btn-default w-100" href="{panel.footerHref}">{panel.footerLabel}</a>
+                                                        </f:if>
+                                                    </f:then>
+                                                    <f:else if="{panel.fixableCount} > 0">
+                                                        <button type="button"
+                                                                class="btn btn-primary w-100"
+                                                                data-nst3ai-free-fix-row="1"
+                                                                data-page-id="{pageId}"
+                                                                data-field-keys="{panel.fixableFieldKeys}"
+                                                                data-fixable="{panel.fixableJson}">
+                                                            Fix {panel.fixableCount} with AI Agent
+                                                        </button>
+                                                    </f:else>
+                                                </f:if>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </f:for>
+                            </div>
+
+                            <div class="callout callout-info mb-3">
+                                <div class="callout-icon">
+                                    <core:icon identifier="actions-info-circle" size="medium" />
+                                </div>
+                                <div class="callout-content flex-grow-1">
+                                    <div class="callout-body">
+                                        <p class="mb-0"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:seo.fixHint" arguments="{0: pageModulePath}" /></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">
+                                <strong>Mass SEO</strong>, <strong>scores</strong>, <strong>schema</strong>, <strong>social meta</strong>, <strong>page creation</strong>, <strong>blogs</strong>, <strong>news</strong>, <strong>translation</strong> and <strong>AI image generation</strong> are part of <strong>T3AI Premium</strong>.
+                                <a class="btn btn-default btn-sm" href="{upgradeProductUrl}">Upgrade to Premium</a>
+                            </p>
+                        </f:if>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</f:section>
+</html>

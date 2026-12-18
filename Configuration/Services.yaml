@@ -4,8 +4,47 @@ services:
     autoconfigure: true
     public: false
 
+  NITSAN\NsT3Ai\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Domain/Model/*'
+      - '../Classes/Mcp/Tool/*'
+      # Explicit ctor wiring lives in Services.php (array args).
+      - '../Classes/Service/NsT3AiContentService.php'
+      - '../Classes/Controller/T3AiController.php'
+
+  NITSAN\NsT3Ai\Service\Ai\T3AiCompletionGateway:
+    public: true
+
+  NITSAN\NsT3Ai\Service\Ai\FreeRtePromptRegistry:
+    public: true
+
+  NITSAN\NsT3Ai\Service\Free\FreeSeoReportBuilder:
+    public: true
+
+  NITSAN\NsT3Ai\Mcp\Service\FreeSeoAgentService:
+    public: true
+
+  NITSAN\NsT3Ai\Controller\FreeFeatureAjaxController:
+    public: true
+
+  NITSAN\NsT3Ai\Controller\AiAssistantController:
+    public: true
+
+  NITSAN\NsT3Ai\Backend\PremiumStrip:
+    public: true
+
+  NITSAN\NsT3Ai\Backend\PageLayoutHeaderV12:
+    public: true
+
+  # Must keep mcp.tool — agent catalog / slash commands read only tagged tools.
+  NITSAN\NsT3Ai\Mcp\Tool\:
+    resource: '../Classes/Mcp/Tool/*'
+    public: true
+    tags: ['mcp.tool']
+
   NITSAN\NsT3Ai\Backend\Listener\ModifyPageLayoutContent:
     tags:
       - name: event.listener
-        identifier: 'nitsan/openai/modify-page-module-content'
+        identifier: 'nitsan/nst3ai/modify-page-module-content'
         event: TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent

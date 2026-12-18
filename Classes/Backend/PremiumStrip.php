@@ -12,7 +12,8 @@ use TYPO3\CMS\Core\Localization\LanguageService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * Premium strip with a free-trial link to the ns_license module.
+ * Premium upgrade callout with a free-trial link to T3Planet Shop (ns_license module).
+ * Uses TYPO3 core backend callout markup.
  */
 final class PremiumStrip
 {
@@ -23,31 +24,45 @@ final class PremiumStrip
     private const LANGUAGE_FILE = 'LLL:EXT:ns_t3ai/Resources/Private/Language/locallang.xlf:';
 
     /**
-     * Returns an empty string when ns_license (and with it the trial route) is not available.
+     * Backend upgrade URL used by the strip and Free "Upgrade to Pro" CTAs
+     * (T3Planet Shop). Empty when ns_license (and the trial route) is not available.
      */
-    public function render(): string
+    public function trialUrl(): string
     {
         try {
-            $trialUrl = (string)GeneralUtility::makeInstance(UriBuilder::class)
+            return (string)GeneralUtility::makeInstance(UriBuilder::class)
                 ->buildUriFromRoute(self::LICENSE_MODULE_ROUTE, ['trial' => 'ns_t3ai'])
                 . self::LICENSE_FREE_SECTION_ANCHOR;
         } catch (RouteNotFoundException) {
             return '';
         }
+    }
+
+    /**
+     * Returns an empty string when ns_license (and with it the trial route) is not available.
+     */
+    public function render(): string
+    {
+        $trialUrl = $this->trialUrl();
+        if ($trialUrl === '') {
+            return '';
+        }
 
         $iconSize = enum_exists(IconSize::class) ? IconSize::SMALL : 'small';
-        $icon = GeneralUtility::makeInstance(IconFactory::class)->getIcon('actions-rocket', $iconSize)->render();
+        $icon = GeneralUtility::makeInstance(IconFactory::class)->getIcon('actions-info-circle', $iconSize)->render();
 
-        return '<div class="ns-t3ai-premium-strip d-flex flex-wrap align-items-center justify-content-between gap-3">'
-            . '<div class="d-flex align-items-center gap-3">'
-            . '<span class="ns-t3ai-premium-strip-icon">' . $icon . '</span>'
-            . '<div>'
-            . '<div class="ns-t3ai-premium-strip-headline">' . $this->translate('premium.strip.headline') . '</div>'
-            . '<div class="ns-t3ai-premium-strip-description">' . $this->translate('premium.strip.description') . '</div>'
+        return '<div class="callout callout-info ns-t3ai-premium-callout mb-3" role="status">'
+            . '<div class="callout-icon">' . $icon . '</div>'
+            . '<div class="callout-content">'
+            . '<div class="callout-title">' . $this->translate('premium.strip.headline') . '</div>'
+            . '<div class="callout-body">'
+            . '<p class="mb-0">' . $this->translate('premium.strip.description') . '</p>'
             . '</div>'
             . '</div>'
-            . '<a href="' . htmlspecialchars($trialUrl) . '" class="btn btn-primary">'
-            . $this->translate('premium.strip.trial') . ' <span aria-hidden="true">&rarr;</span></a>'
+            . '<div class="ns-t3ai-premium-callout__action">'
+            . '<a href="' . htmlspecialchars($trialUrl) . '" class="btn btn-default">'
+            . $this->translate('premium.strip.trial') . '</a>'
+            . '</div>'
             . '</div>';
     }
 

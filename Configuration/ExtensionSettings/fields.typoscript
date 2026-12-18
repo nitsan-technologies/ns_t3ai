@@ -1,0 +1,17 @@
+# cat=seo//00; type=options[default=Default]; label=LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:featureProvider.seo
+defaultProviderForSeo = default
+
+#cat=seo//10; type=options[Professional = Act as an SEO expert and write five an optimized title tag for a web page about [Content] , Optimized = Act as an SEO expert and write five an optimized title tag for a web page about [Content] the title tag should not exceed 60 characters in length, Catchy = Act as an SEO expert and write five an optimized and catchy with user friendly tone title tag for a web page about [Content] the title tag should not exceed 60 characters in length]; label=LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:openAiPromptPrefixPageTitle
+openAiPromptPrefixPageTitle = Act as an SEO expert and write five an optimized title tag for a web page about [Content]
+
+#cat=seo//20; type=options[Professional = Act as an SEO expert and write five meta descriptions for a web page about [Content] , Optimized = Act as an SEO expert and write five meta descriptions under 160 characters for a web page about [Content] , Catchy = Act as an SEO expert and write five catchy meta descriptions for a web page about [Content]]; label=LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:openAiPromptPrefixDescription
+openAiPromptPrefixDescription = Act as an SEO expert and write five meta descriptions for a web page about [Content]
+
+#cat=seo//30; type=options[Professional = Act as an SEO expert and write five comma-separated keyword sets for a web page about [Content] , Focused = Act as an SEO expert and write five focused keyword sets for a web page about [Content]]; label=LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:openAiPromptPrefixKeywords
+openAiPromptPrefixKeywords = Act as an SEO expert and write five comma-separated keyword sets for a web page about [Content]
+
+# cat=content//00; type=options[default=Default]; label=LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:featureProvider.content
+defaultProviderForContent = default
+
+#cat=ai image//10; type=string; label=LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:pixabayAccessKey
+pixabayAccessKey =

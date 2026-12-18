@@ -1,12 +1,7 @@
 <?php
 
-defined('TYPO3_MODE') || defined('TYPO3') || die();
+declare(strict_types=1);
 
-(static function (): void {
-    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::registerPageTSConfigFile(
-        'ns_t3ai',
-        'Configuration/TSconfig/Page/rte_preset.tsconfig',
-        'NS T3Ai :: Config RTE Preset'
-    );
-})();
+defined('TYPO3') or die();
 
+// Intentionally empty: Free page TCA adaptations live in pages_free_tca.php.

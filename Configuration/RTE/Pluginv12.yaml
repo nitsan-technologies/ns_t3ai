@@ -7,6 +7,38 @@ editor:
   config:
     importModules:
       - { module: '@nitsan/nst3ai/pluginv12.js', exports: ['T3Ai'] }
+      - { module: '@nitsan/nst3ai/t3ai-commands-free.js', exports: ['T3AiCommandsFree'] }
+      - { module: '@nitsan/nst3ai/t3ai-assistance-free.js', exports: ['T3AiAssistanceFree'] }
     toolbar:
       items:
-        - t3ai
+        - style
+        - heading
+        - '|'
+        - bold
+        - italic
+        - subscript
+        - superscript
+        - softhyphen
+        - '|'
+        - bulletedList
+        - numberedList
+        - blockQuote
+        - alignment
+        - '|'
+        - findAndReplace
+        - link
+        - '|'
+        - removeFormat
+        - undo
+        - redo
+        - '|'
+        - insertTable
+        - '|'
+        - specialCharacters
+        - '|'
+        - T3Ai
+        - t3aicommandsfree
+        - t3aiassistancefree
+        - '|'
+        - horizontalLine
+        - sourceEditing
