@@ -1,36 +1,37 @@
 <?php
+
+declare(strict_types=1);
+
 namespace NITSAN\NsT3Ai\Backend\Listener;
-use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
+
 use NITSAN\NsT3Ai\Backend\PageLayoutHeaderV12;
 use NITSAN\NsT3Ai\Backend\PremiumStrip;
+use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Core\Page\PageRenderer;
 
-class ModifyPageLayoutContent {
+final class ModifyPageLayoutContent
+{
+    public function __construct(
+        private readonly PageLayoutHeaderV12 $pageLayoutHeader,
+        private readonly PremiumStrip $premiumStrip,
+        private readonly PageRenderer $pageRenderer,
+    ) {}
 
-    protected PageLayoutHeaderV12 $pageLayoutHeader;
-
-    protected PremiumStrip $premiumStrip;
-
-    protected PageRenderer $pageRenderer;
-
-    public function __construct(PageLayoutHeaderV12 $pageLayoutHeader, PremiumStrip $premiumStrip, PageRenderer $pageRenderer)
+    public function __invoke(ModifyPageLayoutContentEvent $event): void
     {
-        $this->pageLayoutHeader = $pageLayoutHeader;
-        $this->premiumStrip = $premiumStrip;
-        $this->pageRenderer = $pageRenderer;
-    }
+        $header = $this->pageLayoutHeader->render($event->getRequest());
+        $premiumStrip = $this->premiumStrip->render();
 
-    public function __invoke(ModifyPageLayoutContentEvent $event)
-    {
-        $request = $event->getRequest();
-        $content = $this->pageLayoutHeader->render($request);
-        if ($content !== '') {
-            $premiumStrip = $this->premiumStrip->render();
-            if ($premiumStrip !== '') {
-                $this->pageRenderer->addCssFile(PremiumStrip::STYLESHEET);
-                $content = $premiumStrip . $content;
-            }
+        // Always show the Free upgrade callout on Layout when ns_license is available,
+        // even if SEO header is empty (e.g. no page selected).
+        if ($premiumStrip === '' && $header === '') {
+            return;
         }
-        $event->addHeaderContent($content);
+
+        if ($premiumStrip !== '') {
+            $this->pageRenderer->addCssFile(PremiumStrip::STYLESHEET);
+        }
+
+        $event->addHeaderContent($premiumStrip . $header);
     }
 }

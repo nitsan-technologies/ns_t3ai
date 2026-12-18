@@ -1,162 +1,177 @@
-
 import AjaxRequest from "@typo3/core/ajax/ajax-request.js";
 import Notification from "@typo3/backend/notification.js";
-import Icons from "@typo3/backend/icons.js";
 
-addEventListener();
-
-function addEventListener() {
-    document.querySelectorAll('.ns-t3ai-seo-generation-btn').forEach(function (button) {
-        button.addEventListener("click", function (ev) {
-            ev.preventDefault();
-            if (button !== null) {
-                button.disabled = true;
-
-                Icons.getIcon('spinner-circle-light', Icons.sizes.large).then(function (markup) {
-                    document.getElementById('ns-t3ai__loader').innerHTML = markup;
-                    document.getElementById('ns-t3ai__loader').classList.add('ns-show-overlay');
-                });
-            }
-            let pageId = parseInt(this.getAttribute('data-page-id'));
-            let fieldName = this.getAttribute('data-field-name');
-            sendAjaxRequest(pageId, fieldName, button);
-        });
-    });
-}
-
-/**
- *
- * @param {int} pageId
- * @param {string} fieldName
- * @param {object} button
- */
-function sendAjaxRequest(pageId, fieldName, button) {
-    Notification.info(TYPO3.lang['NsT3Ai.request.send'], TYPO3.lang['NsT3Ai.generating'], 8);
-    var keyword = '';
-    if (document.getElementById('topic_keyword')) {
-        keyword = document.getElementById('topic_keyword').value
+const ajaxErrorMessage = async (error, fallback) => {
+  if (error && typeof error.resolve === 'function') {
+    try {
+      const body = await error.resolve();
+      if (body && typeof body === 'object') {
+        const text = body.error || body.message;
+        if (typeof text === 'string' && text.trim() !== '') {
+          return text.trim();
+        }
+      }
+    } catch (_error) {
+      // Not JSON — use the fallback.
     }
-    new AjaxRequest(TYPO3.settings.ajaxUrls[fieldName + '_generation'])
-        .post(
-            {
-                pageId: pageId,
-                prompt: document.getElementById(fieldName + '_prompt').value,
-                fieldName: fieldName,
-                topicKeyword: keyword
-            }
-        )
-        .then(async function (response) {
-            const resolved = await response.resolve();
-            const responseBody = typeof resolved === 'string' ? JSON.parse(resolved) : resolved;
-            if (responseBody.error) {
-                Notification.error(TYPO3.lang['NsT3Ai.error'], responseBody.error);
-            } else {
-                handleResponse(pageId, fieldName, responseBody)
-                Notification.success(TYPO3.lang['NsT3Ai.generated.success'], TYPO3.lang['NsT3Ai.generated.success.message'], 8);
-            }
-        })
-        .catch((error) => {
-            const message = (error && error.message) ? error.message : TYPO3.lang['NsT3Ai.error'];
-            Notification.error(TYPO3.lang['NsT3Ai.error'], String(message));
-        })
-        .finally(() => {
-            button.disabled = false;
-            document.getElementById('ns-t3ai__loader').innerHTML = '';
-            document.getElementById('ns-t3ai__loader').classList.remove('ns-show-overlay');
-        });
-}
+  }
+  if (error instanceof Error && error.message) {
+    return error.message;
+  }
+  return fallback;
+};
 
-/**
- *
- * @param {int} pageId
- * @param {string} fieldName
- * @param {object} responseBody
- */
-function handleResponse(pageId, fieldName, responseBody) {
-    document.querySelector('#nav_' + fieldName).innerHTML = responseBody.output;
-    document.querySelector('.ns-t3ai-seo-set-btn').style.display = 'block';
+const setButtonBusy = (button, busy) => {
+  if (!(button instanceof HTMLButtonElement)) {
+    return;
+  }
+  button.disabled = busy;
+  button.setAttribute('aria-busy', busy ? 'true' : 'false');
+};
 
-    document.querySelectorAll('.ns-t3ai-seo-set-btn').forEach(function (button) {
-        button.addEventListener("click", function (ev) {
-            ev.preventDefault();
-            let pageId = parseInt(this.getAttribute('data-page-id'));
-            let fieldName = this.getAttribute('data-field-name');
-            let selectedText;
-            const ele = document.getElementsByName('generatedseo_titleSuggestions');
-            for (let i = 0; i < ele.length; i++) {
-                if (ele[i].type === "radio") {
-                    if (ele[i].checked) {
-                        selectedText = ele[i].value;
-                    }
-                }
-            }
-            sendSaveRequest(pageId, fieldName, selectedText);
-        });
-    });
-}
-/**
- *
- * @param {int} pageId
- * @param {string} fieldName
- * @param {string} suggestion
- */
-function sendSaveRequest(pageId, fieldName, suggestion) {
-    Notification.info(TYPO3.lang['NsT3Ai.request.send'], TYPO3.lang['NsT3Ai.generating'], 50);
-    new AjaxRequest(TYPO3.settings.ajaxUrls['save_request'])
-        .post(
-            {
-                pageId: pageId,
-                fieldName: fieldName,
-                suggestion: suggestion,
-            }
-        )
-        .then(async function (response) {
-            const resolved = await response.resolve();
-            const responseBody = JSON.parse(resolved);
-            if (responseBody.error) {
-                Notification.error(TYPO3.lang['NsT3Ai.error'], responseBody.error);
-            } else {
-                Notification.success(TYPO3.lang['NsT3Ai.generated.success'], TYPO3.lang['NsT3Ai.generated.success.message'], 8);
-                document.querySelector('.ns-t3ai__seo').style.display = 'none';
-                location.reload();
-                document.querySelector('.ns-t3ai-seo-set-btn').style.display = 'none';
-            }
-        })
-        .catch((error) => {
-            Notification.error(TYPO3.lang['NsT3Ai.error'], error);
-        });
-}
-
-// Top 2 Tabs Button changes Code here
-const tabButtons = document.querySelectorAll('.ns-t3ai__btn-top');
-function toggleTab(tabId) {
-    const content = document.getElementById(tabId);
-    const activeButton = document.querySelector(`[ns-data-target="${tabId}"]`);
-
-    if (content.classList.contains('active-tab')) {
-        content.classList.remove('active-tab');
-        activeButton.classList.remove('active');
-    } else {
-        const contentSections = document.querySelectorAll('.ns-t3ai--content');
-        contentSections.forEach((section) => {
-            section.classList.remove('active-tab');
-        });
-        content.classList.add('active-tab');
-        activeButton.classList.add('active');
-
-        const tabButtons = document.querySelectorAll('.ns-t3ai__btn-top');
-        tabButtons.forEach((button) => {
-            if (button !== activeButton) {
-                button.classList.remove('active');
-            }
-        });
+document.addEventListener('click', (event) => {
+  const seoToggle = event.target.closest('.ns-t3ai__btn-seo');
+  if (seoToggle) {
+    event.preventDefault();
+    const panel = document.getElementById(seoToggle.getAttribute('ns-data-target') || '');
+    if (!panel) {
+      return;
     }
-}
-
-tabButtons.forEach((button) => {
-    button.addEventListener('click', function () {
-        const tabContentId = button.getAttribute('ns-data-target');
-        toggleTab(tabContentId);
+    const open = panel.classList.toggle('active-tab');
+    seoToggle.classList.toggle('active', open);
+    return;
+  }
+  const tabLink = event.target.closest('.ns-t3ai__seo .nav-tabs .nav-link');
+  if (tabLink) {
+    const target = tabLink.getAttribute('data-typo3-tab') || tabLink.getAttribute('data-bs-target') || '';
+    const pane = target ? document.getElementById(target.replace(/^#/, '')) : null;
+    pane?.closest('.tab-content')?.querySelectorAll(':scope > .tab-pane').forEach((item) => {
+      const on = item === pane;
+      item.classList.toggle('active', on);
+      item.classList.toggle('show', on);
+      item.classList.remove('fade');
     });
+  }
+  const genBtn = event.target.closest('.ns-t3ai-seo-generation-btn');
+  if (genBtn) {
+    event.preventDefault();
+    sendAjaxRequest(
+      genBtn.getAttribute('data-page-id'),
+      genBtn.getAttribute('data-field-name'),
+      genBtn
+    );
+    return;
+  }
+  const setBtn = event.target.closest('.ns-t3ai-seo-set-btn');
+  if (setBtn) {
+    event.preventDefault();
+    const fieldName = setBtn.getAttribute('data-field-name');
+    const pageId = setBtn.getAttribute('data-page-id');
+    const radios = document.getElementsByName('generated' + fieldName + 'Suggestions');
+    let selectedText = '';
+    for (const radio of radios) {
+      if (radio.checked) {
+        selectedText = radio.value;
+        break;
+      }
+    }
+    if (!selectedText && fieldName === 'keywords') {
+      const boxes = document.getElementsByName('keywordSuggestions');
+      const picked = [];
+      for (const box of boxes) {
+        if (box.checked && box.value) {
+          picked.push(box.value);
+        }
+      }
+      selectedText = picked.join(', ');
+    }
+    if (!selectedText) {
+      Notification.warning('T3AI', 'Select a suggestion first.');
+      return;
+    }
+    sendSaveRequest(pageId, fieldName, selectedText, setBtn);
+  }
 });
-// Top 2 Tabs Button changes Code here
+
+function sendAjaxRequest(pageId, fieldName, button) {
+  const routeKey = fieldName + '_generation';
+  const url = TYPO3.settings.ajaxUrls[routeKey];
+  if (!url) {
+    Notification.error('T3AI', 'Missing AJAX route: ' + routeKey);
+    return;
+  }
+  setButtonBusy(button, true);
+  new AjaxRequest(url)
+    .post({
+      pageId: pageId,
+      prompt: document.getElementById(fieldName + '_prompt')?.value || '',
+      fieldName: fieldName,
+    })
+    .then(async (response) => {
+      handleResponse(pageId, fieldName, parseJsonBody(await response.resolve()));
+    })
+    .catch(async (error) => {
+      Notification.error('T3AI', await ajaxErrorMessage(error, 'Generation failed.'));
+    })
+    .finally(() => { setButtonBusy(button, false); });
+}
+
+function parseJsonBody(resolved) {
+  if (resolved && typeof resolved === 'object') {
+    return resolved;
+  }
+  if (typeof resolved === 'string' && resolved.trim() !== '') {
+    try {
+      return JSON.parse(resolved);
+    } catch (error) {
+      return null;
+    }
+  }
+  return null;
+}
+
+function handleResponse(pageId, fieldName, responseBody) {
+  if (!responseBody?.success) {
+    Notification.error('T3AI', responseBody?.error || 'Generation failed.');
+    return;
+  }
+  const nav = document.querySelector('#nav_' + fieldName);
+  if (nav) {
+    nav.innerHTML = responseBody.output;
+  }
+  document.querySelectorAll('.ns-t3ai-seo-set-btn[data-field-name="' + fieldName + '"]').forEach((btn) => {
+    btn.style.display = '';
+  });
+}
+
+function savedFieldMessage(fieldName) {
+  const labels = {
+    keywords: ['seo.saved.keywords', 'Keywords saved.'],
+    seo_title: ['seo.saved.title', 'SEO title saved.'],
+    description: ['seo.saved.description', 'Meta description saved.'],
+  };
+  const entry = labels[fieldName];
+  if (!entry) {
+    return 'Saved.';
+  }
+  const translated = TYPO3?.lang?.[entry[0]];
+  return typeof translated === 'string' && translated.trim() !== '' ? translated : entry[1];
+}
+
+function sendSaveRequest(pageId, fieldName, suggestion, button) {
+  setButtonBusy(button, true);
+  new AjaxRequest(TYPO3.settings.ajaxUrls.save_request)
+    .post({ pageId, fieldName, suggestion })
+    .then(async (response) => {
+      const body = parseJsonBody(await response.resolve());
+      if (body?.success) {
+        Notification.success('T3AI', savedFieldMessage(fieldName));
+      } else {
+        Notification.error('T3AI', body?.error || 'Save failed.');
+      }
+    })
+    .catch(async (error) => {
+      Notification.error('T3AI', await ajaxErrorMessage(error, 'Save failed.'));
+    })
+    .finally(() => { setButtonBusy(button, false); });
+}

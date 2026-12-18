@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf">
+		<body>
+			<trans-unit id="module.pageAi"><source>AI Assistant</source></trans-unit>
+			<trans-unit id="mlang_tabs_tab"><source>AI Assistant</source></trans-unit>
+			<trans-unit id="mlang_labels_tablabel"><source>AI Assistant</source></trans-unit>
+			<trans-unit id="mlang_labels_tabdescr"><source>Free AI SEO and writing help</source></trans-unit>
+			<trans-unit id="tab.seo"><source>SEO</source></trans-unit>
+			<trans-unit id="tab.premium"><source>Explore T3AI Premium</source></trans-unit>
+			<trans-unit id="action.upgradeToPro"><source>Upgrade to Premium</source></trans-unit>
+			<trans-unit id="seo.title"><source>SEO</source></trans-unit>
+			<trans-unit id="seo.intro"><source>Free SEO checks for the selected page. SEO title, meta description and keywords open on %s.</source></trans-unit>
+			<trans-unit id="seo.selectPage.title"><source>Select a page</source></trans-unit>
+			<trans-unit id="seo.selectPage.body"><source>Choose a page in the tree to see Free SEO checks.</source></trans-unit>
+			<trans-unit id="seo.forbidden.title"><source>Page not available</source></trans-unit>
+			<trans-unit id="seo.forbidden.body"><source>You cannot view SEO checks for this page.</source></trans-unit>
+			<trans-unit id="seo.askAgent"><source>Ask AI Agent</source></trans-unit>
+			<trans-unit id="seo.fixAll"><source>Fix all %s with AI Agent</source></trans-unit>
+			<trans-unit id="seo.fixHint"><source>Fix opens Ask AI Agent with that Free SEO finding. You can also set the SEO title, meta description and keywords on %s.</source></trans-unit>
+			<trans-unit id="seo.premiumNote"><source>Mass SEO, scores, schema, social meta, page creation, blogs, news, translation and AI image generation are part of T3AI Premium.</source></trans-unit>
+			<trans-unit id="premium.title"><source>Explore T3AI Premium</source></trans-unit>
+			<trans-unit id="premium.intro"><source>You are using T3AI Free. Premium unlocks advanced AI workflows for TYPO3.</source></trans-unit>
+			<trans-unit id="premium.docs.link"><source>Documentation</source></trans-unit>
+		</body>
+	</file>
+</xliff>

@@ -10,42 +10,47 @@
                 <f:translate key="page.seo" extensionName="NsT3ai"/>
             </a>
         </div>
-        <!-- SEO Content -->
-        <div class="ns-t3ai--content ns-t3ai__seo ns-t3ai-hidden" id="ns-t3ai__content1" >
+        <div class="ns-t3ai--content ns-t3ai__seo ns-t3ai-hidden" id="ns-t3ai__content1">
             <div class="row">
-                <div class="col-md-12 col-lg-12">
-                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                        <a href="javascript:;" class="nav-link active" id="ns_seo_title" data-bs-toggle="tab"
-                           data-bs-target="#ns_content_seo_title">
-                            <f:translate key="page.seoMetadata" extensionName="NsT3ai" />
+                <div class="col-md-12">
+                    <p class="text-muted mb-2 ns-t3ai-contextual-cta">
+                        <f:translate key="upgrade.contextual.seo" extensionName="NsT3ai"/>
+                        <a href="{upgradeProductUrl}"><f:translate key="upgrade.contextual.seo.link" extensionName="NsT3ai"/></a>
+                    </p>
+                    <div class="nav nav-tabs" role="tablist">
+                        <a href="javascript:;" class="nav-link active" data-bs-toggle="tab" data-bs-target="#ns_content_seo_title">
+                            <f:translate key="page.title" extensionName="NsT3ai"/>
+                        </a>
+                        <a href="javascript:;" class="nav-link" data-bs-toggle="tab" data-bs-target="#ns_content_description">
+                            <f:translate key="page.description" extensionName="NsT3ai"/>
+                        </a>
+                        <a href="javascript:;" class="nav-link" data-bs-toggle="tab" data-bs-target="#ns_content_keywords">
+                            <f:translate key="page.keywords" extensionName="NsT3ai"/>
                         </a>
                     </div>
-
-                    <div class="tab-content" id="ns-t3ai-nav-tabContent">
-                        <div class="tab-pane fade active show" id="ns_content_seo_title" role="tabpanel"
-                             aria-labelledby="ns_seo_title">
-                            <div class="row">
-                                <div class="col-lg-6">
-                                    <div class="ns-t3ai__seo-title">
-                                        <label><f:translate key="page.title" extensionName="NsT3ai"/></label>
-                                        <div class="ns-t3ai__seo-title-ddr">
-                                            <f:render section="prompt" arguments="{prompts: pageTitlePrompts, fieldName: 'seo_title', pageId: pageId, versionNum: version}" />
-                                        </div>
-                                        <div id="nav_seo_title"></div>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active show" id="ns_content_seo_title">
+                            <f:render section="prompt" arguments="{prompts: pageTitlePrompts, fieldName: 'seo_title', pageId: pageId, versionNum: version}"/>
+                            <div id="nav_seo_title"></div>
+                            <button class="mb-3 mt-1 btn btn-primary ns-t3ai-seo-set-btn" style="display:none;" data-page-id="{pageId}" data-field-name="seo_title">
+                                <f:translate key="seo.button.set" extensionName="NsT3ai"/>
+                            </button>
+                        </div>
+                        <div class="tab-pane" id="ns_content_description">
+                            <f:render section="prompt" arguments="{prompts: descriptionPrompts, fieldName: 'description', pageId: pageId, versionNum: version}"/>
+                            <div id="nav_description"></div>
+                            <button class="mb-3 mt-1 btn btn-primary ns-t3ai-seo-set-btn" style="display:none;" data-page-id="{pageId}" data-field-name="description">
+                                <f:translate key="seo.button.set" extensionName="NsT3ai"/>
+                            </button>
+                        </div>
+                        <div class="tab-pane" id="ns_content_keywords">
+                            <f:render section="prompt" arguments="{prompts: keywordsPrompts, fieldName: 'keywords', pageId: pageId, versionNum: version}"/>
+                            <div id="nav_keywords"></div>
+                            <button class="mb-3 mt-1 btn btn-primary ns-t3ai-seo-set-btn" style="display:none;" data-page-id="{pageId}" data-field-name="keywords">
+                                <f:translate key="seo.button.set" extensionName="NsT3ai"/>
+                            </button>
                         </div>
                     </div>
-                    <button class="mb-3 mt-1 btn btn-primary ns-t3ai-seo-set-btn" style="display:none;" data-page-id="{pageId}"
-                    data-field-name="seo_title">
-                        <span class="icon icon-size-small icon-state-default">
-                            <span class="icon-markup">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M10.7 1H1.5c-.3 0-.5.2-.5.5v13c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V5.4c0-.5-.2-1-.6-1.4L12 1.6c-.3-.4-.8-.6-1.3-.6zM7.3 2h1.5c.1 0 .2.1.2.3v2.5c0 .1-.1.2-.2.2H7.3c-.2 0-.3-.1-.3-.2V2.3c0-.2.1-.3.3-.3zM11 14H5v-3.8c0-.1.1-.2.3-.2h5.5c.1 0 .3.1.3.3V14H11zm3 0h-2V9.5c0-.3-.2-.5-.5-.5h-7c-.3 0-.5.2-.5.5V14H2V2h2v3.5c0 .3.2.5.5.5h5c.3 0 .5-.2.5-.5V2h.8c.3 0 .5.1.7.3l1.9 2c.4.4.6.9.6 1.4V14z"/></g></svg>
-                            </span>
-                        </span>
-                        <f:translate key="seo.button.set" extensionName="NsT3ai" />
-                    </button>
                 </div>
             </div>
         </div>
@@ -54,32 +59,12 @@
 </section>
 
 <f:section name="prompt">
-    <f:if condition="{versionNum} >= 12">
-        <f:then>
-            <select id="{fieldName}_prompt" name="{fieldName}_prompt" class="form-select">
-                <option value="">{f:translate(key: 'global.prompt', extensionName: 'NsT3ai')}</option>
-                <f:for each="{prompts}" as="popmptValue" key="popmptLabel">
-                    <option value="{popmptValue}">{popmptLabel}</option>
-                </f:for>
-            </select>
-        </f:then>
-        <f:else>
-            <f:form.select id="{fieldName}_prompt" name="{fieldName}_prompt" class="form-select">
-                <f:form.select.option value="">{f:translate(key: 'global.prompt')}</f:form.select.option>
-                <f:for each="{prompts}" as="popmptValue" key="popmptLabel">
-                    <f:form.select.option value="{popmptValue}">{popmptLabel}</f:form.select.option>
-                </f:for>
-            </f:form.select>
-        </f:else>
-    </f:if>
+    <select id="{fieldName}_prompt" name="{fieldName}_prompt" class="form-select">
+        <f:for each="{prompts}" as="popmptValue" key="popmptLabel">
+            <option value="{popmptValue}">{popmptLabel}</option>
+        </f:for>
+    </select>
     <button class="btn btn-primary ns-t3ai-seo-generation-btn" type="button" data-page-id="{pageId}" data-field-name="{fieldName}">
-        <span class="icon icon-size-small icon-state-default">
-            <span class="icon-markup">
-                <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 16 16"><g fill="currentColor"><path d="M6.768 15H1.5a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 .5.5v5.47a5.779 5.779 0 0 0-1-.831V2H2v12h3.975c.227.362.493.698.793 1Zm-1.572-3H3v1h2.476a5.707 5.707 0 0 1-.28-1Zm-.018-2H3v1h2.1a5.87 5.87 0 0 1 .078-1Zm.735-2H3v1h2.44c.125-.35.285-.685.473-1Zm2.01-2H3v1h3.671a5.775 5.775 0 0 1 1.251-1ZM3 3h10v2H3V3Zm8 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM9.285 8.55l-.517-.86a4 4 0 0 1 6.248 3.307h.825c.14 0 .226.161.151.285l-1.307 2.433a.175.175 0 0 1-.304 0l-1.357-2.433c-.075-.124.011-.284.151-.284h.84a3 3 0 0 0-4.73-2.449ZM11.024 14c.645 0 1.218-.203 1.707-.55l.517.86A4 4 0 0 1 7 11.002h-.817c-.14 0-.226-.161-.152-.285l1.3-2.433a.175.175 0 0 1 .304 0l1.316 2.433c.074.124-.012.284-.152.284H8C8.001 12.658 9.368 14 11.024 14Z"/></g></svg>
-            </span>
-        </span>
+        <f:translate key="seo.button.generate" extensionName="NsT3ai"/>
     </button>
-    <div class="response-section"></div>
 </f:section>
-
-</html>

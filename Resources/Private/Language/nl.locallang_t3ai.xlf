@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="nl" original="EXT:ns_t3ai/Resources/Private/Language/locallang_t3ai.xlf" datatype="plaintext" date="2024-07-11T15:19:39+02:00" product-name="ns_t3ai">
+    <header/>
+    <body>
+    
+      <trans-unit id="module.pageAi">
+        <source>AI Assistant</source>
+        <target>AI Assistant</target>
+      </trans-unit>
+
+    </body>
+  </file>
+</xliff>

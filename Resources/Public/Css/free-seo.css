@@ -1,0 +1,306 @@
+/* TYPO3 14 tabs add .active and never .show. Bootstrap .fade:not(.show) would hide the pane. */
+.ns-t3ai__seo .tab-pane {
+  display: none;
+  opacity: 1;
+}
+
+.ns-t3ai-contextual-cta a {
+  margin-inline-start: 0.35em;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.ns-t3ai__seo .tab-content,
+.ns-t3ai__seo .tab-pane {
+  overflow: visible;
+}
+
+.ns-t3ai__seo .tab-pane .form-select {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0;
+  border: 1px solid var(--typo3-input-border-color, var(--bs-border-color, #bbb));
+  background-color: var(--typo3-input-bg, var(--bs-body-bg, #fff));
+  box-shadow: none;
+}
+
+/* Style.css grays all .ns-t3ai__seo .btn-primary; keep Generate as TYPO3 primary. */
+.ns-t3ai__seo .ns-t3ai-seo-generation-btn.btn-primary {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  background-color: var(--bs-primary, #3085d6);
+  border-color: var(--bs-primary, #3085d6);
+  color: #fff;
+}
+
+.ns-t3ai__seo .ns-t3ai-seo-generation-btn.btn-primary:hover,
+.ns-t3ai__seo .ns-t3ai-seo-generation-btn.btn-primary:focus {
+  background-color: var(--bs-primary, #3085d6);
+  border-color: var(--bs-primary, #3085d6);
+  color: #fff;
+  filter: brightness(0.92);
+}
+
+.ns-t3ai__seo .tab-pane.active,
+.ns-t3ai__seo .tab-pane.show {
+  display: block;
+  opacity: 1;
+}
+
+/* Pro Scan Report panel chrome (same hooks as dashboard.css). */
+[data-nst3ai-scan-report] .aiu-checklist .list-group-item:last-child {
+  border-bottom: 1px solid var(--typo3-card-border-color, var(--aiu-border, var(--bs-border-color, #d0d0d0)));
+}
+
+[data-nst3ai-scan-report] .aiu-checklist.card {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-nst3ai-scan-report] .aiu-checklist > .list-group {
+  flex: 1 1 auto;
+}
+
+[data-nst3ai-scan-report] .nst3ai-scan-panel__footer {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+
+[data-nst3ai-scan-report] .aiu-checklist .aiu-checklist__cta {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding-inline: .5rem;
+  width: auto;
+}
+
+[data-nst3ai-scan-report] .aiu-checklist--locked {
+  opacity: 1;
+}
+
+[data-nst3ai-scan-report] .nst3ai-scan-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (min-width: 992px) {
+  [data-nst3ai-scan-report] .nst3ai-scan-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+[data-nst3ai-scan-report] .nst3ai-scan-cards > [class*="col-"] {
+  width: auto;
+  max-width: none;
+  padding: 0;
+}
+
+[data-nst3ai-scan-report] .nst3ai-scan-panel__summary {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  box-sizing: border-box;
+}
+
+[data-nst3ai-scan-report] .aiu-checklist--locked .nst3ai-scan-panel__summary {
+  display: grid;
+}
+
+[data-nst3ai-scan-report] .aiu-checklist--locked .nst3ai-scan-panel__summary > * {
+  grid-area: 1 / 1;
+}
+
+[data-nst3ai-scan-report] .nst3ai-scan-panel__sizer {
+  visibility: hidden;
+}
+
+[data-nst3ai-scan-report] .aiu-checklist--locked .nst3ai-scan-panel__lead {
+  align-self: start;
+}
+
+[data-nst3ai-scan-report] .nst3ai-scan-panel__lead {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--typo3-text-color-base, inherit);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Pixabay results: each card height follows its image (no stretched empty footer). */
+#t3ai-free-pixabay-result {
+  align-items: flex-start;
+}
+
+#t3ai-free-pixabay-result .t3ai-free-pixabay-card {
+  height: auto;
+  overflow: hidden;
+}
+
+#t3ai-free-pixabay-result .t3ai-free-pixabay-card .card-img-top {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  background: transparent;
+}
+
+#t3ai-free-pixabay-result .t3ai-free-pixabay-card .card-body {
+  flex: 0 0 auto;
+}
+
+/* Keyword chips wrap instead of clipping on one line. */
+.ns-t3ai__keywords-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ns-t3ai__keywords-wrapper .ns-t3ai__keywords {
+  max-width: 100%;
+}
+
+.ns-t3ai__keywords-wrapper .btn {
+  white-space: normal;
+  text-align: left;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+/* Optimize AI-SEO tabs: a real tab strip on TYPO3 13 and 14. */
+.ns-t3ai__seo .nav.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--typo3-component-border-color, #ccc);
+  background: transparent;
+}
+
+.ns-t3ai__seo .nav.nav-tabs > .nav-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit;
+}
+
+.ns-t3ai__seo .nav.nav-tabs > .nav-link.active {
+  border-bottom-color: var(--typo3-text-color-base, currentColor) !important;
+  font-weight: 600;
+  color: inherit;
+}
+
+.t3ai-module .nst3ai-premium-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.t3ai-module .nst3ai-premium-card > .card-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: .5rem;
+}
+
+.t3ai-module .nst3ai-premium-card > .card-header .card-icon,
+.t3ai-module .nst3ai-premium-card > .card-header .card-icon .icon {
+  float: none;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 0;
+  color: var(--typo3-text-color-base, currentColor);
+}
+
+.t3ai-module .nst3ai-premium-card > .card-header .card-icon svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  fill: currentColor;
+}
+
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__lock {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-self: center;
+  margin-inline-start: auto;
+  color: var(--typo3-text-color-base, currentColor);
+}
+
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__lock .icon,
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__lock svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__docs {
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
+  color: var(--bs-primary, #3085d6);
+  font-size: 1em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__docs span {
+  text-decoration: underline;
+  text-underline-offset: .12em;
+}
+
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__docs .icon,
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__docs .icon-size-small,
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__docs .icon-unify {
+  --icon-size: 1em;
+  --icon-color: currentColor;
+  width: 1em;
+  height: 1em;
+  font-size: 1em;
+  line-height: 1;
+}
+
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__docs .icon-markup,
+.t3ai-module .nst3ai-premium-card .nst3ai-premium-card__docs svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.t3ai-module .nst3ai-premium-card > .card-header .card-header-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.t3ai-module .nst3ai-premium-card > .card-body {
+  flex: 1 1 auto;
+}
+
+.t3ai-module .nst3ai-premium-card > .card-footer {
+  flex: 0 0 auto;
+  margin-top: auto;
+  background: transparent;
+  border-top: 0;
+}

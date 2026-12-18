@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="ns-t3ai-rte-command p-3">
+    <p class="text-muted"><f:translate key="upgrade.contextual.rte" extensionName="NsT3ai"/> <a href="https://t3planet.com/t3ai-typo3-extension" target="_blank" rel="noreferrer">Pro</a></p>
+    <label class="form-label">Command</label>
+    <select class="form-select" id="ns-t3ai-rte-command-select">
+        <f:for each="{rteGroup}" as="group">
+            <optgroup label="{group.title}">
+                <f:for each="{group.commands}" as="command">
+                    <option value="{command.prompt}">{command.title}</option>
+                </f:for>
+            </optgroup>
+        </f:for>
+    </select>
+    <button type="button" class="btn btn-primary mt-2" id="ns-t3ai-rte-command-run">Run</button>
+</div>
+</html>

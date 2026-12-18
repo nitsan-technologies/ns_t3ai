@@ -4,470 +4,352 @@ declare(strict_types=1);
 
 namespace NITSAN\NsT3Ai\Service;
 
-use GuzzleHttp\Exception\GuzzleException;
+use NITSAN\NsT3Ai\Service\Ai\T3AiCompletionGateway;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
-use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Exception;
-use TYPO3\CMS\Core\Exception\SiteNotFoundException;
-use TYPO3\CMS\Core\Http\RequestFactory;
-use TYPO3\CMS\Core\Routing\SiteMatcher;
-use TYPO3\CMS\Core\Routing\UnableToLinkToPageException;
-use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\Utility\VersionNumberUtility;
-use TYPO3\CMS\Core\View\ViewFactoryData;
-use TYPO3\CMS\Core\View\ViewFactoryInterface;
-use TYPO3\CMS\Extbase\Mvc\ExtbaseRequestParameters;
-use TYPO3\CMS\Extbase\Mvc\Request;
 use TYPO3\CMS\Extbase\Mvc\Web\Routing\UriBuilder;
-use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
-class NsT3AiContentService
+/**
+ * FREE_SLIM_T3AI — Free SEO / RTE / TCA content service (no Pro prompt DB / OpenAI client).
+ */
+final class NsT3AiContentService
 {
-    /**
-     * @var array
-     */
-    protected array $languages;
-    /**
-     * @var array
-     */
-    protected array $extConf;
-    /**
-     * @var PageRepository
-     */
-    protected PageRepository $pageRepository;
-    /**
-     * @var RequestFactory
-     */
-    protected RequestFactory $requestFactory;
-    /**
-     * @var SiteMatcher
-     */
-    protected SiteMatcher $siteMatcher;
-    /**
-     * @var UriBuilder
-     */
-    protected UriBuilder $uriBuilder;
+    private const MAX_TOKENS = 4000;
 
-    protected bool $nonLegacyModel;
-
-    protected int $languageId;
+    private int $languageId = 0;
 
     /**
-     * @param PageRepository $pageRepository
-     * @param SiteMatcher $siteMatcher
-     * @param RequestFactory $requestFactory
-     * @param UriBuilder $uriBuilder
-     * @param array $languages
-     * @param array $extConf
+     * @param array<string, mixed> $languages
+     * @param array<string, mixed> $extConf
      */
     public function __construct(
-        PageRepository $pageRepository,
-        SiteMatcher $siteMatcher,
-        RequestFactory $requestFactory,
-        UriBuilder $uriBuilder,
-        bool $nonLegacyModel,
-        array $languages,
-        array $extConf
+        private readonly array $languages,
+        private readonly array $extConf,
+        private readonly UriBuilder $uriBuilder,
+        private readonly T3AiCompletionGateway $completionGateway,
     ) {
-        $this->pageRepository = $pageRepository;
-        $this->siteMatcher = $siteMatcher;
-        $this->requestFactory = $requestFactory;
-        $this->languages = $languages;
-        $this->extConf = $extConf;
-        $this->nonLegacyModel = $nonLegacyModel;
-        $this->uriBuilder = $uriBuilder;
-        $this->languageId = $this->getLanguageId();
+        $this->languageId = $this->resolveBackendLanguageId();
     }
 
     /**
      * @throws Exception
-     * @throws GuzzleException
-     * @throws UnableToLinkToPageException
-     */
-    public function getContentFromAi(
-        ServerRequestInterface $request,
-        string $extConfPrompt,
-        string $extConfReplaceText = ''
-    ): string {
-        $parsedBody = $request->getParsedBody();
-        $locale = $this->getLocale((int)$parsedBody['pageId']);
-        $previewUrl = $this->getPreviewUrl((int)$parsedBody['pageId'], $this->languageId);
-        $strippedPageContent = $this->stripPageContent($this->fetchContentFromUrl($previewUrl));
-        return $this->requestAi($strippedPageContent, $extConfPrompt, $extConfReplaceText, $locale, $parsedBody);
-    }
-
-    /**
-     * @throws GuzzleException
-     */
-    public function requestAi(string $content, $extConfPromptPrefix, $extConfReplaceText = '', $languageIsoCode = '', $parsedBody = []): string
-    {
-        if (empty($this->extConf['apiKey'])) {
-            throw new Exception('OpenAI API key is not configured', 1737050004);
-        }
-
-        $jsonContent = [
-            'model' => $this->extConf['model'],
-        ];
-        $this->addModelSpecificPrompt($jsonContent, $content, $extConfPromptPrefix, $languageIsoCode, $parsedBody);
-
-        $response = $this->requestFactory->request(
-            $this->nonLegacyModel ? 'https://api.openai.com/v1/chat/completions' : 'https://api.openai.com/v1/completions',
-            'POST',
-            [
-                'headers' => [
-                    'Content-Type' => 'application/json',
-                    'Authorization' => 'Bearer ' . $this->extConf['apiKey']
-                ],
-                'json' => $jsonContent
-            ]
-        );
-
-        $resJsonBody = $response->getBody()->getContents();
-        $resBody = json_decode($resJsonBody, true);
-        $generatedText = $this->extConf['model'] === 'gpt-4o' || $this->extConf['model'] === 'gpt-4' ?
-            $resBody['choices'][0]['message']['content'] : $resBody['choices'][0]['text'];
-        return ltrim(str_replace($extConfReplaceText, '', $generatedText));
-    }
-
-    /**
-     * @throws Exception
-     * @throws GuzzleException
-     * @throws UnableToLinkToPageException
      */
     public function getContentForSuggestions(ServerRequestInterface $request, string $type): string
     {
-        $data = $request->getParsedBody();
-
-        $view = $this->createView('GenerateSuggestions');
-        $generatedContent = $this->getContentFromAi($request, 'openAiPromptPrefix' . $type, 'seo keywords:');
-        $view->assignMultiple([
-            'suggestions' => $this->buildBulletPointList($generatedContent),
-            'data' => $data
-        ]);
-        return $view->render();
-    }
-
-    protected function stripPageContent(string $pageContent): string
-    {
-        if (preg_match('~<body[^>]*>(.*?)</body>~si', $pageContent, $body)) {
-            $pageContent = $body[0];
+        $parsedBody = $request->getParsedBody();
+        if (!is_array($parsedBody)) {
+            $parsedBody = [];
         }
-        $pageContent = preg_replace('#<script(.*?)>(.*?)</script>#is', '', $pageContent);
-        $pageContent = preg_replace('#<style(.*?)>(.*?)</style>#is', '', $pageContent);
-        $pageContent = preg_replace('#<footer(.*?)>(.*?)</footer>#is', '', $pageContent);
-        $pageContent = preg_replace('#<nav(.*?)>(.*?)</nav>#is', '', $pageContent);
-        return strip_tags($pageContent);
+        $pageId = (int) ($parsedBody['pageId'] ?? 0);
+        $fieldName = (string) ($parsedBody['fieldName'] ?? match ($type) {
+            'PageTitle' => 'seo_title',
+            'Description' => 'description',
+            'Keywords' => 'keywords',
+            default => 'seo_title',
+        });
+        $editorPrompt = trim((string) ($parsedBody['prompt'] ?? ''));
+        $source = $this->buildSeoSource($pageId, $editorPrompt);
+        [$featureKey, $featureLabel, $instruction] = $this->seoPromptForType($type);
+        $prompt = $instruction
+            . "\n\nUse the page properties and page text below as the topic."
+            . ' Return exactly five options as a plain numbered list (1. 2. 3. 4. 5.).'
+            . ' Do not ask questions, refuse, or explain. Output only the five options.'
+            . "\n\n" . $source;
+
+        $generated = $this->completionGateway->completeUserPrompt(
+            $prompt,
+            $featureKey,
+            'backend_module',
+            $featureLabel,
+        );
+
+        $suggestions = $type === 'Keywords'
+            ? $this->buildKeywordsList($generated)
+            : $this->buildBulletPointList($generated);
+
+        return $this->renderSuggestionsHtml($suggestions, $fieldName);
     }
 
+    /**
+     * @param array<string, mixed> $jsonContent
+     * @return array{choices: list<array{message: array{content: string}}>}
+     */
+    public function requestAiForRteContent(array $jsonContent): array
+    {
+        $prompt = trim((string) ($jsonContent['prompt'] ?? ''));
+        if ($prompt === '') {
+            throw new Exception('Empty prompt', 1737050002);
+        }
+        $featureKey = trim((string) ($jsonContent['featureKey'] ?? 'rte.generate'));
+        if ($featureKey === '') {
+            $featureKey = 'rte.generate';
+        }
+        $label = match ($featureKey) {
+            'rte.rewrite' => 'RTE rewrite',
+            'rte.commands' => 'RTE commands',
+            'rte.assistance' => 'RTE assistance',
+            'content.tca_field_suggestions' => 'TCA field suggestion',
+            'seo.page_title' => 'SEO page title',
+            'seo.meta_description' => 'SEO meta description',
+            'seo.keywords' => 'SEO keywords',
+            default => 'RTE generate',
+        };
+        $maxTokens = min(max((int) ($jsonContent['max_tokens'] ?? 256), 1), self::MAX_TOKENS);
+        unset($maxTokens);
+
+        $generatedText = $this->completionGateway->completeUserPrompt(
+            $prompt,
+            $featureKey,
+            'backend_module',
+            $label,
+        );
+
+        return [
+            'choices' => [
+                [
+                    'message' => [
+                        'content' => $generatedText,
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    public function getTemplateData(string $templateName, array $data): string
+    {
+        $paths = ['EXT:ns_t3ai/Resources/Private/Templates/T3Ai/'];
+        $templateFile = GeneralUtility::getFileAbsFileName($paths[0] . $templateName . '.html');
+        if ($templateFile === '' || !is_file($templateFile)) {
+            return '';
+        }
+
+        // Minimal assign for Free RTE templates (Fluid Standalone via Core view factory when available).
+        if (interface_exists(\TYPO3\CMS\Core\View\ViewFactoryInterface::class)) {
+            $viewFactory = GeneralUtility::makeInstance(\TYPO3\CMS\Core\View\ViewFactoryInterface::class);
+            $view = $viewFactory->create(new \TYPO3\CMS\Core\View\ViewFactoryData(
+                templateRootPaths: ['EXT:ns_t3ai/Resources/Private/Templates/T3Ai'],
+                partialRootPaths: ['EXT:ns_t3ai/Resources/Private/Partials'],
+                layoutRootPaths: [],
+            ));
+            $view->assign('data', $data);
+            foreach ($data as $key => $value) {
+                if (is_string($key)) {
+                    $view->assign($key, $value);
+                }
+            }
+
+            return $view->render($templateName);
+        }
+
+        return (string) file_get_contents($templateFile);
+    }
+
+    /**
+     * @return list<string>
+     */
     public function buildBulletPointList(string $content): array
     {
         $suggestions = GeneralUtility::trimExplode(PHP_EOL, $content, true);
         $strippedSuggestions = [];
         foreach ($suggestions as $suggestion) {
-            if (!empty($suggestion)) {
-                $strippedSuggestionsWithNumber = $suggestion;
-                if (str_contains($suggestion, '-') && str_contains($suggestion, '•')) {
-                    $strippedSuggestionsWithNumber = ltrim(str_replace(['-', '•'], '', $suggestion));
-                }
-                $line = preg_replace('/^\d+\.\s+/', '', $strippedSuggestionsWithNumber);
-                $line = preg_replace('/^\d+\/\d+\/\d+\s+/', '', $line);
-                $line = preg_replace('/^\d+\s+/', '', $line);
-                $strippedSuggestions[] = preg_replace('/^"|"/', '', $line);
+            if ($suggestion === '') {
+                continue;
             }
+            $line = (string) preg_replace('/^\d+\.\s+/', '', $suggestion);
+            $line = (string) preg_replace('/^\d+\/\d+\/\d+\s+/', '', $line);
+            $line = (string) preg_replace('/^\d+\s+/', '', $line);
+            $line = (string) preg_replace('/^"|"$/', '', $line);
+            $line = trim(strip_tags($line));
+            $line = trim((string) preg_replace('/\*\*([^*]+)\*\*/u', '$1', $line));
+            $line = trim((string) str_replace(['**', '*'], '', $line));
+            if ($line === '' || preg_match('/^(start|end|generated content|suggestions?|\*+)$/iu', $line) === 1) {
+                continue;
+            }
+            if ($this->isConversationalSuggestion($line)) {
+                continue;
+            }
+            $strippedSuggestions[] = $line;
         }
+
         return $strippedSuggestions;
     }
 
     /**
-     * @throws Exception
+     * @return list<string>
      */
-    protected function fetchContentFromUrl(string $previewUrl): string
+    public function buildKeywordsList(string $content): array
     {
-
-        if (empty($previewUrl) || strpos($previewUrl, 'http') !== 0) {
-            throw new Exception('Invalid URL format: ' . $previewUrl);
+        $lines = $this->buildBulletPointList($content);
+        if ($lines !== []) {
+            return $lines;
         }
-        try {
-            $response = $this->requestFactory->request($previewUrl);
-            $fetchedContent = $response->getBody()->getContents();
-            if (empty($fetchedContent)) {
-                throw new Exception(LocalizationUtility::translate('LLL:EXT:ns_t3ai/Resources/Private/Language/backend.xlf:AiSeoHelper.fetchContentFailed'));
+        $parts = preg_split('/[,;]+/', $content) ?: [];
+        $out = [];
+        foreach ($parts as $part) {
+            $part = trim(strip_tags((string) $part));
+            if ($part !== '') {
+                $out[] = $part;
             }
-            return $fetchedContent;
-        } catch (\Exception $e) {
-            throw $e;
         }
+
+        return $out;
     }
 
-    protected function addModelSpecificPrompt(array &$jsonContent, string $content, string $extConfPromptPrefix, string $languageIsoCode, array $parsedBody)
+    private function buildSeoSource(int $pageId, string $editorPrompt): string
     {
-        if (array_key_exists('prompt', $parsedBody) && $parsedBody['prompt']) {
-            $this->extConf[$extConfPromptPrefix] = $parsedBody['prompt'];
+        $pageContext = $this->buildPageRecordContext($pageId);
+        $body = '';
+        if ($pageId > 0 && ($this->extConf['useUrlForRequest'] ?? '0') === '1') {
+            // Preview URL fetch is optional; page properties remain the primary Free source.
+            $body = '';
         }
-        if (str_contains($this->extConf[$extConfPromptPrefix], '[Content]')) {
-            $newContent = str_replace('[Content]', $content, $this->extConf[$extConfPromptPrefix]);
-            $finalContent = $newContent . ' in ' . $this->languages[$languageIsoCode];
-        } else {
-            $finalContent = $this->extConf[$extConfPromptPrefix] . ' in ' . $this->languages[$languageIsoCode] . ":\n\n" . trim($content);
-        }
-
-        if ($this->extConf['model'] === 'gpt-4o' || $this->extConf['model'] === 'gpt-4') {
-            $jsonContent['messages'][] = [
-                'role' => 'user',
-                'content' => $finalContent
-            ];
-        } else {
-            $jsonContent['prompt'] = $finalContent;
-        }
-    }
-    
-    /**
-     * @param int $pageId
-     * @param int $pageLanguage
-     * @return string
-     */
-    public function getPreviewUrl(int $pageId, int $pageLanguage, bool $includeType = false): string
-    {
-        $typo3VersionArray = VersionNumberUtility::convertVersionStringToArray(
-            VersionNumberUtility::getCurrentTypo3Version()
-        );
-
-        $arguments = ['_language' => $pageLanguage];
-
-        $siteUrl = GeneralUtility::getIndpEnv('TYPO3_SITE_URL');
-        $siteUrl = rtrim($siteUrl, '/') . '/';
-
-        if ($typo3VersionArray['version_main'] <= 10) {
-            // $this->uriBuilder->setRequest($this->getExtbaseRequest());
-            $previewUri = $this->uriBuilder
-                ->setTargetPageUid($pageId)
-                ->setCreateAbsoluteUri(true)
-                ->setArguments($arguments)
-                ->buildFrontendUri();
-
-            if (strpos($previewUri, 'http') !== 0) {
-                $previewUri = $siteUrl . ltrim($previewUri, '/');
-            }
-            return $previewUri;
+        $source = $this->enrichSeoSourceContent($body, $pageId);
+        if ($editorPrompt !== '') {
+            $source .= "\n\nEditor note: " . $editorPrompt;
         }
 
-        try {
-            $siteFinder = GeneralUtility::makeInstance(SiteFinder::class);
-            $site = $siteFinder->getSiteByPageId($pageId);
-            $language = null;
-            try {
-                if ($pageLanguage === 0 || $pageLanguage === -1) {
-                    $language = $site->getDefaultLanguage();
-                } else {
-                    $language = $site->getLanguageById($pageLanguage);
-                }
-            } catch (\InvalidArgumentException $e) {
-                $language = $site->getDefaultLanguage();
-            }
-            $uri = (string)$site->getRouter()->generateUri(
-                $pageId,
-                $arguments,
-                '',
-                \TYPO3\CMS\Core\Routing\RouterInterface::ABSOLUTE_URL
-            );
-            if (empty($uri) || strpos($uri, 'http') !== 0) {
-                $uri = $site->getBase() . 'index.php?id=' . $pageId . '&L=' . $pageLanguage;
-
-                if (strpos($uri, 'http') !== 0) {
-                    $uri = $siteUrl . ltrim($uri, '/');
-                }
-            }
-            return $uri;
-        } catch (\Exception $e) {
-
-            $this->uriBuilder->setRequest($this->getExtbaseRequest());
-            $previewUri = $this->uriBuilder
-                ->reset()
-                ->setTargetPageUid($pageId)
-                ->setCreateAbsoluteUri(true)
-                ->setArguments($arguments)
-                ->buildFrontendUri();
-
-            if (strpos($previewUri, 'http') !== 0) {
-                $previewUri = $siteUrl . ltrim($previewUri, '/');
-            }
-            return $previewUri;
-        }
+        return $source !== '' ? $source : 'Untitled page';
     }
 
-    private function getExtbaseRequest()
+    private function enrichSeoSourceContent(string $strippedPageContent, int $pageId): string
     {
-        $typo3VersionArray = VersionNumberUtility::convertVersionStringToArray(
-            VersionNumberUtility::getCurrentTypo3Version()
-        );
-
-        if ($typo3VersionArray['version_main'] >= 11) {
-
-            /** @var ServerRequestInterface $request */
-            $request = $GLOBALS['TYPO3_REQUEST'];
-
-            if (class_exists('TYPO3\\CMS\\Extbase\\Mvc\\ExtbaseRequestParameters')) {
-                return new Request(
-                    $request->withAttribute('extbase', new ExtbaseRequestParameters())
-                );
-            }
-            return new Request($request);
-        } else {
-            return null;
+        $pageContext = $this->buildPageRecordContext($pageId);
+        $body = trim(preg_replace('/\s+/u', ' ', $strippedPageContent) ?? $strippedPageContent);
+        if ($pageContext === '') {
+            return $body !== '' ? $body : 'Untitled page';
         }
+        if ($body === '' || mb_strlen($body) < 40) {
+            return trim($pageContext . ($body !== '' ? "\n\nPage text: " . $body : ''));
+        }
+
+        return trim($body . "\n\n" . $pageContext);
     }
 
-    protected function getLanguageId(): int
+    private function buildPageRecordContext(int $pageId): string
     {
-        $moduleData = (array)BackendUtility::getModuleData(['language' => 0], [], 'web_layout');
-        return (int)($moduleData['language'] ?? 0);
-    }
-
-    public function getLocale(int $pageId): ?string
-    {
-        $siteFinder = GeneralUtility::makeInstance(SiteFinder::class);
-        try {
-            $typo3VersionArray = VersionNumberUtility::convertVersionStringToArray(
-                VersionNumberUtility::getCurrentTypo3Version()
-            );
-            $site = $siteFinder->getSiteByPageId($pageId);
-            $language = null;
-
-            if ($this->languageId === -1 || $this->languageId === 0) {
-                $language = $site->getDefaultLanguage();
-            } else {
-                $language = $site->getLanguageById($this->languageId);
-            }
-            if ($typo3VersionArray['version_main'] >= 13) {
-                $languageCode = $language->getLocale()->getLanguageCode();
-            } elseif ($typo3VersionArray['version_main'] >= 10) {
-                if (method_exists($language, 'getTwoLetterIsoCode')) {
-                    $languageCode = $language->getTwoLetterIsoCode();
-                } else {
-                    $languageCode = $language->getLocale()->getLanguageCode();
-                }
-            } else {
-                if (method_exists($language, 'getTwoLetterIsoCode')) {
-                    $languageCode = $language->getTwoLetterIsoCode();
-                } else {
-                    $hreflang = $language->getHreflang();
-                    $languageCode = substr($hreflang, 0, 2);
-                }
-            }
-
-            return $languageCode;
-        } catch (SiteNotFoundException | \InvalidArgumentException $e) {
+        if ($pageId <= 0) {
             return '';
         }
-    }
-
-    /**
-     * Create a Fluid view with the proper configuration
-     *
-     * @param string $templateName
-     * @return object View instance
-     */
-    protected function createView(string $templateName)
-    {
-        $typo3VersionArray = VersionNumberUtility::convertVersionStringToArray(
-            VersionNumberUtility::getCurrentTypo3Version()
-        );
-
-        if ($typo3VersionArray['version_main'] >= 13) {
-            $viewFactory = GeneralUtility::getContainer()->get(ViewFactoryInterface::class);
-
-            // Get the template path
-            $templatePath = GeneralUtility::getFileAbsFileName('EXT:ns_t3ai/Resources/Private/Templates/T3Ai/' . $templateName . '.html');
-
-
-            $viewFactoryData = new ViewFactoryData(
-                ['EXT:ns_t3ai/Resources/Private/Templates/'],
-                ['EXT:ns_t3ai/Resources/Private/Partials/'],
-                [],
-                $templatePath,
-                $this->getExtbaseRequest()
-            );
-
-            $view = $viewFactory->create($viewFactoryData);
-            $view->getRenderingContext()->setControllerName('T3Ai');
-
-            return $view;
-        } else {
-            $standaloneViewClass = 'TYPO3\\CMS\\Fluid\\View\\StandaloneView';
-
-            if (!class_exists($standaloneViewClass)) {
-                throw new \RuntimeException('StandaloneView not available in this TYPO3 version');
-            }
-
-            $view = GeneralUtility::makeInstance($standaloneViewClass);
-            $view->setTemplateRootPaths(['EXT:ns_t3ai/Resources/Private/Templates/']);
-            $view->setPartialRootPaths(['EXT:ns_t3ai/Resources/Private/Partials/']);
-            $view->getRenderingContext()->setControllerName('T3Ai');
-            $view->setTemplatePathAndFilename(
-                GeneralUtility::getFileAbsFileName('EXT:ns_t3ai/Resources/Private/Templates/T3Ai/' . $templateName . '.html')
-            );
-
-            return $view;
+        $record = BackendUtility::getRecord('pages', $pageId);
+        if (!is_array($record)) {
+            return '';
         }
-    }
+        if ($this->languageId > 0) {
+            $overlay = BackendUtility::getRecordLocalization('pages', $pageId, $this->languageId);
+            if (is_array($overlay) && isset($overlay[0]) && is_array($overlay[0])) {
+                $record = $overlay[0];
+            }
+        }
+        $lines = [];
+        foreach ([
+            'title' => 'Page title',
+            'nav_title' => 'Navigation title',
+            'subtitle' => 'Subtitle',
+            'seo_title' => 'SEO title',
+            'description' => 'Meta description',
+            'keywords' => 'Keywords',
+            'abstract' => 'Abstract',
+        ] as $field => $label) {
+            $value = trim((string) ($record[$field] ?? ''));
+            if ($value !== '') {
+                $lines[] = $label . ': ' . $value;
+            }
+        }
 
-    public function getTemplateData($templateName, $data)
-    {
-        $view = $this->createView($templateName);
-        $view->assignMultiple([
-            'data' => $data
-        ]);
-
-        return $view->render();
+        return $lines === [] ? '' : "Page properties:\n" . implode("\n", $lines);
     }
 
     /**
-     * @param array $jsonContent
-     * @return array
+     * @return array{0: string, 1: string, 2: string}
      */
-
-   public function requestAiForRteContent(array $jsonContent): array
-{
-    if (empty($this->extConf['apiKey'])) {
-        throw new Exception('OpenAI API key is not configured', 1737050004);
-    }
-
-    // Always use the configured model; never trust a client-supplied model name.
-    $requestPayload = [
-        'model' => $this->extConf['model'] ?? ($jsonContent['model'] ?? 'gpt-4o'),
-        'max_tokens' => min(max((int)($jsonContent['max_tokens'] ?? 256), 1), 4000),
-        'temperature' => min(max((float)($jsonContent['temperature'] ?? 0.5), 0.0), 0.9),
-        'top_p' => 1,
-        'n' => min(max((int)($jsonContent['n'] ?? 1), 1), 4),
-        'frequency_penalty' => 0,
-        'presence_penalty' => 0,
-    ];
-
-    if ($this->nonLegacyModel) {
-        $requestPayload['messages'][] = [
-            'role' => 'user',
-            'content' => $jsonContent['prompt'],
-        ];
-        $endpoint = 'https://api.openai.com/v1/chat/completions';
-    } else {
-        $requestPayload['prompt'] = $jsonContent['prompt'];
-        $endpoint = 'https://api.openai.com/v1/completions';
-    }
-
-    $response = $this->requestFactory->request(
-        $endpoint,
-        'POST',
-        [
-            'headers' => [
-                'Content-Type' => 'application/json',
-                'Authorization' => 'Bearer ' . $this->extConf['apiKey']
+    private function seoPromptForType(string $type): array
+    {
+        return match ($type) {
+            'Description' => [
+                'seo.meta_description',
+                'SEO meta description',
+                'Write five distinct meta descriptions for the page below. Under 160 characters each.',
             ],
-            'json' => $requestPayload
-        ]
-    );
-    $resJsonBody = $response->getBody()->getContents();
-    return json_decode($resJsonBody, true);
-}
+            'Keywords' => [
+                'seo.keywords',
+                'SEO keywords',
+                'Write five distinct comma-separated keyword lists for the page below.',
+            ],
+            default => [
+                'seo.page_title',
+                'SEO page title',
+                'Write five distinct search-engine titles for the page below. 50 to 60 characters each.',
+            ],
+        };
+    }
+
+    /**
+     * @param list<string> $suggestions
+     */
+    private function renderSuggestionsHtml(array $suggestions, string $fieldName): string
+    {
+        $safeField = htmlspecialchars($fieldName, ENT_QUOTES | ENT_HTML5);
+        $html = '<div id="selection"><div class="form-group"></div>';
+        if ($fieldName === 'keywords') {
+            $html .= '<div class="ns-t3ai__keywords-wrapper btn-group">';
+            foreach ($suggestions as $index => $suggestion) {
+                $safe = htmlspecialchars($suggestion, ENT_QUOTES | ENT_HTML5);
+                $html .= '<div class="ns-t3ai__' . $safeField . '">'
+                    . '<input type="checkbox" id="keywordsuggestion' . $index . '" name="keywordSuggestions" value="' . $safe . '" class="btn-check">'
+                    . '<label for="keywordsuggestion' . $index . '" class="btn btn-default">' . $safe . '</label>'
+                    . '</div>';
+            }
+            $html .= '</div>';
+        } else {
+            foreach ($suggestions as $index => $suggestion) {
+                $safe = htmlspecialchars($suggestion, ENT_QUOTES | ENT_HTML5);
+                $id = 'suggestion' . $safeField . '-' . $index;
+                $html .= '<div class="ns-t3ai__' . $safeField . '">'
+                    . '<label for="' . $id . '" class="keywords-rdo__wrapper">'
+                    . '<input type="radio" id="' . $id . '" name="generated' . $safeField . 'Suggestions" value="' . $safe . '" class="mx-1">'
+                    . '<span class="keywords-rdomark"></span>'
+                    . '<span class="keywords-rdokmark-label">' . $safe . '</span>'
+                    . '</label></div>';
+            }
+        }
+        $html .= '</div>';
+
+        return $html;
+    }
+
+    private function isConversationalSuggestion(string $line): bool
+    {
+        $lower = strtolower($line);
+        foreach ([
+            'i can write',
+            'send the page',
+            'please provide',
+            'missing',
+            'i need more',
+            'could you',
+            'tell me the',
+            'page topic or target keyword is missing',
+        ] as $needle) {
+            if (str_contains($lower, $needle)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function resolveBackendLanguageId(): int
+    {
+        $moduleData = $GLOBALS['BE_USER']->uc['moduleData']['web_layout'] ?? null;
+        if (is_array($moduleData) && isset($moduleData['language'])) {
+            return (int) $moduleData['language'];
+        }
+
+        return 0;
+    }
 }

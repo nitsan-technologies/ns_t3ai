@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="module-docheader module-docheader-navigation t3js-module-docheader pb-0 aiu-module-docheader justify-content-end">
+    <div class="aiu-module-docheader__inner w-100">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 aiu-module-docheader__row w-100">
+            <div class="d-flex align-items-end gap-2 flex-grow-1 min-w-0">
+                <ul class="nav nav-pills aiu-module-nav-tabs aiu-module-nav-tabs--primary dashboard-tabs-menu mb-0" role="tablist">
+                    <f:for each="{tabs}" as="tab">
+                        <li class="nav-item" role="presentation">
+                            <f:link.action
+                                class="nav-link dashboard-tab{f:if(condition: '{tab.key} == {activeTab}', then: ' active is-active')}"
+                                action="{tab.action}"
+                                controller="AiAssistant"
+                                additionalParams="{id: pageId}"
+                                id="{tab.key}-tab"
+                                role="tab"
+                                aria-selected="{f:if(condition: '{tab.key} == {activeTab}', then: 'true', else: 'false')}"
+                            ><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:{tab.labelKey}" /></f:link.action>
+                        </li>
+                    </f:for>
+                </ul>
+            </div>
+            <div class="d-flex flex-wrap align-items-end gap-2 aiu-module-docheader__aside mb-0 ms-auto" role="toolbar">
+                <a class="btn btn-default btn-sm" href="{upgradeProductUrl}"><f:translate key="LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_free_module.xlf:action.upgradeToPro" /></a>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

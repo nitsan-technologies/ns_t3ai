@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:ns_t3ai/Resources/Private/Language/locallang_dashboard.xlf">
+		<body>
+			<trans-unit id="widget.crawlers.requests.title" resname="widget.crawlers.requests.title">
+				<source>Crawler requests</source>
+			</trans-unit>
+			<trans-unit id="widget.crawlers.requests.subtitle" resname="widget.crawlers.requests.subtitle">
+				<source>All sites (aggregates)</source>
+			</trans-unit>
+			<trans-unit id="widget.crawlers.requests.description" resname="widget.crawlers.requests.description">
+				<source>Total logged crawler requests from daily Activity rollups.</source>
+			</trans-unit>
+			<trans-unit id="widget.crawlers.operators.title" resname="widget.crawlers.operators.title">
+				<source>Distinct operators</source>
+			</trans-unit>
+			<trans-unit id="widget.crawlers.operators.subtitle" resname="widget.crawlers.operators.subtitle">
+				<source>Known agents</source>
+			</trans-unit>
+			<trans-unit id="widget.crawlers.operators.description" resname="widget.crawlers.operators.description">
+				<source>Count of distinct crawler operators seen across all sites.</source>
+			</trans-unit>
+			<trans-unit id="widget.crawlers.markdownShare.title" resname="widget.crawlers.markdownShare.title">
+				<source>Markdown share</source>
+			</trans-unit>
+			<trans-unit id="widget.crawlers.markdownShare.subtitle" resname="widget.crawlers.markdownShare.subtitle">
+				<source>Percent of requests</source>
+			</trans-unit>
+			<trans-unit id="widget.crawlers.markdownShare.description" resname="widget.crawlers.markdownShare.description">
+				<source>Share of logged requests served as Markdown versus HTML.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

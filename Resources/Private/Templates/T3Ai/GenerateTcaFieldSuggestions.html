@@ -1,0 +1,14 @@
+<div class="outlines">
+    <f:if condition="{emptyMessage}">
+        <div class="alert alert-info mb-2">{emptyMessage}</div>
+    </f:if>
+    <f:for each="{suggestions}" as="suggestion" iteration="it"> 
+        <div class="ns-t3ai__outlines ns-t3ai__seo_title">
+            <label class="keywords-rdo__wrapper" for="{uniqueId}{it.cycle}">
+                <input type="radio" id="{uniqueId}{it.cycle}" name="tcaFieldSuggestionRadio{uniqueId}" value="{suggestion}" class="mx-1 element-type-radio">
+                <span class="keywords-rdomark margin-top-xs"></span>
+                <span class="keywords-rdokmark-label"><input id="teaserContent" type="text" value="{suggestion}" class="form-control outline-suggestion" data-id="tcaFieldSuggestion {it.index}"></span>
+            </label>
+        </div>
+    </f:for>
+</div>
