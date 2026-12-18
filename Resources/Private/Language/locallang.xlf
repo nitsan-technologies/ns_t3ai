@@ -4179,11 +4179,11 @@
 					<trans-unit id="page.keywords"><source>Keywords</source></trans-unit>
 					<trans-unit id="seo.button.generate"><source>Generate</source></trans-unit>
 					<trans-unit id="upgrade.contextual.seo"><source>Need mass SEO, schema and scores?</source></trans-unit>
+					<trans-unit id="upgrade.contextual.seo.link"><source>Upgrade to Premium</source></trans-unit>
 					<trans-unit id="upgrade.contextual.rte"><source>Need translation, page wizards and image AI in Ask AI Agent?</source></trans-unit>
 					<trans-unit id="premium.strip.headline"><source>You're using the free version of T3AI</source></trans-unit>
 					<trans-unit id="premium.strip.description"><source>Unlock translation, page and article creation, image generation, mass SEO and schema.</source></trans-unit>
 					<trans-unit id="premium.strip.trial"><source>Start Free Trial</source></trans-unit>
-					<trans-unit id="upgrade.contextual.seo.link"><source>Upgrade to Premium</source></trans-unit>
 		</body>
 	</file>
 </xliff>
