@@ -4,7 +4,7 @@
 [![TYPO3 13](https://img.shields.io/badge/TYPO3-13-important.svg?logo=typo3)](https://get.typo3.org/version/13)
 [![PHP](https://img.shields.io/badge/PHP-8.2%20to%208.5-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 
-# AI Assistant (T3AI Free) — extension `ns_t3ai`
+# AI Assistant — extension `ns_t3ai`
 
 TYPO3 backend module (**AI Universe → AI Assistant**) for the free edition:
 

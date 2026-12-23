@@ -3,9 +3,9 @@
 
 .. _start:
 
-========================
-AI Assistant (T3AI Free)
-========================
+============
+AI Assistant
+============
 
 :Extension key:
    ns_t3ai
@@ -30,7 +30,7 @@ AI Assistant (T3AI Free)
 
 ----
 
-**AI Assistant (T3AI Free)** is the free edition of T3AI. The sidebar
+**AI Assistant** is the free edition of T3AI. The sidebar
 module is :guilabel:`AI Universe > AI Assistant`. It covers SEO checks,
 SEO meta data, writing in the rich-text editor, Ask AI Agent, one
 Pixabay photo and the matching MCP tools.

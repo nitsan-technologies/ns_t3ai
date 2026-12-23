@@ -15,6 +15,6 @@
                typo3-core-preferred="13.4"
                interlink-shortcode="nitsan/ns-t3ai"
     />
-    <project title="AI Assistant (T3AI Free)" release="15.0.0" version="15.0.0"
+    <project title="AI Assistant" release="15.0.0" version="15.0.0"
              copyright="by NITSAN // T3Planet"/>
 </guides>
