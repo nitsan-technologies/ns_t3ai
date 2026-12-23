@@ -59,21 +59,6 @@ Configure T3Planet Credits or a provider in **AI Universe** (AI Foundation). Opt
 
 Non-admin editors need the **AI Assistant** module and permission to edit the page. See [Documentation/Configuration/AccessRights/Index.rst](Documentation/Configuration/AccessRights/Index.rst).
 
-## Documentation
-
-The manual uses the same render-guides flow as `ns_t3al`: `Documentation/guides.xml`, reStructuredText sources, and `.github/workflows/documentation.yml`.
-
-Render it locally:
-
-```bash
-mkdir -p Documentation-GENERATED-temp
-docker run --rm --pull always -v "$(pwd)":/project \
-  ghcr.io/typo3-documentation/render-guides:latest \
-  --config=Documentation --no-progress --minimal-test
-```
-
-`Documentation-GENERATED-temp/` is gitignored. `Documentation/` is part of the extension and is not `export-ignore`d.
-
 ## License
 
 GPL-3.0
