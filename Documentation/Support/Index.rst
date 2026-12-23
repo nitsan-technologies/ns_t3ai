@@ -13,7 +13,7 @@ questions.
 
 *  `T3Planet Support <https://t3planet.com/support>`__ – technical support
    and customer assistance
-*  `Product page <https://t3planet.com/t3ai-typo3-extension>`__
+*  `Product page <https://t3planet.de/en/t3ai-typo3-extension>`__
 
 When you contact support, please include your TYPO3 version, the extension
 version, whether you use T3Planet Credits or your own provider, and the

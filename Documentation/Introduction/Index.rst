@@ -56,7 +56,7 @@ MCP tools
 What Premium offers
 ===================
 
-`T3AI Premium <https://t3planet.com/t3ai-typo3-extension>`__ adds the
+`T3AI Premium <https://t3planet.de/en/t3ai-typo3-extension>`__ adds the
 features below. The :guilabel:`Explore T3AI Premium` tab in AI Assistant
 lists them and links to the
 `Premium manual <https://docs.t3planet.de/en/latest/ExtNsT3AI/Index>`__.

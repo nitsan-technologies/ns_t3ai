@@ -6,7 +6,7 @@
         default-code-language="php"
 >
     <extension class="\T3Docs\Typo3DocsTheme\DependencyInjection\Typo3DocsThemeExtension"
-               project-home="https://t3planet.com/t3ai-typo3-extension"
+               project-home="https://t3planet.de/en/t3ai-typo3-extension"
                project-contact="https://t3planet.com/support"
                project-repository="https://github.com/nitsan-technologies/ns_t3ai"
                project-issues="https://github.com/nitsan-technologies/ns_t3ai/issues"

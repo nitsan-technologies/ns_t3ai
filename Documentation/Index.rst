@@ -20,7 +20,7 @@ AI Assistant (T3AI Free)
    en
 
 :Author:
-   `T3Planet <https://t3planet.com>`__ & TYPO3 contributors
+   `T3Planet <https://t3planet.de/en>`__ & TYPO3 contributors
 
 :License:
    GPL-3.0
@@ -87,26 +87,12 @@ Getting started
       ..  card-footer:: :ref:`Read more <introduction>`
          :button-style: btn btn-primary stretched-link
 
-   ..  card:: Quick Installation
+   ..  card:: Installation
 
       Install Free together with AI Foundation and ns_license.
 
-      ..  card-footer:: :ref:`Read more <quick-installation>`
+      ..  card-footer:: :ref:`Read more <installation>`
          :button-style: btn btn-primary stretched-link
-
-   ..  card:: Quick Configuration
-
-      Turn on T3Planet Credits or add a provider in AI Foundation.
-
-      ..  card-footer:: :ref:`Read more <quick-configuration>`
-         :button-style: btn btn-primary stretched-link
-
-   ..  card:: Screenshots
-
-      SEO score, the page-module panel and what Premium offers.
-
-      ..  card-footer:: :ref:`Read more <screenshots>`
-         :button-style: btn btn-secondary stretched-link
 
 ----
 
@@ -193,9 +179,6 @@ Help
    :titlesonly:
 
    Introduction/Index
-   QuickInstallation/Index
-   QuickConfiguration/Index
-   Screenshots/Index
    Installation/Index
    Configuration/Index
    UserGuide/Index

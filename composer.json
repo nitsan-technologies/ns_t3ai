@@ -3,12 +3,12 @@
     "type": "typo3-cms-extension",
     "version": "15.0.0",
     "description": "T3AI Free \u2013 SEO, RTE, one Pixabay image, and Ask AI Agent (Free scope) via AI Foundation (ns_t3af). Upgrade to Premium for translation, page creation, AI images and more.",
-    "homepage": "https://t3planet.com/t3ai-typo3-extension",
+    "homepage": "https://t3planet.de/en/t3ai-typo3-extension",
     "authors": [
         {
             "name": "Team T3Planet",
             "role": "Developer",
-            "homepage": "https://t3planet.com",
+            "homepage": "https://t3planet.de/en",
             "email": "support@t3planet.com"
         }
     ],
@@ -42,5 +42,11 @@
         "typo3/cms": {
             "extension-key": "ns_t3ai"
         }
+    },
+    "scripts": {
+        "doc-watch": "docker run --rm -it --pull always -v ./Documentation:/project/Documentation -v ./Documentation-GENERATED-temp:/project/Documentation-GENERATED-temp -p 1337:1337 ghcr.io/typo3-documentation/render-guides:latest --config=Documentation --watch"
+    },
+    "scripts-descriptions": {
+        "doc-watch": "Render documentation with watcher"
     }
 }

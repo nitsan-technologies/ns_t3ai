@@ -10,8 +10,8 @@ Helpful links
 Product
 =======
 
-*  T3AI: https://t3planet.com/t3ai-typo3-extension
-*  T3Planet: https://t3planet.com
+*  T3AI: https://t3planet.de/en/t3ai-typo3-extension
+*  T3Planet: https://t3planet.de/en
 *  TYPO3 Extension Repository: https://extensions.typo3.org/extension/ns_t3ai
 
 Related extensions

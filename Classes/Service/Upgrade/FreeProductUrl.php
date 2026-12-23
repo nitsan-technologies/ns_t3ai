@@ -9,5 +9,5 @@ namespace NITSAN\NsT3Ai\Service\Upgrade;
  */
 final class FreeProductUrl
 {
-    public const URL = 'https://t3planet.com/t3ai-typo3-extension';
+    public const URL = 'https://t3planet.de/en/t3ai-typo3-extension';
 }

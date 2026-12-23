@@ -29,6 +29,13 @@ Open :guilabel:`AI Universe > AI Assistant`. The module opens on
 *  Title, meta description and keywords are written from the page module.
    The tab links there.
 
+.. figure:: ../Images/seo-module.png
+   :alt: AI Assistant SEO tab with the SEO score for the selected page
+   :class: with-border with-shadow
+   :zoom: lightbox
+
+   SEO score and findings for the selected page.
+
 .. _user-guide-page-module:
 
 SEO meta data
@@ -45,8 +52,15 @@ Open the page module: :guilabel:`Content > Layout` on TYPO3 v14, or
 4. Pick one suggestion and save the page.
 
 Free writes those three page fields. A strip above the panel links to
-`T3AI Premium <https://t3planet.com/t3ai-typo3-extension>`__ for the
+`T3AI Premium <https://t3planet.de/en/t3ai-typo3-extension>`__ for the
 features in :ref:`what-premium-offers`.
+
+.. figure:: ../Images/page-seo.png
+   :alt: Page module with Optimize AI-SEO open on Title
+   :class: with-border with-shadow
+   :zoom: lightbox
+
+   :guilabel:`Optimize AI-SEO` on the page module.
 
 .. _user-guide-rte:
 
@@ -118,3 +132,11 @@ The second tab of AI Assistant lists :ref:`what-premium-offers`:
 
 Each card links to the Premium documentation and to
 :guilabel:`Upgrade to Premium`.
+
+.. figure:: ../Images/explore-premium.png
+   :alt: Explore T3AI Premium tab listing Premium features
+   :class: with-border with-shadow
+   :zoom: lightbox
+
+   What Premium offers: AI Agent, advanced SEO, translation, page
+   creation, images and AI Crawlers.

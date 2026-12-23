@@ -11,8 +11,8 @@
 .. |extension_state| replace:: stable
 .. |extension_license| replace:: GPL-3.0
 .. |extension_author| replace:: Team NITSAN // T3Planet
-.. |extension_author_url| replace:: https://t3planet.com
-.. |extension_homepage| replace:: https://t3planet.com/t3ai-typo3-extension
+.. |extension_author_url| replace:: https://t3planet.de/en
+.. |extension_homepage| replace:: https://t3planet.de/en/t3ai-typo3-extension
 .. |support_url| replace:: https://t3planet.com/support
 
 .. role:: typoscript(code)

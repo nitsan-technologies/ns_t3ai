@@ -20,7 +20,7 @@ Text generation uses **AI Foundation** (`nitsan/ns-t3af`).
 |                       | URL                                                                 |
 |-----------------------|---------------------------------------------------------------------|
 | **Repository:**       | https://github.com/nitsan-technologies/ns_t3ai                      |
-| **Product Page:**     | https://t3planet.com/t3ai-typo3-extension                           |
+| **Product Page:**     | https://t3planet.de/en/t3ai-typo3-extension                         |
 | **Support:**          | https://t3planet.com/support                                        |
 | **Documentation:**    | [Documentation/Index.rst](Documentation/Index.rst)                  |
 | **License:**          | [LICENSE](LICENSE) (GPL-3.0)                                        |
