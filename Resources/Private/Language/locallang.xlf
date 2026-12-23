@@ -2600,6 +2600,51 @@
 			<trans-unit id="pagesReport.prompts.fromPrompt" resname="pagesReport.prompts.fromPrompt">
 				<source>Start from a prompt</source>
 			</trans-unit>
+			<trans-unit id="pagesReport.samples.heading" resname="pagesReport.samples.heading">
+				<source>Samples used for new pages</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.page.used" resname="pagesReport.samples.page.used">
+				<source>Page sample “%s” (page %d) is set. New pages copy this page.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.page.usedUid" resname="pagesReport.samples.page.usedUid">
+				<source>Page sample %d is set. New pages copy this page.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.page.off" resname="pagesReport.samples.page.off">
+				<source>No page sample is set. New pages stay off until one is saved in AI Features → Pages.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.page.missing" resname="pagesReport.samples.page.missing">
+				<source>Page sample %d was not found. New pages stay off until a sample page is saved in AI Features → Pages.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.blog.used" resname="pagesReport.samples.blog.used">
+				<source>Blog sample “%s” (page %d) is set. New blog posts copy this page.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.blog.usedUid" resname="pagesReport.samples.blog.usedUid">
+				<source>Blog sample %d is set. New blog posts copy this page.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.blog.off" resname="pagesReport.samples.blog.off">
+				<source>No blog sample is set. New blog posts stay off until one is saved in AI Features → Pages.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.blog.missing" resname="pagesReport.samples.blog.missing">
+				<source>Blog sample %d was not found. New blog posts stay off until a sample page is saved in AI Features → Pages.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.news.used" resname="pagesReport.samples.news.used">
+				<source>News sample “%s” (record %d) is set. New news records copy this record.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.news.usedUid" resname="pagesReport.samples.news.usedUid">
+				<source>News sample %d is set. New news records copy this record.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.news.off" resname="pagesReport.samples.news.off">
+				<source>No news sample is set. New news records stay off until one is saved in AI Features → Pages.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.news.missing" resname="pagesReport.samples.news.missing">
+				<source>News sample %d was not found. New news records stay off until a sample record is saved in AI Features → Pages.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.images.off" resname="pagesReport.samples.images.off">
+				<source>Sample image generation is off. New sample-based records leave photo slots empty.</source>
+			</trans-unit>
+			<trans-unit id="pagesReport.samples.images.on" resname="pagesReport.samples.images.on">
+				<source>Sample image generation is on. A new photo is added when the sample has a photo slot and the provider can make images.</source>
+			</trans-unit>
 			<trans-unit id="pagesReport.prompts.fromLibrary" resname="pagesReport.prompts.fromLibrary">
 				<source>From your prompt library</source>
 			</trans-unit>
