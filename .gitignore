@@ -15,3 +15,6 @@
 # Local checks and agent sync state
 /Build/
 /context/pro-sync.json
+
+# Rendered documentation (render-guides)
+/Documentation-GENERATED-temp

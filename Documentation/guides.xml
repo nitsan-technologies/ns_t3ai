@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<guides xmlns="https://www.phpdoc.org/guides"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://www.phpdoc.org/guides ../vendor/phpdocumentor/guides-cli/resources/schema/guides.xsd"
+        links-are-relative="true"
+        default-code-language="php"
+>
+    <extension class="\T3Docs\Typo3DocsTheme\DependencyInjection\Typo3DocsThemeExtension"
+               project-home="https://t3planet.com/t3ai-typo3-extension"
+               project-contact="https://t3planet.com/support"
+               project-repository="https://github.com/nitsan-technologies/ns_t3ai"
+               project-issues="https://github.com/nitsan-technologies/ns_t3ai/issues"
+               edit-on-github-branch="master"
+               edit-on-github="nitsan-technologies/ns_t3ai"
+               typo3-core-preferred="13.4"
+               interlink-shortcode="nitsan/ns-t3ai"
+    />
+    <project title="AI Assistant (T3AI Free)" release="15.0.0" version="15.0.0"
+             copyright="by NITSAN // T3Planet"/>
+</guides>
