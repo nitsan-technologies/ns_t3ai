@@ -1956,6 +1956,24 @@ Element</source>
 			<trans-unit id="extmng.page" resname="extmng.page">
 				<source> Select Default Pages feature</source>
 			</trans-unit>
+			<trans-unit id="samplePageUid" resname="samplePageUid">
+				<source>Sample page uid (0 = page generator off)</source>
+			</trans-unit>
+			<trans-unit id="sampleBlogUid" resname="sampleBlogUid">
+				<source>Sample blog page uid (0 = blog generator off)</source>
+			</trans-unit>
+			<trans-unit id="sampleNewsUid" resname="sampleNewsUid">
+				<source>Sample news uid (0 = news generator off)</source>
+			</trans-unit>
+			<trans-unit id="sampleGenerateImages" resname="sampleGenerateImages">
+				<source>Generate a new photo for sample-based pages (off = leave image slots empty)</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.sample_layout_plan" resname="prompt_pages.sample_layout_plan">
+				<source>Sample layout plan</source>
+			</trans-unit>
+			<trans-unit id="prompt_pages.sample_layout_article" resname="prompt_pages.sample_layout_article">
+				<source>Sample layout article</source>
+			</trans-unit>
 			<trans-unit id="extmng.content" resname="extmng.content">
 				<source> Select Default Content feature</source>
 			</trans-unit>
