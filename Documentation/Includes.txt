@@ -1,0 +1,19 @@
+.. include defaults for TYPO3 documentation
+
+.. default-role:: literal
+
+.. highlight:: php
+
+.. |extension_name| replace:: T3AI
+.. |extension_key| replace:: ns_t3ai
+.. |package_name| replace:: nitsan/ns-t3ai
+.. |extension_version| replace:: 15.0.0
+.. |extension_state| replace:: stable
+.. |extension_license| replace:: GPL-3.0
+.. |extension_author| replace:: Team NITSAN // T3Planet
+.. |extension_author_url| replace:: https://t3planet.de/en
+.. |extension_homepage| replace:: https://t3planet.de/en/t3ai-typo3-extension
+.. |support_url| replace:: https://t3planet.com/support
+
+.. role:: typoscript(code)
+   :language: typoscript
