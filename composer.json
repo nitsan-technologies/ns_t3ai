@@ -1,7 +1,6 @@
 {
     "name": "nitsan/ns-t3ai",
     "type": "typo3-cms-extension",
-    "version": "15.0.0",
     "description": "T3AI Free \u2013 SEO, RTE, one Pixabay image, and Ask AI Agent (Free scope) via AI Foundation (ns_t3af). Upgrade to Premium for translation, page creation, AI images and more.",
     "homepage": "https://t3planet.de/en/t3ai-typo3-extension",
     "authors": [
@@ -28,11 +27,28 @@
         "typo3/cms-rte-ckeditor": "^13.4 || ^14.3",
         "typo3/cms-seo": "^13.4 || ^14.3",
         "nitsan/ns-t3af": "^2.0",
-        "nitsan/ns-license": ">=14.5.0"
+        "nitsan/ns-license": "^14.5 || ^15.0"
     },
     "autoload": {
         "psr-4": {
             "NITSAN\\NsT3Ai\\": "Classes"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "NITSAN\\NsT3Ai\\Tests\\": "Tests/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.2.5 || ^12.1.2",
+        "typo3/testing-framework": "^9.2"
+    },
+    "config": {
+        "vendor-dir": ".Build/vendor",
+        "bin-dir": ".Build/bin",
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
         }
     },
     "replace": {
@@ -40,7 +56,12 @@
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "ns_t3ai"
+            "extension-key": "ns_t3ai",
+            "web-dir": "public",
+            "version": "15.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     },
     "scripts": {

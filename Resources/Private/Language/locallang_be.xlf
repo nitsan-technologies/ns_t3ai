@@ -876,6 +876,15 @@ later.</source>
 			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_glossary" resname="NsT3Ai.tx_nst3ai_domain_model_glossary">
 				<source>Glossary</source>
 			</trans-unit>
+			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_customlanguage" resname="NsT3Ai.tx_nst3ai_domain_model_customlanguage">
+				<source>Custom language</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_customlanguage.iso_code" resname="NsT3Ai.tx_nst3ai_domain_model_customlanguage.iso_code">
+				<source>ISO code</source>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_customlanguage.speech" resname="NsT3Ai.tx_nst3ai_domain_model_customlanguage.speech">
+				<source>Language name</source>
+			</trans-unit>
 			<trans-unit id="prompt.seo" resname="prompt.seo">
 				<source>SEO</source>
 			</trans-unit>

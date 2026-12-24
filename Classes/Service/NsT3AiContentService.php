@@ -9,6 +9,8 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Exception;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\View\ViewFactoryData;
+use TYPO3\CMS\Core\View\ViewFactoryInterface;
 use TYPO3\CMS\Extbase\Mvc\Web\Routing\UriBuilder;
 
 /**
@@ -29,6 +31,7 @@ final class NsT3AiContentService
         private readonly array $extConf,
         private readonly UriBuilder $uriBuilder,
         private readonly T3AiCompletionGateway $completionGateway,
+        private readonly ViewFactoryInterface $viewFactory,
     ) {
         $this->languageId = $this->resolveBackendLanguageId();
     }
@@ -128,25 +131,19 @@ final class NsT3AiContentService
             return '';
         }
 
-        // Minimal assign for Free RTE templates (Fluid Standalone via Core view factory when available).
-        if (interface_exists(\TYPO3\CMS\Core\View\ViewFactoryInterface::class)) {
-            $viewFactory = GeneralUtility::makeInstance(\TYPO3\CMS\Core\View\ViewFactoryInterface::class);
-            $view = $viewFactory->create(new \TYPO3\CMS\Core\View\ViewFactoryData(
-                templateRootPaths: ['EXT:ns_t3ai/Resources/Private/Templates/T3Ai'],
-                partialRootPaths: ['EXT:ns_t3ai/Resources/Private/Partials'],
-                layoutRootPaths: [],
-            ));
-            $view->assign('data', $data);
-            foreach ($data as $key => $value) {
-                if (is_string($key)) {
-                    $view->assign($key, $value);
-                }
+        $view = $this->viewFactory->create(new ViewFactoryData(
+            templateRootPaths: ['EXT:ns_t3ai/Resources/Private/Templates/T3Ai'],
+            partialRootPaths: ['EXT:ns_t3ai/Resources/Private/Partials'],
+            layoutRootPaths: [],
+        ));
+        $view->assign('data', $data);
+        foreach ($data as $key => $value) {
+            if (is_string($key)) {
+                $view->assign($key, $value);
             }
-
-            return $view->render($templateName);
         }
 
-        return (string) file_get_contents($templateFile);
+        return $view->render($templateName);
     }
 
     /**

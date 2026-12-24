@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'ctrl' => [
         'title' => 'LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:NsT3Ai.tx_nst3ai_domain_model_customlanguage',
@@ -16,7 +18,6 @@ return [
             'starttime' => 'starttime',
             'endtime' => 'endtime',
         ],
-        'searchFields' =>  '',
         'iconfile' => 'EXT:ns_t3ai/Resources/Public/Icons/Extension.svg'
     ],
     'types' => [
@@ -84,7 +85,7 @@ return [
         ],
         'iso_code' => [
             'exclude' => true,
-            'label' => 'LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:NsT3Ai.tx_aiseohelper_domain_model_customlanguage.iso_code',
+            'label' => 'LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:NsT3Ai.tx_nst3ai_domain_model_customlanguage.iso_code',
             'config' => [
                 'type' => 'input',
                 'size' => 30,
@@ -95,7 +96,7 @@ return [
         ],
         'speech' => [
             'exclude' => true,
-            'label' => 'LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:NsT3Ai.tx_aiseohelper_domain_model_customlanguage.speech',
+            'label' => 'LLL:EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf:NsT3Ai.tx_nst3ai_domain_model_customlanguage.speech',
             'config' => [
                 'type' => 'input',
                 'size' => 30,

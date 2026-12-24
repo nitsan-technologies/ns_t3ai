@@ -22,6 +22,8 @@
 			<trans-unit id="premium.title"><source>Explore T3AI Premium</source></trans-unit>
 			<trans-unit id="premium.intro"><source>You are using T3AI Free. Premium unlocks advanced AI workflows for TYPO3.</source></trans-unit>
 			<trans-unit id="premium.docs.link"><source>Documentation</source></trans-unit>
+			<trans-unit id="premium.benefit"><source>Benefit</source></trans-unit>
+			<trans-unit id="premium.upgrade"><source>Upgrade to Premium</source></trans-unit>
 		</body>
 	</file>
 </xliff>

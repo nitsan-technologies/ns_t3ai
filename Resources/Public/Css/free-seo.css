@@ -198,6 +198,7 @@
   background: transparent !important;
   box-shadow: none !important;
   color: inherit;
+  font: inherit;
 }
 
 .ns-t3ai__seo .nav.nav-tabs > .nav-link.active {

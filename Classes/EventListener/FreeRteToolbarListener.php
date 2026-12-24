@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace NITSAN\NsT3Ai\EventListener;
 
+use TYPO3\CMS\Backend\Controller\Event\AfterFormEnginePageInitializedEvent;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
+use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\RteCKEditor\Form\Element\Event\BeforePrepareConfigurationForEditorEvent;
 
 /**
@@ -18,6 +20,24 @@ use TYPO3\CMS\RteCKEditor\Form\Element\Event\BeforePrepareConfigurationForEditor
 )]
 final class FreeRteToolbarListener
 {
+    public function __construct(
+        private readonly PageRenderer $pageRenderer,
+    ) {}
+
+    /**
+     * Loads backend labels and RTE CSS on record-edit pages.
+     * Replaces the former ext_tables.php PageRenderer calls for FormEngine.
+     */
+    #[AsEventListener(
+        identifier: 'ns-t3ai/backend-assets',
+        event: AfterFormEnginePageInitializedEvent::class,
+    )]
+    public function addBackendAssets(): void
+    {
+        $this->pageRenderer->addInlineLanguageLabelFile('EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf');
+        $this->pageRenderer->addCssFile('EXT:ns_t3ai/Resources/Public/Css/Rte.css');
+    }
+
     private const MODULES = [
         ['module' => '@nitsan/nst3ai/pluginv12.js', 'exports' => ['T3Ai']],
         ['module' => '@nitsan/nst3ai/t3ai-commands-free.js', 'exports' => ['T3AiCommandsFree']],

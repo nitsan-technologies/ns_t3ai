@@ -6,7 +6,6 @@ namespace NITSAN\NsT3Ai\FormEngine\FieldControl;
 
 use TYPO3\CMS\Backend\Form\AbstractNode;
 use TYPO3\CMS\Core\Page\PageRenderer;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Free single-field AI suggestion control (allowlisted fields only).
@@ -17,6 +16,10 @@ final class T3AiTcaFree extends AbstractNode
         'pages' => ['seo_title', 'description', 'keywords', 'abstract'],
         'tt_content' => ['header', 'subheader', 'bodytext'],
     ];
+
+    public function __construct(
+        private readonly PageRenderer $pageRenderer,
+    ) {}
 
     public function render(): array
     {
@@ -32,8 +35,7 @@ final class T3AiTcaFree extends AbstractNode
             $pageId = (int) ($this->data['vanillaUid'] ?? $pageId);
         }
 
-        $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
-        $pageRenderer->loadJavaScriptModule('@nitsan/nst3ai/tca-suggestions-free.js');
+        $this->pageRenderer->loadJavaScriptModule('@nitsan/nst3ai/tca-suggestions-free.js');
 
         return [
             'iconIdentifier' => 'actions-localize-nst3ai',

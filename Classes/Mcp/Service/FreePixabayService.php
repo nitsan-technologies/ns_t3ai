@@ -9,6 +9,7 @@ use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Http\RequestFactory;
 use TYPO3\CMS\Core\Resource\FolderInterface;
 use TYPO3\CMS\Core\Resource\ResourceStorage;
+use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -28,6 +29,8 @@ final class FreePixabayService
 
     public function __construct(
         private readonly FreeExtensionSettings $extensionSettings,
+        private readonly RequestFactory $requestFactory,
+        private readonly StorageRepository $storageRepository,
     ) {}
 
     /**
@@ -55,7 +58,19 @@ final class FreePixabayService
             'safesearch' => 'true',
             'page' => $page,
         ]);
-        $response = GeneralUtility::makeInstance(RequestFactory::class)->request($url);
+        try {
+            $response = $this->requestFactory->request($url, 'GET', [
+                'timeout' => 15,
+            ]);
+        } catch (\Throwable $throwable) {
+            // Guzzle 4xx/transport errors include the full request URI, which carries the API key.
+            if ($this->isRateLimited($throwable)) {
+                throw new \RuntimeException('Pixabay rate limit reached. Wait a moment and try again.');
+            }
+            throw new \RuntimeException(
+                'Pixabay search failed. Check the API key under AI Universe → AI Features → Media (images) → Pixabay.'
+            );
+        }
         $payload = json_decode($response->getBody()->getContents(), true);
         $hits = is_array($payload) ? ($payload['hits'] ?? []) : [];
         if (!is_array($hits) || $hits === []) {
@@ -153,7 +168,7 @@ final class FreePixabayService
         $extension = $this->extensionFor($usedUrl, $bytes);
         $temporaryFile = GeneralUtility::tempnam('t3ai-pixabay');
         GeneralUtility::writeFileToTypo3tempDir($temporaryFile, $bytes);
-        $storage = GeneralUtility::makeInstance(\TYPO3\CMS\Core\Resource\StorageRepository::class)->getDefaultStorage();
+        $storage = $this->storageRepository->getDefaultStorage();
         if ($storage === null) {
             throw new \RuntimeException('No file storage is available.');
         }
@@ -211,9 +226,8 @@ final class FreePixabayService
 
     private function downloadImageBytes(string $imageUrl): string
     {
-        $requestFactory = GeneralUtility::makeInstance(RequestFactory::class);
         try {
-            $response = $requestFactory->request($imageUrl, 'GET', [
+            $response = $this->requestFactory->request($imageUrl, 'GET', [
                 'headers' => [
                     'User-Agent' => 'Mozilla/5.0 (compatible; TYPO3-NS-T3AI/1.0)',
                     'Accept' => 'image/*,*/*;q=0.8',

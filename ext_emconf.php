@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 $EM_CONF['ns_t3ai'] = [
     'title' => 'T3AI Free – TYPO3 AI (AI Foundation)',
     'description' => 'Free T3AI: SEO, RTE, one Pixabay image, and Ask AI Agent (Free scope) via AI Foundation. Premium for translation, page creation, AI images and crawlers: https://t3planet.de/en/t3ai-typo3-extension',
@@ -8,7 +10,6 @@ $EM_CONF['ns_t3ai'] = [
     'author_email' => 'info@t3planet.de',
     'author_company' => 'T3Planet',
     'state' => 'stable',
-    'clearCacheOnLoad' => 0,
     'version' => '15.0.0',
     'constraints' => [
         'depends' => [

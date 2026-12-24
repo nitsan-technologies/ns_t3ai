@@ -9,7 +9,6 @@ use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Localization\LanguageService;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Premium upgrade callout with a free-trial link to T3Planet Shop (ns_license module).
@@ -23,6 +22,11 @@ final class PremiumStrip
     private const LICENSE_FREE_SECTION_ANCHOR = '#free-section';
     private const LANGUAGE_FILE = 'LLL:EXT:ns_t3ai/Resources/Private/Language/locallang.xlf:';
 
+    public function __construct(
+        private readonly UriBuilder $uriBuilder,
+        private readonly IconFactory $iconFactory,
+    ) {}
+
     /**
      * Backend upgrade URL used by the strip and Free "Upgrade to Pro" CTAs
      * (T3Planet Shop). Empty when ns_license (and the trial route) is not available.
@@ -30,7 +34,7 @@ final class PremiumStrip
     public function trialUrl(): string
     {
         try {
-            return (string)GeneralUtility::makeInstance(UriBuilder::class)
+            return (string)$this->uriBuilder
                 ->buildUriFromRoute(self::LICENSE_MODULE_ROUTE, ['trial' => 'ns_t3ai'])
                 . self::LICENSE_FREE_SECTION_ANCHOR;
         } catch (RouteNotFoundException) {
@@ -49,7 +53,7 @@ final class PremiumStrip
         }
 
         $iconSize = enum_exists(IconSize::class) ? IconSize::SMALL : 'small';
-        $icon = GeneralUtility::makeInstance(IconFactory::class)->getIcon('actions-info-circle', $iconSize)->render();
+        $icon = $this->iconFactory->getIcon('actions-info-circle', $iconSize)->render();
 
         return '<div class="callout callout-info ns-t3ai-premium-callout mb-3" role="status">'
             . '<div class="callout-icon">' . $icon . '</div>'

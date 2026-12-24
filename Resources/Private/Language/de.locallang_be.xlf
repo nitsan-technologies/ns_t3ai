@@ -831,6 +831,18 @@ later.</source>
 				<source>Glossary</source>
 				<target>Glossar</target>
 			</trans-unit>
+			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_customlanguage" resname="NsT3Ai.tx_nst3ai_domain_model_customlanguage">
+				<source>Custom language</source>
+				<target>Benutzerdefinierte Sprache</target>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_customlanguage.iso_code" resname="NsT3Ai.tx_nst3ai_domain_model_customlanguage.iso_code">
+				<source>ISO code</source>
+				<target>ISO-Code</target>
+			</trans-unit>
+			<trans-unit id="NsT3Ai.tx_nst3ai_domain_model_customlanguage.speech" resname="NsT3Ai.tx_nst3ai_domain_model_customlanguage.speech">
+				<source>Language name</source>
+				<target>Sprachname</target>
+			</trans-unit>
 			<trans-unit id="prompt.seo" resname="prompt.seo">
 				<source>SEO</source>
 				<target>SEO</target>

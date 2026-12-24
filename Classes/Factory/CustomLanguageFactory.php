@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace NITSAN\NsT3Ai\Factory;
 
 use NITSAN\NsT3Ai\Domain\Repository\CustomLanguageRepository;

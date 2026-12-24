@@ -24,7 +24,18 @@ final class McpToolResponse
     public static function fromThrowable(\Throwable $throwable): string
     {
         $message = trim($throwable->getMessage());
+        if ($message === '' || self::containsSecret($message)) {
+            return self::error('Unexpected error while executing T3AI MCP tool.');
+        }
 
-        return self::error($message !== '' ? $message : 'Unexpected error while executing T3AI MCP tool.');
+        return self::error($message);
+    }
+
+    private static function containsSecret(string $message): bool
+    {
+        $lower = strtolower($message);
+
+        return str_contains($lower, 'pixabay.com/api')
+            || preg_match('/[?&](?:key|api[_-]?key|access[_-]?token)=/i', $message) === 1;
     }
 }

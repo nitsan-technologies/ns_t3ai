@@ -26,6 +26,19 @@ final class T3AiController
 {
     private const MODULE_ID = 'nitsan_nst3ai';
 
+    /**
+     * Known Free AJAX errors that editors may see. Other TYPO3 Exception text stays internal.
+     *
+     * @var array<int, string>
+     */
+    private const PUBLIC_EXCEPTION_MESSAGES = [
+        1737050002 => 'Empty prompt',
+        1737050003 => 'Invalid field name',
+        1737050006 => 'A backend user is required to edit this page.',
+        1737050007 => 'You are not allowed to edit this page.',
+        1737050008 => 'You are not allowed to use T3AI Free.',
+    ];
+
     public function __construct(
         private readonly NsT3AiContentService $contentService,
         private readonly LoggerInterface $logger,
@@ -71,7 +84,7 @@ final class T3AiController
 
             return new JsonResponse([
                 'success' => false,
-                'message' => $e->getMessage(),
+                'message' => $this->publicErrorMessage($e, 'The field could not be saved.'),
             ], 403);
         }
     }
@@ -103,7 +116,10 @@ final class T3AiController
         } catch (\Throwable $e) {
             $this->logger->error('Free RTE generation failed', ['exception' => $e]);
 
-            return new JsonResponse(['success' => false, 'error' => $e->getMessage()], 400);
+            return new JsonResponse([
+                'success' => false,
+                'error' => $this->publicErrorMessage($e, 'RTE generation failed.'),
+            ], 400);
         }
     }
 
@@ -193,7 +209,7 @@ final class T3AiController
 
             return new JsonResponse([
                 'success' => false,
-                'error' => $e->getMessage(),
+                'error' => $this->publicErrorMessage($e, 'The suggestion could not be generated.'),
             ], 400);
         }
     }
@@ -220,9 +236,18 @@ final class T3AiController
 
             return new JsonResponse([
                 'success' => false,
-                'error' => $e->getMessage(),
+                'error' => $this->publicErrorMessage($e, 'SEO generation failed.'),
             ], 400);
         }
+    }
+
+    private function publicErrorMessage(\Throwable $exception, string $fallback): string
+    {
+        if ($exception instanceof Exception) {
+            return self::PUBLIC_EXCEPTION_MESSAGES[$exception->getCode()] ?? $fallback;
+        }
+
+        return $fallback;
     }
 
     private function firstFieldValue(string $generated): string

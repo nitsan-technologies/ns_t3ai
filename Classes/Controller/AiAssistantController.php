@@ -13,7 +13,6 @@ use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Page\PageRenderer;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
@@ -28,6 +27,7 @@ final class AiAssistantController extends ActionController
         private readonly PremiumStrip $premiumStrip,
         private readonly FreeSeoReportBuilder $freeSeoReportBuilder,
         private readonly UriBuilder $backendUriBuilder,
+        private readonly PageRenderer $pageRenderer,
     ) {}
 
     public function seoAction(): ResponseInterface
@@ -57,12 +57,11 @@ final class AiAssistantController extends ActionController
     private function renderTab(string $activeTab, string $template, array $extra = []): ResponseInterface
     {
         $pageId = (int)($this->request->getQueryParams()['id'] ?? 0);
-        $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
-        $pageRenderer->addCssFile('EXT:ns_t3af/Resources/Public/Css/module/base.css');
-        $pageRenderer->addCssFile('EXT:ns_t3af/Resources/Public/Css/module/setup.css');
-        $pageRenderer->addCssFile('EXT:ns_t3ai/Resources/Public/Css/free-seo.css');
+        $this->pageRenderer->addCssFile('EXT:ns_t3af/Resources/Public/Css/module/base.css');
+        $this->pageRenderer->addCssFile('EXT:ns_t3af/Resources/Public/Css/module/setup.css');
+        $this->pageRenderer->addCssFile('EXT:ns_t3ai/Resources/Public/Css/free-seo.css');
         if ($activeTab === 'SEO') {
-            $pageRenderer->loadJavaScriptModule('@nitsan/nst3ai/free-seo-report.js');
+            $this->pageRenderer->loadJavaScriptModule('@nitsan/nst3ai/free-seo-report.js');
         }
         $pageModulePath = (new Typo3Version())->getMajorVersion() >= 14 ? 'Content → Layout' : 'Web → Page';
         $pageModuleUri = (string)($extra['pageModuleUri'] ?? $this->buildPageModuleUri($pageId));

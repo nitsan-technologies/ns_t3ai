@@ -5,11 +5,10 @@ declare(strict_types=1);
 namespace NITSAN\NsT3Ai\Mcp\Service;
 
 use NITSAN\NsT3AF\Mcp\Dto\PreviewResult;
+use NITSAN\NsT3Ai\Domain\Repository\PageRepository;
 use NITSAN\NsT3Ai\Service\Ai\T3AiCompletionGateway;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
-use TYPO3\CMS\Core\Database\Connection;
-use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Type\Bitmask\Permission;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -20,6 +19,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 final class FreeSeoAgentService
 {
     public const FREE_FIELD_KEYS = ['metaTitle', 'metaDescription', 'keywords'];
+
+    private const MODULE_ID = 'nitsan_nst3ai';
 
     private const FIELD_TO_COLUMN = [
         'metaTitle' => 'seo_title',
@@ -53,6 +54,7 @@ final class FreeSeoAgentService
 
     public function __construct(
         private readonly T3AiCompletionGateway $completionGateway,
+        private readonly PageRepository $pageRepository,
     ) {}
 
     /**
@@ -285,26 +287,8 @@ final class FreeSeoAgentService
             ? (int) $page['l10n_parent']
             : $pageId;
 
-        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
-            ->getQueryBuilderForTable('pages');
-        $translatedUid = $queryBuilder
-            ->select('uid')
-            ->from('pages')
-            ->where(
-                $queryBuilder->expr()->eq(
-                    'l10n_parent',
-                    $queryBuilder->createNamedParameter($defaultUid, Connection::PARAM_INT)
-                ),
-                $queryBuilder->expr()->eq(
-                    'sys_language_uid',
-                    $queryBuilder->createNamedParameter($sysLanguageUid, Connection::PARAM_INT)
-                ),
-            )
-            ->setMaxResults(1)
-            ->executeQuery()
-            ->fetchOne();
-
-        if ($translatedUid === false || (int) $translatedUid <= 0) {
+        $translatedUid = $this->pageRepository->findTranslatedPageUid($defaultUid, $sysLanguageUid);
+        if ($translatedUid === null) {
             throw new \RuntimeException(sprintf(
                 'No pages translation for page %d in language %d.',
                 $defaultUid,
@@ -312,7 +296,7 @@ final class FreeSeoAgentService
             ));
         }
 
-        return (int) $translatedUid;
+        return $translatedUid;
     }
 
     /**
@@ -334,21 +318,7 @@ final class FreeSeoAgentService
      */
     private function fetchPageRow(int $pageId): ?array
     {
-        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
-            ->getQueryBuilderForTable('pages');
-        $row = $queryBuilder
-            ->select('*')
-            ->from('pages')
-            ->where(
-                $queryBuilder->expr()->eq(
-                    'uid',
-                    $queryBuilder->createNamedParameter($pageId, Connection::PARAM_INT)
-                )
-            )
-            ->executeQuery()
-            ->fetchAssociative();
-
-        return is_array($row) ? $row : null;
+        return $this->pageRepository->findRowByUid($pageId);
     }
 
     /**
@@ -366,6 +336,7 @@ final class FreeSeoAgentService
         if (!$backendUser->isInWebMount($pageId) || !$backendUser->doesUserHaveAccess($page, Permission::PAGE_SHOW)) {
             throw new \RuntimeException('Missing page view permission for Free SEO.');
         }
+        $this->assertCanUseFreeSeoModule($backendUser);
     }
 
     /**
@@ -551,7 +522,15 @@ final class FreeSeoAgentService
         if (!$backendUser->isInWebMount($pageId) || !$backendUser->doesUserHaveAccess($page, Permission::PAGE_EDIT)) {
             throw new \RuntimeException('Missing page edit permission for Free SEO.');
         }
+        $this->assertCanUseFreeSeoModule($backendUser);
 
         return $backendUser;
+    }
+
+    private function assertCanUseFreeSeoModule(BackendUserAuthentication $backendUser): void
+    {
+        if (!$backendUser->check('modules', self::MODULE_ID)) {
+            throw new \RuntimeException('Missing access to the T3AI Free module for SEO.');
+        }
     }
 }

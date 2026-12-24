@@ -77,12 +77,15 @@
 .ns-t3ai__btn-top {
     background-color: light-dark(#ededed, #262626);
     border: 1px solid light-dark(#bbbbbb, #444444);
+    color: inherit;
     cursor: pointer;
     display: inline-block;
+    font: inherit;
     margin-right: 15px;
     padding: 6px 12px 6px 12px;
     padding-right: 34px;
     position: relative;
+    text-align: left;
 }
 
 .ns-t3ai__btn-top.active::after{

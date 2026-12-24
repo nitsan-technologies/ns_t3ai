@@ -68,7 +68,8 @@ return static function (ContainerConfigurator $containerConfigurator, ContainerB
         ->arg('$languages', new ReferenceConfigurator('CustomLanguageArray'))
         ->arg('$extConf', new ReferenceConfigurator('ExtConf.nsT3ai'))
         ->arg('$uriBuilder', new ReferenceConfigurator(UriBuilder::class))
-        ->arg('$completionGateway', new ReferenceConfigurator(T3AiCompletionGateway::class));
+        ->arg('$completionGateway', new ReferenceConfigurator(T3AiCompletionGateway::class))
+        ->arg('$viewFactory', new ReferenceConfigurator(\TYPO3\CMS\Core\View\ViewFactoryInterface::class));
 
     // Ajax targets are resolved via GeneralUtility::makeInstance → must be public + fully wired.
     $services->set(FreeRtePromptRegistry::class)
@@ -96,7 +97,8 @@ return static function (ContainerConfigurator $containerConfigurator, ContainerB
         ->arg('$extensionConfiguration', new ReferenceConfigurator(NsExtensionConfiguration::class))
         ->arg('$pageRepository', new ReferenceConfigurator(PageRepository::class))
         ->arg('$pageRenderer', new ReferenceConfigurator(PageRenderer::class))
-        ->arg('$premiumStrip', new ReferenceConfigurator(PremiumStrip::class));
+        ->arg('$premiumStrip', new ReferenceConfigurator(PremiumStrip::class))
+        ->arg('$viewFactory', new ReferenceConfigurator(\TYPO3\CMS\Core\View\ViewFactoryInterface::class));
 
     $services->set(\NITSAN\NsT3Ai\Controller\AiAssistantController::class)
         ->autowire()

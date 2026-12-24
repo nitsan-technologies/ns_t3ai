@@ -53,8 +53,12 @@ final readonly class SearchPixabayImageTool implements McpToolHandlerInterface
                 'edition' => 'free',
                 'note' => 'Saved the first Pixabay photo into fileadmin/nst3ai. AI image generation and other stock libraries need T3AI Premium.',
             ]);
-        } catch (\Throwable $throwable) {
+        } catch (\InvalidArgumentException|\RuntimeException $throwable) {
             return McpToolResponse::fromThrowable($throwable);
+        } catch (\Throwable) {
+            return McpToolResponse::error(
+                'Pixabay search failed. Check the API key under AI Universe → AI Features → Media (images) → Pixabay.'
+            );
         }
     }
 }

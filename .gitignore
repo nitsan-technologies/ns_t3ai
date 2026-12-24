@@ -7,8 +7,11 @@
 
 # Composer and tooling output
 /.Build/
+/public/
+/vendor/
 .cache/
 .php-cs-fixer.cache
+.phpunit.cache
 /composer.lock
 /var/
 

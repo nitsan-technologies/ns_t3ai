@@ -9,8 +9,8 @@ use NITSAN\NsT3Ai\Helper\NsExtensionConfiguration;
 use NITSAN\NsT3Ai\Service\Upgrade\FreeProductUrl;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
+use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Page\PageRenderer;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\VersionNumberUtility;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
@@ -28,6 +28,7 @@ class PageLayoutHeaderV12
         private readonly PageRepository $pageRepository,
         private readonly PageRenderer $pageRenderer,
         private readonly PremiumStrip $premiumStrip,
+        private readonly ViewFactoryInterface $viewFactory,
     ) {}
 
     public function render(ServerRequestInterface $request): string
@@ -48,29 +49,23 @@ class PageLayoutHeaderV12
         );
         $typo3Version = (int)$typo3VersionArray['version_main'];
 
-        $viewFactory = GeneralUtility::getContainer()->get(ViewFactoryInterface::class);
         $extbaseRequest = new Request($request->withAttribute('extbase', new ExtbaseRequestParameters()));
-        $templateRootPath = GeneralUtility::getFileAbsFileName('EXT:ns_t3ai/Resources/Private/Backend/Templates/');
-        $partialRootPath = GeneralUtility::getFileAbsFileName('EXT:ns_t3ai/Resources/Private/Backend/Partials/');
-        $view = $viewFactory->create(new ViewFactoryData(
+        $templateRootPath = 'EXT:ns_t3ai/Resources/Private/Backend/Templates/';
+        $partialRootPath = 'EXT:ns_t3ai/Resources/Private/Backend/Partials/';
+        $view = $this->viewFactory->create(new ViewFactoryData(
             [$templateRootPath],
             [$partialRootPath],
             [],
             null,
             $extbaseRequest
         ));
-        $templatePathAndFilename = $templateRootPath . 'T3Ai.html';
-        $templateContent = file_get_contents($templatePathAndFilename);
-        if ($templateContent === false) {
-            return '';
-        }
-        $view->getRenderingContext()->getTemplatePaths()->setTemplateSource($templateContent);
 
         foreach ($this->requireJsModules as $requireJsModule) {
             $this->pageRenderer->loadJavaScriptModule($requireJsModule);
         }
         $this->pageRenderer->addCssFile('EXT:ns_t3ai/Resources/Public/Css/Style.css');
         $this->pageRenderer->addCssFile('EXT:ns_t3ai/Resources/Public/Css/free-seo.css');
+        $this->pageRenderer->addCssFile('EXT:ns_t3ai/Resources/Public/Css/Rte.css');
         $this->pageRenderer->addInlineLanguageLabelFile('EXT:ns_t3ai/Resources/Private/Language/locallang_be.xlf');
 
         $upgradeUrl = $this->premiumStrip->trialUrl();
@@ -78,17 +73,19 @@ class PageLayoutHeaderV12
             $upgradeUrl = FreeProductUrl::URL;
         }
 
+        $normalizedParams = $request->getAttribute('normalizedParams');
         $view->assignMultiple([
-            'baseUrl' => GeneralUtility::getIndpEnv('TYPO3_SITE_URL'),
+            'baseUrl' => $normalizedParams instanceof NormalizedParams ? $normalizedParams->getSiteUrl() : '',
             'pageId' => $pageId,
             'pageTitlePrompts' => $this->extensionConfiguration->getPageTitlePrompts(),
             'descriptionPrompts' => $this->extensionConfiguration->getDescriptionPrompts(),
             'keywordsPrompts' => $this->extensionConfiguration->getKeywordsPrompts(),
             'upgradeProductUrl' => $upgradeUrl,
-            'pageData' => $this->pageRepository->getCurrentPageData($pageId, $typo3Version),
+            'pageData' => $this->pageRepository->getCurrentPageData($pageId, $languageId),
             'version' => $typo3Version,
         ]);
-        return $view->render();
+
+        return $view->render('T3Ai');
     }
 
     protected function getLanguageId(): int

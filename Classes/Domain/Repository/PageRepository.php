@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace NITSAN\NsT3Ai\Domain\Repository;
 
 use TYPO3\CMS\Backend\Utility\BackendUtility;
+use TYPO3\CMS\Core\Database\Connection;
+use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -24,6 +26,10 @@ class PageRepository
         'keywords',
     ];
 
+    public function __construct(
+        private readonly ConnectionPool $connectionPool,
+    ) {}
+
     /**
      * Persist a whitelisted pages field via DataHandler (enforces BE permissions).
      */
@@ -33,6 +39,7 @@ class PageRepository
             return false;
         }
 
+        // DataHandler is request-scoped and must not be reused across writes.
         $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
         $dataHandler->start(
             [
@@ -73,5 +80,63 @@ class PageRepository
         }
 
         return $record;
+    }
+
+    /**
+     * Unrestricted pages row lookup used by Free SEO MCP (same semantics as the previous service query).
+     *
+     * @return array<string, mixed>|null
+     */
+    public function findRowByUid(int $pageId): ?array
+    {
+        if ($pageId <= 0) {
+            return null;
+        }
+
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('pages');
+        $row = $queryBuilder
+            ->select('*')
+            ->from('pages')
+            ->where(
+                $queryBuilder->expr()->eq(
+                    'uid',
+                    $queryBuilder->createNamedParameter($pageId, Connection::PARAM_INT)
+                )
+            )
+            ->executeQuery()
+            ->fetchAssociative();
+
+        return is_array($row) ? $row : null;
+    }
+
+    public function findTranslatedPageUid(int $defaultUid, int $languageId): ?int
+    {
+        if ($defaultUid <= 0 || $languageId <= 0) {
+            return null;
+        }
+
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('pages');
+        $translatedUid = $queryBuilder
+            ->select('uid')
+            ->from('pages')
+            ->where(
+                $queryBuilder->expr()->eq(
+                    'l10n_parent',
+                    $queryBuilder->createNamedParameter($defaultUid, Connection::PARAM_INT)
+                ),
+                $queryBuilder->expr()->eq(
+                    'sys_language_uid',
+                    $queryBuilder->createNamedParameter($languageId, Connection::PARAM_INT)
+                ),
+            )
+            ->setMaxResults(1)
+            ->executeQuery()
+            ->fetchOne();
+
+        if ($translatedUid === false || (int)$translatedUid <= 0) {
+            return null;
+        }
+
+        return (int)$translatedUid;
     }
 }
