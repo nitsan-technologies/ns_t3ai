@@ -23,7 +23,7 @@ AI Assistant
    `T3Planet <https://t3planet.de/en>`__ & TYPO3 contributors
 
 :License:
-   GPL-3.0
+   GPL-2.0-or-later
 
 :Rendered:
    |today|
