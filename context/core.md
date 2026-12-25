@@ -64,7 +64,7 @@ All code-read.
   define; it is not called.
 - `ext_localconf.php` replaces the global RTE preset `default` with the T3AI preset, so every RTE field uses it;
   it also adds the `pageContent` PAGE object (typeNum 1696828748) to all sites' TypoScript.
-- `ext_tables.php` adds `Rte.css` and the `locallang_be.xlf` labels to every backend page.
+- `FreeRteToolbarListener::addBackendAssets()` (listener for `AfterFormEnginePageInitializedEvent`) adds `Rte.css` and the `locallang_be.xlf` labels on record-edit pages; `PageLayoutHeaderV12` adds them on the page module. `ext_tables.php` was removed because it is deprecated in TYPO3 14.3.
 - The extension setting `model` only offers `gpt-4` / `gpt-4o`; the RTE dialog always sends `gpt-4o` from the
   JavaScript, independent of the setting.
 - README badges show v2.0.3 / TYPO3 13 and GPL-3.0 (composer: GPL-2.0-or-later); links use the old

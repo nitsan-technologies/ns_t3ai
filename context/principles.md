@@ -9,7 +9,7 @@
 The extension declares TYPO3 v13–v14 (Composer and Classic mode), see `core.md`.
 
 - Keep both declared majors working. Follow the existing version switches (`version_main` checks in
-  `PageLayoutHeaderV12`, `ext_localconf.php`, `ext_tables.php` and `Services.php`; `enum_exists(IconSize::class)`
+  `PageLayoutHeaderV12`, `ext_localconf.php` and `Services.php`; `enum_exists(IconSize::class)`
   in `PremiumStrip`) instead of inventing new ones.
 - The code still carries TYPO3 ≤ v11 branches (`PageLayoutHeader`, `Module.js`, `Plugin.yaml`, `v10` template).
   They are unreachable on v13/v14; remove them only as a deliberate clean-up, not as a side effect.

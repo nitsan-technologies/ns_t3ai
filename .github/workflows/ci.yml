@@ -38,7 +38,12 @@ jobs:
       - name: Install TYPO3, PHPUnit and testing framework
         env:
           TYPO3_VERSION: ${{ matrix.typo3 }}
+          PHP_VERSION: ${{ matrix.php }}
         run: |
+          # PHPUnit 12 requires PHP >= 8.3, so keep PHPUnit 11 on the PHP 8.2 jobs.
+          if [ "$PHP_VERSION" = "8.2" ]; then
+            composer require --dev --no-interaction --no-progress --no-update "phpunit/phpunit:^11.5"
+          fi
           composer require --no-interaction --no-progress --no-update \
             "typo3/cms-core:${TYPO3_VERSION}" \
             "typo3/cms-backend:${TYPO3_VERSION}" \

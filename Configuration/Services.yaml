@@ -12,6 +12,9 @@ services:
       # Explicit ctor wiring lives in Services.php (array args).
       - '../Classes/Service/NsT3AiContentService.php'
       - '../Classes/Controller/T3AiController.php'
+      # Loaded by Configuration/Services.php; loading it here again would register
+      # the #[AsEventListener] attributes twice (duplicate ns-t3ai/backend-assets).
+      - '../Classes/EventListener/*'
 
   NITSAN\NsT3Ai\Service\Ai\T3AiCompletionGateway:
     public: true

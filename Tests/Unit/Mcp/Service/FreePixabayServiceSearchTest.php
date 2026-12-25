@@ -31,16 +31,17 @@ final class FreePixabayServiceSearchTest extends TestCase
 
     public function testSearchTransportErrorDoesNotLeakApiKey(): void
     {
-        $subject = $this->createSubject(new readonly class () extends RequestFactory {
-            public function __construct() {}
-
-            public function request(string $uri, string $method = 'GET', array $options = [], ?string $context = null): ResponseInterface
-            {
+        // PHPUnit stubs RequestFactory without subclassing it: an anonymous `readonly` subclass
+        // needs PHP 8.3+ and cannot extend the non-readonly RequestFactory of TYPO3 13.4.
+        $requestFactory = $this->createStub(RequestFactory::class);
+        $requestFactory->method('request')->willReturnCallback(
+            static function (string $uri, string $method = 'GET', array $options = [], ?string $context = null): ResponseInterface {
                 throw new \RuntimeException(
                     'Client error: `GET ' . $uri . '` resulted in a `400 Bad Request` response'
                 );
             }
-        });
+        );
+        $subject = $this->createSubject($requestFactory);
 
         try {
             $subject->search('office');
@@ -57,11 +58,9 @@ final class FreePixabayServiceSearchTest extends TestCase
 
     public function testSearchStillReturnsPixabayHits(): void
     {
-        $subject = $this->createSubject(new readonly class () extends RequestFactory {
-            public function __construct() {}
-
-            public function request(string $uri, string $method = 'GET', array $options = [], ?string $context = null): ResponseInterface
-            {
+        $requestFactory = $this->createStub(RequestFactory::class);
+        $requestFactory->method('request')->willReturnCallback(
+            static function (): ResponseInterface {
                 $response = new Response();
                 $response->getBody()->write(json_encode([
                     'totalHits' => 1,
@@ -78,7 +77,8 @@ final class FreePixabayServiceSearchTest extends TestCase
 
                 return $response;
             }
-        });
+        );
+        $subject = $this->createSubject($requestFactory);
 
         $result = $subject->search('office');
 

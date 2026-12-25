@@ -85,7 +85,7 @@ final class T3AiController
             return new JsonResponse([
                 'success' => false,
                 'message' => $this->publicErrorMessage($e, 'The field could not be saved.'),
-            ], 403);
+            ], $this->saveErrorStatus($e));
         }
     }
 
@@ -248,6 +248,23 @@ final class T3AiController
         }
 
         return $fallback;
+    }
+
+    /**
+     * 403 for missing backend user / page edit / module access, 400 for invalid input,
+     * 500 for unexpected failures.
+     */
+    private function saveErrorStatus(\Throwable $exception): int
+    {
+        if (!$exception instanceof Exception) {
+            return 500;
+        }
+
+        return match ($exception->getCode()) {
+            1737050006, 1737050007, 1737050008 => 403,
+            1737050002, 1737050003 => 400,
+            default => 500,
+        };
     }
 
     private function firstFieldValue(string $generated): string

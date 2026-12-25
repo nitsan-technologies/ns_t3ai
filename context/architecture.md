@@ -8,7 +8,7 @@ AJAX routes and one small record table. No content element, no backend module, n
 | File | What |
 |---|---|
 | `ext_localconf.php` | RTE presets `default` and `nst3ai` → `Configuration/RTE/Pluginv12.yaml` (v12+; `Plugin.yaml` and a draw-header hook for ≤ v11); `addTypoScript` setup import of `t3ai.typoscript` |
-| `ext_tables.php` | v12+: adds `locallang_be.xlf` inline labels and `Rte.css` to the backend page renderer |
+| `Classes/EventListener/FreeRteToolbarListener.php` | v13/v14: adds `locallang_be.xlf` inline labels and `Rte.css` on record-edit pages (`AfterFormEnginePageInitializedEvent`); `PageLayoutHeaderV12` adds them on the page module. There is no `ext_tables.php` (deprecated in 14.3) |
 | `ext_conf_template.txt` | `apiKey`, `model` (`gpt-4` / `gpt-4o`), `openAiPromptPrefixPageTitle` |
 | `ext_tables.sql`, `Configuration/TCA/tx_nst3ai_domain_model_customlanguage.php` | Custom language table (`iso_code`, `speech`) |
 | `Configuration/TCA/Overrides/pages.php` | Selectable page TSconfig "NS T3Ai :: Config RTE Preset" (`RTE.default.preset = nst3ai`) |

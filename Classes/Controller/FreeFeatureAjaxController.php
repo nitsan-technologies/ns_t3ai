@@ -19,6 +19,29 @@ final class FreeFeatureAjaxController
 {
     private const MODULE_ID = 'nitsan_nst3ai';
 
+    /**
+     * Fixed FreePixabayService::save() messages about missing access or file permissions.
+     *
+     * @var list<string>
+     */
+    private const PUBLIC_SAVE_FORBIDDEN_MESSAGES = [
+        'A backend user is required for Pixabay.',
+        'Missing access to the T3AI Free module for Pixabay.',
+        'Missing permission to create fileadmin/nst3ai.',
+        'Missing permission to add files in fileadmin/nst3ai.',
+    ];
+
+    /**
+     * Fixed FreePixabayService::save() messages about the selected photo or Pixabay itself.
+     *
+     * @var list<string>
+     */
+    private const PUBLIC_SAVE_ERROR_MESSAGES = [
+        'Pixabay rate limit reached while downloading. Wait a moment and try Save again, or search again and pick another photo.',
+        'The Pixabay photo could not be downloaded. Try another photo or wait and retry.',
+        'No file storage is available.',
+    ];
+
     public function __construct(
         private readonly FreePixabayService $pixabayService,
         private readonly LoggerInterface $logger,
@@ -64,13 +87,37 @@ final class FreeFeatureAjaxController
                 (string) ($body['tags'] ?? ''),
                 (string) ($body['fallbackUrl'] ?? ''),
             ));
-        } catch (\InvalidArgumentException|\RuntimeException $throwable) {
-            return new JsonResponse(['error' => $throwable->getMessage()], 400);
         } catch (\Throwable $throwable) {
             $this->logger->error('Pixabay save failed', ['exception' => $throwable]);
+            [$message, $status] = $this->publicSaveError($throwable);
 
-            return new JsonResponse(['error' => 'The Pixabay photo could not be saved. Try again in a moment.'], 400);
+            return new JsonResponse(['error' => $message], $status);
         }
+    }
+
+    /**
+     * Maps failures of FreePixabayService::save() to messages editors may see.
+     * Only the service's own fixed messages are returned; any other exception text
+     * (FAL paths, HTTP client details, ...) stays in the log.
+     *
+     * @return array{string, int}
+     */
+    private function publicSaveError(\Throwable $throwable): array
+    {
+        $message = $throwable->getMessage();
+        if ($throwable instanceof \InvalidArgumentException && $message === 'Choose a Pixabay photo to save.') {
+            return [$message, 400];
+        }
+        if (get_class($throwable) === \RuntimeException::class) {
+            if (in_array($message, self::PUBLIC_SAVE_FORBIDDEN_MESSAGES, true)) {
+                return [$message, 403];
+            }
+            if (in_array($message, self::PUBLIC_SAVE_ERROR_MESSAGES, true)) {
+                return [$message, 400];
+            }
+        }
+
+        return ['The Pixabay photo could not be saved. Try again in a moment.', 500];
     }
 
     private function denyUnlessFreeModule(): ?JsonResponse
